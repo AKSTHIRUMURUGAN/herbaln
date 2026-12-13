@@ -22,6 +22,8 @@ import {
 import { useCallbackModal } from "./SmoothScrollProvider";
 import { IngredientStory } from "./IngredientStory";
 import { FaqAccordion } from "./FaqAccordion";
+import { ScrollVideoExperience } from "./experience/ScrollVideoExperience";
+import { InlineCallbackForm } from "./experience/InlineCallbackForm";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -38,22 +40,15 @@ export function HomeExperience() {
     if (prefersReduced || !rootRef.current) return;
 
     const ctx = gsap.context(() => {
-      // 01 — Hero Lead + Support entrance
+      // Scene 01 — Hero Lead + Support entrance
       gsap.fromTo(
         ".hero-stagger",
-        { y: 26, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.85,
-          stagger: 0.1,
-          ease: "power3.out",
-        }
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.85, stagger: 0.1, ease: "power3.out" }
       );
 
-      // Hero poster scroll parallax
       gsap.to(".hero-visual-parallax", {
-        y: -28,
+        y: -24,
         ease: "none",
         scrollTrigger: {
           trigger: "#hero-section",
@@ -63,161 +58,99 @@ export function HomeExperience() {
         },
       });
 
-      // 02 — Philosophy hairline draw & editorial glide
+      // Scene 02 — Botanical Origin hairline & cards
       gsap.fromTo(
-        ".philosophy-line",
+        ".origin-line",
         { scaleX: 0 },
         {
           scaleX: 1,
-          duration: 0.9,
+          duration: 0.85,
           ease: "power3.out",
-          scrollTrigger: {
-            trigger: "#philosophy-section",
-            start: "top 82%",
-            once: true,
-          },
+          scrollTrigger: { trigger: "#botanical-origin", start: "top 82%", once: true },
         }
       );
 
       gsap.fromTo(
-        ".philosophy-reveal",
-        { y: 28, opacity: 0 },
+        ".origin-chip",
+        { y: 18, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: "#philosophy-section",
-            start: "top 80%",
-            once: true,
-          },
+          duration: 0.55,
+          stagger: 0.05,
+          ease: "power2.out",
+          scrollTrigger: { trigger: "#botanical-origin", start: "top 78%", once: true },
         }
       );
 
-      // 03 — Product Spotlight cards & image lens settle
+      // Scene 04 — Product Reveal
       gsap.fromTo(
         ".product-spotlight-card",
-        { y: 36, opacity: 0 },
+        { y: 32, opacity: 0 },
         {
           y: 0,
           opacity: 1,
           duration: 0.8,
           stagger: 0.14,
           ease: "power2.out",
-          scrollTrigger: {
-            trigger: "#products-spotlight",
-            start: "top 80%",
-            once: true,
-          },
+          scrollTrigger: { trigger: "#products-spotlight", start: "top 80%", once: true },
         }
       );
 
-      gsap.fromTo(
-        ".spotlight-img",
-        { scale: 1.07 },
-        {
-          scale: 1,
-          duration: 1.0,
-          stagger: 0.14,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: "#products-spotlight",
-            start: "top 80%",
-            once: true,
-          },
-        }
-      );
-
-      // 04 — Inside the Blend ingredient wave
+      // Scene 05 — Inside the Blend
       gsap.fromTo(
         ".ingredient-card",
-        { y: 24, opacity: 0 },
+        { y: 22, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.65,
+          duration: 0.6,
           stagger: { amount: 0.35, ease: "power2.in" },
           ease: "power2.out",
-          scrollTrigger: {
-            trigger: "#inside-the-blend",
-            start: "top 75%",
-            once: true,
-          },
+          scrollTrigger: { trigger: "#inside-the-blend", start: "top 75%", once: true },
         }
       );
 
-      // 04B — How Natural Slim Care Works in Your Body
-      gsap.fromTo(
-        ".body-benefit-card",
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.65,
-          stagger: { amount: 0.35, ease: "power2.in" },
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: "#how-it-works-body",
-            start: "top 78%",
-            once: true,
-          },
-        }
-      );
-
-      // 05 — Simple Routine connecting line + 3 steps
+      // Scene 06 — Preparation Routine
       gsap.fromTo(
         ".routine-connector",
         { scaleX: 0 },
         {
           scaleX: 1,
-          duration: 0.9,
+          duration: 0.85,
           ease: "power2.out",
-          scrollTrigger: {
-            trigger: "#simple-routine",
-            start: "top 78%",
-            once: true,
-          },
+          scrollTrigger: { trigger: "#simple-routine", start: "top 78%", once: true },
         }
       );
 
       gsap.fromTo(
         ".routine-step",
-        { y: 28, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          stagger: 0.14,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: "#simple-routine",
-            start: "top 78%",
-            once: true,
-          },
-        }
-      );
-
-      // 06 — Why Herbal N 5 pillars
-      gsap.fromTo(
-        ".why-pillar",
         { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
           duration: 0.65,
-          stagger: { amount: 0.3, ease: "power2.in" },
+          stagger: 0.14,
           ease: "power2.out",
-          scrollTrigger: {
-            trigger: "#why-herbaln",
-            start: "top 78%",
-            once: true,
-          },
+          scrollTrigger: { trigger: "#simple-routine", start: "top 78%", once: true },
         }
       );
 
-      // 07 — Ordering Journey scroll-scrubbed progress bar + steps
+      // Scene 07 — Why HerbalN
+      gsap.fromTo(
+        ".why-pillar",
+        { y: 22, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: { amount: 0.3, ease: "power2.in" },
+          ease: "power2.out",
+          scrollTrigger: { trigger: "#why-herbaln", start: "top 78%", once: true },
+        }
+      );
+
+      // Scene 09 — Ordering Journey Scrubbed Progress
       gsap.fromTo(
         ".journey-progress-bar",
         { scaleX: 0 },
@@ -235,37 +168,14 @@ export function HomeExperience() {
 
       gsap.fromTo(
         ".journey-step",
-        { y: 24, opacity: 0 },
+        { y: 22, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.65,
+          duration: 0.6,
           stagger: 0.1,
           ease: "power2.out",
-          scrollTrigger: {
-            trigger: "#ordering-journey",
-            start: "top 78%",
-            once: true,
-          },
-        }
-      );
-
-      // 07B — Customer-Shared Photos
-      gsap.fromTo(
-        ".story-card",
-        { y: 24, opacity: 0, scale: 0.97 },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: "#customer-stories",
-            start: "top 80%",
-            once: true,
-          },
+          scrollTrigger: { trigger: "#ordering-journey", start: "top 78%", once: true },
         }
       );
 
@@ -277,7 +187,7 @@ export function HomeExperience() {
 
   return (
     <div ref={rootRef} className="overflow-x-clip">
-      {/* 01 — HERO */}
+      {/* SCENE 01 — THE FIRST IMPRESSION */}
       <section
         id="hero-section"
         className="relative border-b border-border bg-background py-16 sm:py-24 lg:py-28"
@@ -285,36 +195,34 @@ export function HomeExperience() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:gap-16 lg:px-12">
           <div className="lg:col-span-7 space-y-6">
             <p className="hero-stagger inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              <ShieldCheck className="h-3.5 w-3.5" />
+              <ShieldCheck className="h-3.5 w-3.5 text-leaf" />
               Trust-First Herbal Wellness · COD Only
             </p>
 
             <h1 className="hero-stagger font-serif text-[2.5rem] leading-[1.06] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-[4.25rem]">
-              Know what goes into your wellness routine.
+              Wellness begins with understanding.
             </h1>
 
             <p className="hero-stagger max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Traditional Tamil Nadu formulations with every ingredient and direction explained
-              upfront. Speak with our team on a call before deciding—no instant checkout, no
-              pressure.
+              Discover the ingredients, explore the product and make your choice with clarity.
+              We&apos;d rather answer your questions first than ask you to order without
+              understanding.
             </p>
 
             <div className="hero-stagger flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-              <button
-                type="button"
-                onClick={() => openCallback("Natural Slim Care")}
+              <Link
+                href="/products/naturalslimcare"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                <PhoneCall className="h-4 w-4" />
-                Request a Call
-              </button>
+                Explore Natural Slim Care
+                <ArrowRight className="h-4 w-4" />
+              </Link>
 
               <Link
-                href="#inside-the-blend"
+                href="#why-herbaln"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface-elevated px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                Explore the Ingredients
-                <ArrowRight className="h-4 w-4" />
+                Why HerbalN
               </Link>
             </div>
 
@@ -324,7 +232,7 @@ export function HomeExperience() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="hero-visual-parallax relative rounded-2xl border border-border bg-surface/70 p-3 sm:p-4 shadow-sm">
+            <div className="hero-visual-parallax relative rounded-2xl border border-border bg-surface/80 p-3 sm:p-4 shadow-sm">
               <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-surface-elevated">
                 <Image
                   src="/assets/natural-slim-care-call-first.jpg"
@@ -344,52 +252,60 @@ export function HomeExperience() {
         </div>
       </section>
 
-      {/* 02 — BRAND PHILOSOPHY */}
-      <section id="philosophy-section" className="border-b border-border bg-surface py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-8">
-          <div className="philosophy-line h-px w-full origin-left bg-border" />
+      {/* SCENE 02 — THE BOTANICAL ORIGIN */}
+      <section id="botanical-origin" className="border-b border-border bg-background py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-10">
+          <div className="origin-line h-px w-full origin-left bg-border" />
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="philosophy-reveal lg:col-span-7 space-y-4">
+            <div className="lg:col-span-6 space-y-3">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                Our Philosophy
+                Botanical Origin
               </p>
               <h2 className="font-serif text-3xl leading-[1.12] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-5xl">
-                Wellness choices deserve clarity, not instant-fix promises.
+                Every blend has a beginning.
               </h2>
             </div>
-            <div className="philosophy-reveal lg:col-span-5 space-y-4">
-              <p className="text-base leading-relaxed text-muted-foreground">
-                Natural products are not overnight magic. Every person&apos;s experience is
-                different, which is why we explain our ingredients, directions, and realistic
-                expectations over a call before confirming any order.
-              </p>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline underline-offset-4"
+            <p className="lg:col-span-6 text-base leading-relaxed text-muted-foreground">
+              Explore the eight traditional botanical and mineral ingredients that make up the
+              Natural Slim Care formulation—each clearly named and measured.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {PRODUCTS[0].ingredients.map((item) => (
+              <div
+                key={item.name}
+                className="origin-chip rounded-xl border border-border bg-surface-elevated p-5 space-y-1.5"
               >
-                Learn about Herbal N
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+                <p className="font-serif text-xl font-medium text-foreground">{item.name}</p>
+                <p className="text-xs italic text-muted-foreground">{item.botanicalName}</p>
+                <p className="font-mono text-xs font-medium text-accent-text pt-1 tabular-nums">
+                  {item.quantity}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 03 — PRODUCT SPOTLIGHT */}
+      {/* SCENE 03 — THE SIGNATURE INGREDIENT CONVERGENCE */}
+      <ScrollVideoExperience />
+
+      {/* SCENE 04 — THE PRODUCT REVEAL */}
       <section id="products-spotlight" className="border-b border-border bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                Formulations
+                Product Reveal
               </p>
               <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-                Explore our products
+                Meet Natural Slim Care &amp; Ortho Pain Relief Oil
               </h2>
             </div>
             <p className="max-w-md text-sm text-muted-foreground">
-              Review full ingredients, preparation steps, and safety guidance before requesting a
-              call.
+              Explore the formulation, understand the directions, and find the product information
+              you need before deciding.
             </p>
           </div>
 
@@ -407,7 +323,7 @@ export function HomeExperience() {
                         alt={`${product.name} (${product.netQuantity})`}
                         fill
                         sizes="(max-width: 768px) 100vw, 45vw"
-                        className="spotlight-img object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
                   )}
@@ -434,7 +350,7 @@ export function HomeExperience() {
                   <ul className="space-y-2 border-t border-border pt-4 text-sm text-muted-foreground">
                     {product.whatItIs.slice(0, 2).map((point) => (
                       <li key={point} className="flex items-start gap-2.5">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -446,7 +362,7 @@ export function HomeExperience() {
                     href={`/products/${product.slug}`}
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
                   >
-                    Understand Product
+                    Explore Product Details
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <button
@@ -464,7 +380,7 @@ export function HomeExperience() {
         </div>
       </section>
 
-      {/* 04 — STICKY INGREDIENT STORY */}
+      {/* SCENE 05 — INSIDE THE BLEND */}
       <section id="inside-the-blend" className="border-b border-border bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
@@ -474,11 +390,11 @@ export function HomeExperience() {
                   Inside the Blend
                 </p>
                 <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-                  Every ingredient has a name.
+                  Know what&apos;s inside.
                 </h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   Select any ingredient card to inspect its botanical name, declared quantity, and
-                  traditional role in the formulation.
+                  traditional context.
                 </p>
               </div>
 
@@ -512,7 +428,7 @@ export function HomeExperience() {
         </div>
       </section>
 
-      {/* 04B — HOW NATURAL SLIM CARE WORKS IN YOUR BODY */}
+      {/* NATURAL SLIM CARE POSTER OVERVIEW */}
       <section
         id="how-it-works-body"
         className="border-b border-border bg-background py-16 sm:py-24"
@@ -523,21 +439,16 @@ export function HomeExperience() {
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
                 How Natural Slim Care Works in Your Body
               </p>
-              <h2 className="font-serif text-3xl leading-[1.12] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-5xl">
-                A powerful blend of traditional herbs that work with your body naturally.
+              <h2 className="font-serif text-3xl leading-[1.12] tracking-[-0.02em] text-foreground sm:text-4xl">
+                A blend of traditional herbs designed to support everyday wellness naturally.
               </h2>
-              <p className="text-base leading-relaxed text-muted-foreground max-w-2xl">
-                Designed to support your daily wellness journey alongside a balanced diet and
-                active lifestyle—with transparent, declared ingredients.
-              </p>
-
               <div className="flex flex-wrap gap-2 pt-2">
                 {TRUST_BADGES.map((badge) => (
                   <span
                     key={badge}
                     className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-foreground"
                   >
-                    <Check className="h-3.5 w-3.5 text-primary" />
+                    <Check className="h-3.5 w-3.5 text-leaf" />
                     {badge}
                   </span>
                 ))}
@@ -561,7 +472,7 @@ export function HomeExperience() {
             {SLIM_CARE_BODY_BENEFITS.map((benefit) => (
               <div
                 key={benefit.number}
-                className="body-benefit-card rounded-xl border border-border bg-surface-elevated p-6 space-y-2.5"
+                className="rounded-xl border border-border bg-surface-elevated p-6 space-y-2.5"
               >
                 <span className="font-mono text-xs font-medium text-accent-text">
                   {benefit.number}
@@ -574,16 +485,10 @@ export function HomeExperience() {
             ))}
           </div>
 
-          <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                The Result — A Lighter, Healthier You
-              </p>
-              <p className="text-sm text-muted-foreground">
-                Mix 2 spoons in lukewarm water and drink on an empty stomach in the morning and
-                night.
-              </p>
-            </div>
+          <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+              The Result — A Lighter, Healthier You
+            </p>
             <div className="flex flex-wrap gap-2.5">
               {SLIM_CARE_RESULT_PILLARS.map((pillar) => (
                 <span
@@ -598,19 +503,19 @@ export function HomeExperience() {
         </div>
       </section>
 
-      {/* 05 — PREPARATION / ROUTINE */}
-      <section id="simple-routine" className="border-b border-border bg-background py-16 sm:py-24">
+      {/* SCENE 06 — PRODUCT PREPARATION */}
+      <section id="simple-routine" className="border-b border-border bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              Simple Routine
+              Product Preparation
             </p>
             <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-              Understand how to use it
+              Simple instructions. Clear information.
             </h2>
             <p className="text-base text-muted-foreground">
-              Mix 2 spoons in lukewarm water and drink on an empty stomach in the morning and
-              night. Always follow the printed pack instructions.
+              Mix 2 level teaspoons in lukewarm water. Always follow the printed product label
+              instructions.
             </p>
           </div>
 
@@ -625,7 +530,7 @@ export function HomeExperience() {
                   key={dir.step}
                   className="routine-step relative rounded-xl border border-border bg-surface-elevated p-6 sm:p-8 space-y-3"
                 >
-                  <span className="inline-block rounded-full bg-secondary px-3 py-1 font-mono text-xs font-medium text-accent-text">
+                  <span className="inline-block rounded-full bg-secondary px-3 py-1 font-mono text-xs font-medium text-primary">
                     STEP {dir.step}
                   </span>
                   <h3 className="font-serif text-xl font-medium text-foreground">{dir.title}</h3>
@@ -637,19 +542,18 @@ export function HomeExperience() {
         </div>
       </section>
 
-      {/* 06 — WHY HERBAL N */}
-      <section id="why-herbaln" className="border-b border-border bg-surface py-16 sm:py-24">
+      {/* SCENE 07 — WHY HERBALN */}
+      <section id="why-herbaln" className="border-b border-border bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              The Herbal N Difference
+              Why HerbalN
             </p>
             <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-              A little more clarity. A little less pressure.
+              A conversation before a commitment.
             </h2>
             <p className="text-base text-muted-foreground">
-              We&apos;d rather answer your questions first than ask you to order without
-              understanding.
+              Because choosing a wellness product should begin with understanding.
             </p>
           </div>
 
@@ -657,7 +561,7 @@ export function HomeExperience() {
             {WHY_HERBALN.map((item) => (
               <div
                 key={item.number}
-                className="why-pillar rounded-xl border border-border bg-background p-6 space-y-3"
+                className="why-pillar rounded-xl border border-border bg-surface p-6 space-y-3"
               >
                 <span className="font-mono text-xs font-medium text-accent-text">
                   {item.number}
@@ -670,109 +574,90 @@ export function HomeExperience() {
         </div>
       </section>
 
-      {/* 06B — PLEASE READ BEFORE YOU ORDER */}
-      <section
-        id="before-you-order"
-        className="border-b border-border bg-background py-16 sm:py-24"
-      >
+      {/* SCENE 08 — THE HUMAN CONNECTION */}
+      <section id="human-connection" className="border-b border-border bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-8 rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-3">
+            <div className="lg:col-span-8 rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8 space-y-4">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                Please Read Before You Order
+                Questions? Let&apos;s Talk.
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-foreground">
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-foreground">
                 Placing your order doesn&apos;t qualify your product for automatic delivery.
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground">
-                Because we truly care about your wellness, every order placed will be personally
-                connected with our product expert.
+                Our team is here to help explain the product and answer your questions before you
+                decide. Every enquiry is personally connected with our product expert.
               </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <button
+                  type="button"
+                  onClick={() => openCallback()}
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+                >
+                  <PhoneCall className="h-4 w-4" />
+                  Request a Call
+                </button>
+                <span className="text-xs text-muted-foreground">
+                  Your request is an enquiry, not an order. No obligation to purchase.
+                </span>
+              </div>
             </div>
 
-            <div className="lg:col-span-4 rounded-2xl border border-primary/25 bg-primary p-6 sm:p-8 text-primary-foreground flex flex-col justify-between space-y-4">
+            <div className="lg:col-span-4 rounded-2xl bg-primary p-6 sm:p-8 text-primary-foreground flex flex-col justify-between space-y-4">
               <div className="space-y-1">
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground/75">
                   A Quick Conversation Matters
                 </p>
-                <p className="font-mono text-3xl font-semibold tracking-tight">
+                <p className="font-mono text-2xl sm:text-3xl font-semibold tracking-tight">
                   AVG. TALK TIME: 12 MIN
                 </p>
               </div>
               <p className="text-sm leading-relaxed text-primary-foreground/85">
-                Please spare the call and understand the product before you purchase.
+                Please spare the call and understand the product before you confirm your COD order.
               </p>
             </div>
           </div>
 
-          <div className="space-y-6">
-            <h3 className="font-serif text-2xl sm:text-3xl font-medium text-foreground">
-              What happens after you place your order?
-            </h3>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {PRE_ORDER_CALL_STEPS.map((item) => (
-                <div
-                  key={item.step}
-                  className="rounded-xl border border-border bg-surface-elevated p-6 space-y-2.5"
-                >
-                  <span className="font-mono text-xs font-semibold text-accent-text">
-                    {item.step}
-                  </span>
-                  <h4 className="font-serif text-lg font-medium text-foreground">{item.title}</h4>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {PRE_ORDER_CALL_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-xl border border-border bg-background p-6 space-y-2.5"
+              >
+                <span className="font-mono text-xs font-semibold text-accent-text">
+                  {item.step}
+                </span>
+                <h3 className="font-serif text-lg font-medium text-foreground">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+              </div>
+            ))}
           </div>
 
-          <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <h3 className="font-serif text-2xl font-medium text-foreground">
-                Why Choose Natural Slim Care?
-              </h3>
-              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                Your Wellness Journey Starts With Understanding
-              </span>
-            </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {WHY_CHOOSE_SLIM_CARE.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-xl border border-border bg-background p-5 space-y-1.5"
-                >
-                  <p className="text-sm font-semibold text-foreground">{item.title}</p>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {WHY_CHOOSE_SLIM_CARE.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-xl border border-border bg-surface-elevated p-5 space-y-1.5"
+              >
+                <p className="text-sm font-semibold text-foreground">{item.title}</p>
+                <p className="text-xs leading-relaxed text-muted-foreground">{item.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 07 — 5-STEP ORDERING JOURNEY (SCROLL-SCRUBBED) */}
+      {/* SCENE 09 — HOW ORDERING WORKS */}
       <section id="ordering-journey" className="border-b border-border bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-2 max-w-xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                How Ordering Works
-              </p>
-              <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-                Enquire. Understand. Decide. Confirm.
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => openCallback()}
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground self-start transition-transform hover:-translate-y-0.5"
-            >
-              <PhoneCall className="h-4 w-4" />
-              Request a Call
-            </button>
+          <div className="space-y-2 max-w-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+              How Ordering Works
+            </p>
+            <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
+              Understand first. Decide with confidence.
+            </h2>
           </div>
 
           <div className="space-y-6">
@@ -800,7 +685,7 @@ export function HomeExperience() {
         </div>
       </section>
 
-      {/* 07B — CUSTOMER STORIES */}
+      {/* CUSTOMER-SHARED PHOTOS */}
       <section
         id="customer-stories"
         className="border-b border-border bg-surface/60 py-16 sm:py-24"
@@ -825,7 +710,7 @@ export function HomeExperience() {
             {CUSTOMER_STORIES.map((story) => (
               <figure
                 key={story.src}
-                className="story-card group overflow-hidden rounded-xl border border-border bg-surface-elevated"
+                className="group overflow-hidden rounded-xl border border-border bg-surface-elevated"
               >
                 <div className="relative aspect-square w-full overflow-hidden">
                   <Image
@@ -842,7 +727,7 @@ export function HomeExperience() {
         </div>
       </section>
 
-      {/* 08 — FAQS */}
+      {/* FAQS */}
       <section className="border-b border-border bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-6 lg:px-12 space-y-10">
           <div className="space-y-2">
@@ -858,36 +743,37 @@ export function HomeExperience() {
         </div>
       </section>
 
-      {/* 09 — FINAL CTA */}
+      {/* SCENE 10 — FINAL CONVERSION */}
       <section className="bg-primary py-20 sm:py-28 text-primary-foreground">
-        <div className="mx-auto max-w-4xl px-6 text-center space-y-6 lg:px-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground/75">
-            Talk Before You Decide
-          </p>
-          <h2 className="font-serif text-3xl leading-[1.12] tracking-[-0.02em] sm:text-5xl">
-            Your decision should start with understanding.
-          </h2>
-          <p className="mx-auto max-w-xl text-base leading-relaxed text-primary-foreground/85">
-            Have questions about ingredients, preparation, or COD delivery? Request a call with our
-            Chennai support team. No obligation to buy.
-          </p>
+        <div className="mx-auto max-w-4xl px-6 text-center space-y-8 lg:px-12">
+          <div className="space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground/75">
+              Final Step · Talk to Our Team
+            </p>
+            <h2 className="font-serif text-3xl leading-[1.12] tracking-[-0.02em] sm:text-5xl">
+              Your questions deserve a conversation.
+            </h2>
+            <p className="mx-auto max-w-xl text-base leading-relaxed text-primary-foreground/85">
+              Explore Natural Slim Care, speak with our team, and decide when you&apos;re ready.
+            </p>
+          </div>
 
-          <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
-            <button
-              type="button"
-              onClick={() => openCallback()}
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-background px-8 py-3.5 text-sm font-semibold text-foreground transition-transform hover:-translate-y-0.5"
+          <InlineCallbackForm />
+
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link
+              href="#inside-the-blend"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/30 px-7 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
             >
-              <PhoneCall className="h-4 w-4 text-primary" />
-              Request a Call
-            </button>
+              Explore the Ingredients
+            </Link>
             <a
               href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
                 "Hello Herbal N, I would like to learn more about your products."
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-primary-foreground/30 px-8 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/30 px-7 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
             >
               <MessageCircle className="h-4 w-4" />
               Ask Us on WhatsApp

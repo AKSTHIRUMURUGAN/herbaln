@@ -1,47 +1,27 @@
-# Herbal N — Implementation Plan
+# Herbal N — Master Implementation Plan (Phases 1–8)
 
-> Grounded in [DESIGN_SYSTEM.md](file:///C:/Users/LENOVO/Desktop/herbaln/DESIGN_SYSTEM.md), [client.md](file:///C:/Users/LENOVO/Desktop/herbaln/client.md), [herbaln.md](file:///C:/Users/LENOVO/Desktop/herbaln/herbaln.md), [productstory.md](file:///C:/Users/LENOVO/Desktop/herbaln/productstory.md), and [3dflow.md](file:///C:/Users/LENOVO/Desktop/herbaln/3dflow.md).
-
----
-
-## 1. Non-Negotiable Architecture Rules
-- **Business Model:** Trust-first, call-assisted, **COD-only** workflow. Zero cart, zero instant checkout, zero "Buy Now" / "Add to Cart", and **no public prices** on product cards or product pages.
-- **Primary Conversion:** `Request a Call` (callback enquiry form with `Name`, `Phone`, `Product of interest`, optional `Preferred call time`, optional `Question/message`) + optional WhatsApp enquiry (`+91 9940422897`).
-- **Content Integrity:** Exact declared ingredients and quantities only; no fabricated customer counts, reviews, before/afters, discount codes, or disease-cure claims.
+> **Grounded in:** [DESIGN_SYSTEM.md](file:///C:/Users/LENOVO/Desktop/herbaln/DESIGN_SYSTEM.md), [STORYBOARD.md](file:///C:/Users/LENOVO/Desktop/herbaln/STORYBOARD.md), [ANIMATION_GUIDELINES.md](file:///C:/Users/LENOVO/Desktop/herbaln/ANIMATION_GUIDELINES.md), [ASSET_MANIFEST.md](file:///C:/Users/LENOVO/Desktop/herbaln/ASSET_MANIFEST.md), and [CONTENT_VERIFICATION.md](file:///C:/Users/LENOVO/Desktop/herbaln/CONTENT_VERIFICATION.md).
 
 ---
 
-## 2. Visual & Motion Architecture
-- **Tokens & Typography:** Split-Complementary Botanical-Mineral palette (`#F7F5F0` Warm Mineral Vellum, `#1A3431` Deep Eucalyptus, `#9E5A2B` Burnished Ochre, `#131B1A` Mineral Obsidian) + `Fraunces` (Display/Headings), `Plus Jakarta Sans` (Body/UI), `JetBrains Mono` (Tabular quantities/indices).
-- **Smooth Scroll:** `Lenis` synchronized with `GSAP ScrollTrigger` via a global `SmoothScrollProvider`, disabled cleanly when `prefers-reduced-motion: reduce` is active.
-- **Scroll Storytelling (GSAP + ScrollTrigger):**
-  - Top scroll-progress hairline bar (`scaleX` linked to scroll).
-  - Staggered ingredient grid reveal ("Inside the Blend").
-  - Sequential 3-step preparation & 5-step ordering journey reveal.
-- **Interactive UI & 3D (Motion + React Three Fiber):**
-  - `motion/react` for expandable ingredient cards, FAQ accordions, mobile navigation drawer, and callback modal/drawer.
-  - Lightweight, dynamically imported (`ssr: false`) 3D Botanical Apothecary Vessel (`@react-three/fiber` + `@react-three/drei`) for the interactive product presentation, with graceful static fallback on reduced-motion.
+## Phase Status Overview
 
----
-
-## 3. Route & Component Map
-| Route | Purpose | Legacy Redirects |
+| Phase | Scope | Status |
 |---|---|---|
-| `/` | 9-section editorial homepage & scroll story | — |
-| `/products` | Product discovery (Natural Slim Care & Ortho Pain Relief Oil) | `/collections/all` |
-| `/products/naturalslimcare` | Natural Slim Care (100 g, 8 declared ingredients, 3-step prep) | — |
-| `/products/ortho-pain-relief-oil` | Ortho Pain Relief Oil (50 ml, 6 ingredients, 5-step massage) | `/products/aloevera-shampoo-cleans-gently-and-nourishes-hair` |
-| `/about` | Optimus Leap, Chennai & Coonoor manufacturing, Mission & Vision | `/pages/about-us` |
-| `/lab-reports` | Transparent Quality & Lab Reports hub (no fabricated PDFs) | `/pages/lab-reports` |
-| `/contact` | Chennai contact details, hours, WhatsApp & validated enquiry form | `/pages/contact` |
-| `/policies/shipping` | Call-first COD dispatch & Tamil Nadu / Pan-India delivery rules | `/policies/shipping-policy` |
-| `/policies/refund` | Pre-dispatch cancellation & damaged/wrong item policy | `/policies/refund-policy` |
-| `/policies/privacy` | DPDP Act 2023 aligned privacy notice & call-consent scope | `/policies/privacy-policy` |
-| `/policies/terms` | Terms of Service (personal use, COD confirmation, Chennai jurisdiction) | `/policies/terms-of-service` |
+| **Phase 1 — Research & Audit** | Audited repo, `herbaln.md`, `client.md`, `productstory.md`, `3dflow.md`, and `public/` assets. | **Done** |
+| **Phase 2 — Creative Direction** | Created `DESIGN_SYSTEM.md`, `STORYBOARD.md`, `ANIMATION_GUIDELINES.md`, `ASSET_MANIFEST.md`, `CONTENT_VERIFICATION.md`, `MEDIA_PROMPTS.md`, `IMPLEMENTATION_PLAN.md`. | **Done** |
+| **Phase 3 — Visual Asset Production** | Generate & drop `hero-scroll.mp4`, `hero-scroll-poster.webp`, `hero-editorial.webp`, `ingredient-origin.webp`, `preparation-editorial.webp`, `ortho-editorial.webp`, `coonoor-story.webp` into `public/media/` using [MEDIA_PROMPTS.md](file:///C:/Users/LENOVO/Desktop/herbaln/MEDIA_PROMPTS.md). | **Next (User / Media Pass)** |
+| **Phase 4 — Homepage Refactor** | Align [HomeExperience.tsx](file:///C:/Users/LENOVO/Desktop/herbaln/components/HomeExperience.tsx) to exact 10-scene `STORYBOARD.md` order + integrate `ScrollVideoExperience.tsx` when `public/media/hero-scroll.mp4` is ready. | **Planned** |
+| **Phase 5 — Natural Slim Care Page** | Modularize `components/product/*` (`ProductHero`, `ProductGallery`, `IngredientCard`, `ProductInformation`, `ProductFAQ`, `CallbackForm`) on `/products/naturalslimcare`. | **Baseline Live · Refinement Planned** |
+| **Phase 6 — Ortho Pain Relief Oil** | Separate editorial story & verified external-use experience on `/products/ortho-pain-relief-oil`. | **Baseline Live · Refinement Planned** |
+| **Phase 7 — Motion & Responsive Polish** | Tune `ScrollVideoExperience` forward/reverse seek, mobile crops, typography measure, and Core Web Vitals. | **Planned** |
+| **Phase 8 — Final QA** | Verify zero cart/checkout, explicit COD confirmation messaging, zero console errors, zero overflow, and reduced-motion fallbacks. | **Planned** |
 
 ---
 
-## 4. Verification Plan
-1. `npx tsc --noEmit` — zero TypeScript errors.
-2. `npm run build` — clean Next.js 16 production build across all routes.
-3. Browser Visual QA (Playwright) — inspect desktop (`1440×900`) and mobile (`390×844`) viewports, test callback modal validation & success state, expandable ingredient cards, FAQ accordion, and verify zero horizontal overflow or console errors.
+## Target Component & Media Architecture
+- `components/experience/`: `HomeExperience.tsx`, `ScrollVideoExperience.tsx`, `IngredientStory.tsx`, `FaqAccordion.tsx`
+- `components/product/`: `ProductDetailView.tsx`, `CallbackModal.tsx`
+- `components/layout/`: `SiteHeader.tsx`, `SiteFooter.tsx`, `SmoothScrollProvider.tsx`
+- `public/assets/`: Locked original `.jpg`/`.png` product & community assets (live)
+- `public/media/`: Upcoming scroll-video & editorial stills (`hero-scroll.mp4`, `hero-scroll-poster.webp`, `hero-editorial.webp`, `ingredient-origin.webp`, `preparation-editorial.webp`, `ortho-editorial.webp`, `coonoor-story.webp`)
