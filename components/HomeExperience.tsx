@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, Check, MessageCircle, PhoneCall, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, MessageCircle, PhoneCall } from "lucide-react";
 import {
   BRAND,
   CUSTOMER_STORIES,
@@ -40,24 +40,6 @@ export function HomeExperience() {
     if (prefersReduced || !rootRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Scene 01 — Hero Lead + Support entrance
-      gsap.fromTo(
-        ".hero-stagger",
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.85, stagger: 0.1, ease: "power3.out" }
-      );
-
-      gsap.to(".hero-visual-parallax", {
-        y: -24,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero-section",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
       // Scene 02 — Botanical Origin hairline & cards
       gsap.fromTo(
         ".origin-line",
@@ -187,70 +169,8 @@ export function HomeExperience() {
 
   return (
     <div ref={rootRef} className="overflow-x-clip">
-      {/* SCENE 01 — THE FIRST IMPRESSION */}
-      <section
-        id="hero-section"
-        className="relative border-b border-border bg-background py-16 sm:py-24 lg:py-28"
-      >
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:gap-16 lg:px-12">
-          <div className="lg:col-span-7 space-y-6">
-            <p className="hero-stagger inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              <ShieldCheck className="h-3.5 w-3.5 text-leaf" />
-              Trust-First Herbal Wellness · COD Only
-            </p>
-
-            <h1 className="hero-stagger font-serif text-[2.5rem] leading-[1.06] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-[4.25rem]">
-              Wellness begins with understanding.
-            </h1>
-
-            <p className="hero-stagger max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Discover the ingredients, explore the product and make your choice with clarity.
-              We&apos;d rather answer your questions first than ask you to order without
-              understanding.
-            </p>
-
-            <div className="hero-stagger flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-              <Link
-                href="/products/naturalslimcare"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                Explore Natural Slim Care
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-
-              <Link
-                href="#why-herbaln"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface-elevated px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                Why HerbalN
-              </Link>
-            </div>
-
-            <p className="hero-stagger text-xs text-muted-foreground">
-              A conversation is an enquiry, not an order. No obligation to purchase.
-            </p>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="hero-visual-parallax relative rounded-2xl border border-border bg-surface/80 p-3 sm:p-4 shadow-sm">
-              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-surface-elevated">
-                <Image
-                  src="/assets/natural-slim-care-call-first.jpg"
-                  alt="Natural Slim Care — call-first explanation before COD dispatch"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-              <div className="mt-3 flex items-center justify-between px-1 text-xs text-muted-foreground">
-                <span>Manufactured in Coonoor, Tamil Nadu</span>
-                <span className="font-mono text-accent-text">COD Confirmed</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* SCENE 01 — INITIAL SCROLLABLE VIDEO HERO */}
+      <ScrollVideoExperience videoSrc="/open_video.mp4" />
 
       {/* SCENE 02 — THE BOTANICAL ORIGIN */}
       <section id="botanical-origin" className="border-b border-border bg-background py-16 sm:py-24">
@@ -287,9 +207,6 @@ export function HomeExperience() {
           </div>
         </div>
       </section>
-
-      {/* SCENE 03 — THE SIGNATURE INGREDIENT CONVERGENCE */}
-      <ScrollVideoExperience />
 
       {/* SCENE 04 — THE PRODUCT REVEAL */}
       <section id="products-spotlight" className="border-b border-border bg-background py-16 sm:py-24">
