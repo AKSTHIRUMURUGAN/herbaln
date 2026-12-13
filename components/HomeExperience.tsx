@@ -327,7 +327,7 @@ export function HomeExperience() {
             <div className="hero-visual-parallax relative rounded-2xl border border-border bg-surface/70 p-3 sm:p-4 shadow-sm">
               <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-surface-elevated">
                 <Image
-                  src="/014_Website_Poster_1_About_order_placing_550x.jfif"
+                  src="/assets/natural-slim-care-call-first.jpg"
                   alt="Natural Slim Care — call-first explanation before COD dispatch"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
@@ -547,7 +547,7 @@ export function HomeExperience() {
             <div className="lg:col-span-5">
               <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-surface p-3">
                 <Image
-                  src="/016_Website_poster_of_natural_slim_care_550x.jfif"
+                  src="/assets/natural-slim-care-benefits.jpg"
                   alt="How Natural Slim Care works in your body"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"

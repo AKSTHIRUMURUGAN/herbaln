@@ -29,7 +29,7 @@ export function SiteHeader() {
           className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring rounded-sm"
         >
           <Image
-            src="/001_Blue_Background_Minimalist_Business_Logo_7_100x@2x.png"
+            src="/assets/herbaln-logo.png"
             alt="Herbal N logo"
             width={40}
             height={40}

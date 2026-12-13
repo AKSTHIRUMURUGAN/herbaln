@@ -1,33 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  /* Perceptual Brand Surfaces (Split-Complementary Botanical-Mineral Harmony) */
-  --background: #F7F5F0;
-  --foreground: #131B1A;
-  --surface: #EFECE5;
-  --surface-foreground: #131B1A;
+  /* Official Herbal N Logo Palette + Accessible System Neutrals */
+  --background: #F6F7F2;
+  --foreground: #111A14;
+  --surface: #ECF0E9;
+  --surface-foreground: #111A14;
   --surface-elevated: #FFFFFF;
-  --muted: #E8E4DC;
-  --muted-foreground: #4B5855;
+  --muted: #E2E8DF;
+  --muted-foreground: #4B584E;
 
-  /* Brand Identity */
-  --brand-primary: #1A3431;
-  --brand-primary-foreground: #F7F5F0;
-  --brand-secondary: #E4ECE9;
-  --brand-secondary-foreground: #1A3431;
-  --brand-accent: #9E5A2B;
-  --brand-accent-foreground: #FFFFFF;
-  --brand-accent-text: #85481F;
+  /* Brand Identity (#144D29 Deep Herbal Green, #0E9F4D Leaf Green, #F38B1C Logo Orange) */
+  --brand-primary: #144D29;
+  --brand-primary-foreground: #FFFFFF;
+  --brand-secondary: #E6F4EC;
+  --brand-secondary-foreground: #144D29;
+  --brand-leaf: #0E9F4D;
+  --brand-accent: #F38B1C;
+  --brand-accent-foreground: #111A14;
+  --brand-accent-text: #9E5200;
 
   /* Structural & Interaction */
-  --border: #E3DFD7;
-  --input: #D5D0C6;
-  --ring: #9E5A2B;
+  --border: #DFE4DC;
+  --input: #CDD5CA;
+  --ring: #0E9F4D;
 
   /* Semantic Status */
-  --success: #1F5C3A;
+  --success: #144D29;
   --success-foreground: #FFFFFF;
-  --warning: #7D4E00;
+  --warning: #9E5200;
   --warning-foreground: #FFFFFF;
   --destructive: #A62626;
   --destructive-foreground: #FFFFFF;
@@ -46,6 +47,7 @@
   --color-primary-foreground: var(--brand-primary-foreground);
   --color-secondary: var(--brand-secondary);
   --color-secondary-foreground: var(--brand-secondary-foreground);
+  --color-leaf: var(--brand-leaf);
   --color-accent: var(--brand-accent);
   --color-accent-foreground: var(--brand-accent-foreground);
   --color-accent-text: var(--brand-accent-text);

@@ -27,7 +27,7 @@ export interface ProductSpec {
 
 export const BRAND = {
   name: "Herbal N",
-  logo: "/001_Blue_Background_Minimalist_Business_Logo_7_100x@2x.png",
+  logo: "/assets/herbaln-logo.png",
   legalEntity: "Optimus Leap (Herbal N)",
   tagline: "Traditional Ingredients. Thoughtful Formulations. Everyday Wellness.",
   positioning: "Understand what goes into it. Understand how to use it. Talk to us before you decide.",
@@ -136,8 +136,8 @@ export const PRODUCTS: ProductSpec[] = [
       "Natural does not automatically mean suitable for everyone—if you are pregnant, nursing, or under medical supervision, consult a qualified healthcare professional first.",
       "Our team will walk through usage, ingredients, and precautions with you on a call before confirming any COD order.",
     ],
-    posterImage: "/014_Website_Poster_1_About_order_placing_550x.jfif",
-    secondaryImage: "/016_Website_poster_of_natural_slim_care_550x.jfif",
+    posterImage: "/assets/natural-slim-care-call-first.jpg",
+    secondaryImage: "/assets/natural-slim-care-benefits.jpg",
     accentTone: "eucalyptus",
   },
   {
@@ -223,8 +223,8 @@ export const PRODUCTS: ProductSpec[] = [
       "Store in a cool, dry place away from direct sunlight.",
       "Speak with our team before ordering if you have questions about suitability or external use.",
     ],
-    posterImage: "/018_orthopainoilherbaln1_550x.jfif",
-    secondaryImage: "/020_orthopainoilherbaln2.jfif",
+    posterImage: "/assets/ortho-pain-relief-oil-1.jpg",
+    secondaryImage: "/assets/ortho-pain-relief-oil-2.jpg",
     accentTone: "ochre",
   },
 ];
@@ -325,37 +325,37 @@ export const HOMEPAGE_FAQS = [
 
 export const CUSTOMER_STORIES = [
   {
-    src: "/060_Insta_shop_Down_4-8_500x.jfif",
+    src: "/assets/story-1.jpg",
     alt: "Customer holding Natural Slim Care pack in a before-and-after comparison",
     caption: "Customer-shared Natural Slim Care routine update",
   },
   {
-    src: "/061_Insta_shop_Down_4-4_500x.jfif",
+    src: "/assets/story-2.jpg",
     alt: "Customer sharing a before-and-after update with Natural Slim Care",
     caption: "Customer-shared Natural Slim Care journey",
   },
   {
-    src: "/062_Insta_shop_Down_4-5_500x.jfif",
+    src: "/assets/story-3.jpg",
     alt: "Customer before-and-after photo shared with Herbal N",
     caption: "Customer-shared wellness routine photo",
   },
   {
-    src: "/063_Insta_shop_Down_4-6_500x.jfif",
+    src: "/assets/story-4.jpg",
     alt: "Customer sharing before-and-after progress with Herbal N",
     caption: "Customer-shared experience",
   },
   {
-    src: "/064_Insta_shop_Down_4-7_500x.jfif",
+    src: "/assets/story-5.jpg",
     alt: "Customer before-and-after photo shared on Herbal N social",
     caption: "Customer-shared routine update",
   },
 ] as const;
 
 export const BRAND_BANNERS = [
-  { src: "/056_BANNER_1_600x.png", alt: "Purely Herbal" },
-  { src: "/057_BANNER_2_600x.png", alt: "Naturally Balanced" },
-  { src: "/058_BANNER_3_600x.png", alt: "Everyday Herbal Care" },
-  { src: "/059_BANNER_4_600x.png", alt: "Nature First Wellness" },
+  { src: "/assets/banner-1.png", alt: "Purely Herbal" },
+  { src: "/assets/banner-2.png", alt: "Naturally Balanced" },
+  { src: "/assets/banner-3.png", alt: "Everyday Herbal Care" },
+  { src: "/assets/banner-4.png", alt: "Nature First Wellness" },
 ] as const;
 
 export const PRE_ORDER_CALL_STEPS = [

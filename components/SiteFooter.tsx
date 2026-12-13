@@ -16,7 +16,7 @@ export function SiteFooter() {
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
               <Image
-                src="/001_Blue_Background_Minimalist_Business_Logo_7_100x@2x.png"
+                src="/assets/herbaln-logo.png"
                 alt="Herbal N logo"
                 width={40}
                 height={40}
