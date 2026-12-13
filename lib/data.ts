@@ -1,8 +1,17 @@
+export type BenefitIconKey = "leaf" | "sprout" | "flame" | "droplets" | "activity" | "shield";
+
+export interface IngredientBenefit {
+  label: string;
+  icon: BenefitIconKey;
+}
+
 export interface IngredientItem {
   name: string;
   botanicalName: string;
   quantity: string;
   role: string;
+  image: string;
+  benefits: IngredientBenefit[];
 }
 
 export interface ProductSpec {
@@ -22,6 +31,8 @@ export interface ProductSpec {
   storageAndPrecautions: string[];
   posterImage?: string;
   secondaryImage?: string;
+  transparentImage: string;
+  routineVideo?: string;
   accentTone: "eucalyptus" | "ochre";
 }
 
@@ -66,48 +77,96 @@ export const PRODUCTS: ProductSpec[] = [
         botanicalName: "Terminalia chebula",
         quantity: "25 g",
         role: "Traditional botanical fruit widely referenced in classical South Indian wellness formulations.",
+        image: "/assets/ingredients/kadukkai.jpg",
+        benefits: [
+          { label: "Supports natural digestion and gut regularity", icon: "leaf" },
+          { label: "Traditionally used for gentle internal cleansing", icon: "sprout" },
+          { label: "Helps maintain everyday digestive balance", icon: "shield" },
+        ],
       },
       {
         name: "Mudakathan",
         botanicalName: "Cardiospermum halicacabum",
         quantity: "15 g",
         role: "Climbing herbal leaf traditionally included in everyday South Indian preparations.",
+        image: "/assets/ingredients/mudakathan.jpg",
+        benefits: [
+          { label: "Supports joint comfort and everyday mobility", icon: "activity" },
+          { label: "Traditionally valued for soothing stiffness", icon: "leaf" },
+          { label: "Complements an active daily routine", icon: "sprout" },
+        ],
       },
       {
         name: "Kuppaimeni",
         botanicalName: "Acalypha indica",
         quantity: "10 g",
         role: "Traditional herbaceous plant used in regional herbal blends.",
+        image: "/assets/ingredients/kuppaimeni.jpg",
+        benefits: [
+          { label: "Supports natural cleansing traditions", icon: "sprout" },
+          { label: "Helps maintain balanced gut function", icon: "leaf" },
+          { label: "Part of traditional South Indian herbal care", icon: "shield" },
+        ],
       },
       {
         name: "Athimadhuram",
         botanicalName: "Glycyrrhiza glabra",
         quantity: "10 g",
         role: "Licorice root traditionally used to balance herbal blends with natural smoothness.",
+        image: "/assets/ingredients/athimadhuram.jpg",
+        benefits: [
+          { label: "Helps soothe the digestive tract naturally", icon: "droplets" },
+          { label: "Balances sharper botanicals in the blend", icon: "leaf" },
+          { label: "Supports calm digestive comfort", icon: "shield" },
+        ],
       },
       {
         name: "Milagu",
         botanicalName: "Piper nigrum",
         quantity: "10 g",
         role: "Black peppercorn included as part of the traditional warming spice triad.",
+        image: "/assets/ingredients/milagu.jpg",
+        benefits: [
+          { label: "Supports digestive enzyme activity", icon: "flame" },
+          { label: "Helps reduce post-meal heaviness", icon: "activity" },
+          { label: "Enhances absorption of botanical blends", icon: "sprout" },
+        ],
       },
       {
         name: "Thippili",
         botanicalName: "Piper longum",
         quantity: "10 g",
         role: "Long pepper fruit traditionally paired with black pepper and dry ginger.",
+        image: "/assets/ingredients/thippili.jpg",
+        benefits: [
+          { label: "Warming spice supporting natural metabolism", icon: "flame" },
+          { label: "Supports comfortable digestion", icon: "leaf" },
+          { label: "Pairs traditionally with Milagu and Inji", icon: "sprout" },
+        ],
       },
       {
         name: "Inji",
         botanicalName: "Zingiber officinale",
         quantity: "10 g",
         role: "Dried ginger rhizome commonly used in traditional warm-water herbal routines.",
+        image: "/assets/ingredients/inji.jpg",
+        benefits: [
+          { label: "Helps ease bloating and digestive discomfort", icon: "flame" },
+          { label: "Supports smooth breakdown of food", icon: "activity" },
+          { label: "Ideal for lukewarm morning & night routines", icon: "droplets" },
+        ],
       },
       {
         name: "Indhuppu",
         botanicalName: "Rock Salt",
         quantity: "10 g",
         role: "Natural mineral rock salt measured into the 100 g formulation.",
+        image: "/assets/ingredients/indhuppu.jpg",
+        benefits: [
+          { label: "Provides natural trace minerals in the blend", icon: "shield" },
+          { label: "Supports hydration and digestive readiness", icon: "droplets" },
+          { label: "Traditional seasoning for herbal preparations", icon: "leaf" },
+        ],
       },
     ],
     ingredientsNote:
@@ -138,6 +197,8 @@ export const PRODUCTS: ProductSpec[] = [
     ],
     posterImage: "/assets/natural-slim-care-call-first.jpg",
     secondaryImage: "/assets/natural-slim-care-benefits.jpg",
+    transparentImage: "/assets/nsc.png",
+    routineVideo: "/wd.webm",
     accentTone: "eucalyptus",
   },
   {
@@ -165,36 +226,72 @@ export const PRODUCTS: ProductSpec[] = [
         botanicalName: "Pongamia pinnata",
         quantity: "Base Blend",
         role: "Traditional botanical seed oil used in external massage formulations.",
+        image: "/assets/ingredients/pungam.jpg",
+        benefits: [
+          { label: "Supports soothing relief for tired muscles", icon: "droplets" },
+          { label: "Traditionally used in external joint massage", icon: "activity" },
+          { label: "Calms surface tension on application", icon: "leaf" },
+        ],
       },
       {
         name: "Iluppai Oil",
         botanicalName: "Madhuca longifolia",
         quantity: "Base Blend",
         role: "Traditional emollient oil valued for skin nourishment during massage.",
+        image: "/assets/ingredients/iluppai.jpg",
+        benefits: [
+          { label: "Nourishes skin during circular massage", icon: "droplets" },
+          { label: "Supports comfort around stiff joints", icon: "activity" },
+          { label: "Traditional botanical emollient base", icon: "leaf" },
+        ],
       },
       {
         name: "Castor Oil",
         botanicalName: "Ricinus communis",
         quantity: "Base Blend",
         role: "Rich carrier oil that allows slow, steady massage absorption.",
+        image: "/assets/ingredients/castor.jpg",
+        benefits: [
+          { label: "Allows deep, steady massage glide", icon: "droplets" },
+          { label: "Helps relax tight muscle areas", icon: "flame" },
+          { label: "Supports warming skin absorption", icon: "shield" },
+        ],
       },
       {
         name: "Veppalai Oil",
         botanicalName: "Wrightia tinctoria",
         quantity: "Botanical Infusion",
         role: "Traditional South Indian leaf oil used in topical herbal preparations.",
+        image: "/assets/ingredients/veppalai.jpg",
+        benefits: [
+          { label: "Supports calm skin comfort during massage", icon: "leaf" },
+          { label: "Traditionally infused for topical wellness", icon: "sprout" },
+          { label: "Helps ease everyday surface tension", icon: "shield" },
+        ],
       },
       {
         name: "Veliparuthi",
         botanicalName: "Pergularia daemia",
         quantity: "Botanical Infusion",
         role: "Traditional herb included to support joint comfort in external applications.",
+        image: "/assets/ingredients/veliparuthi.jpg",
+        benefits: [
+          { label: "Supports joint flexibility and ease of movement", icon: "activity" },
+          { label: "Traditional botanical leaf for topical care", icon: "leaf" },
+          { label: "Complements warm circular massage", icon: "flame" },
+        ],
       },
       {
         name: "Mudakathan",
         botanicalName: "Cardiospermum halicacabum",
         quantity: "Botanical Infusion",
         role: "Traditional botanical leaf paired with warm massage oils.",
+        image: "/assets/ingredients/mudakathan.jpg",
+        benefits: [
+          { label: "Supports long-term joint mobility routines", icon: "activity" },
+          { label: "Traditionally paired with warm herbal oils", icon: "sprout" },
+          { label: "Botanical care for external use", icon: "leaf" },
+        ],
       },
     ],
     ingredientsNote:
@@ -225,6 +322,7 @@ export const PRODUCTS: ProductSpec[] = [
     ],
     posterImage: "/assets/ortho-pain-relief-oil-1.jpg",
     secondaryImage: "/assets/ortho-pain-relief-oil-2.jpg",
+    transparentImage: "/assets/oil.png",
     accentTone: "ochre",
   },
 ];

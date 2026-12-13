@@ -8,6 +8,7 @@ import type { ProductSpec } from "@/lib/data";
 import { BRAND } from "@/lib/data";
 import { useCallbackModal } from "./SmoothScrollProvider";
 import { IngredientStory } from "./IngredientStory";
+import { RoutineVideoCard } from "./RoutineVideoCard";
 import { cn } from "@/lib/utils";
 
 export function ProductDetailView({ product }: { product: ProductSpec }) {
@@ -180,7 +181,14 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
             </h2>
           </div>
 
-          <IngredientStory ingredients={product.ingredients} note={product.ingredientsNote} />
+          <IngredientStory
+            ingredients={product.ingredients}
+            note={product.ingredientsNote}
+            centerImage={product.transparentImage}
+            productName={product.name}
+            product={product}
+            onRequestCall={openCallback}
+          />
         </div>
       </section>
 
@@ -197,19 +205,41 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {product.directions.map((dir) => (
-                <div
-                  key={dir.step}
-                  className="rounded-xl border border-border bg-background p-6 space-y-2"
-                >
-                  <span className="font-mono text-xs font-medium text-accent-text">
-                    STEP {dir.step}
-                  </span>
-                  <h3 className="font-serif text-xl font-medium text-foreground">{dir.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{dir.detail}</p>
+            <div
+              className={cn(
+                "grid grid-cols-1 gap-8",
+                product.routineVideo ? "lg:grid-cols-12 lg:items-center" : ""
+              )}
+            >
+              <div
+                className={cn(
+                  "grid grid-cols-1 gap-6 md:grid-cols-3",
+                  product.routineVideo ? "lg:col-span-8" : ""
+                )}
+              >
+                {product.directions.map((dir) => (
+                  <div
+                    key={dir.step}
+                    className="rounded-xl border border-border bg-background p-6 space-y-2"
+                  >
+                    <span className="font-mono text-xs font-medium text-accent-text">
+                      STEP {dir.step}
+                    </span>
+                    <h3 className="font-serif text-xl font-medium text-foreground">{dir.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{dir.detail}</p>
+                  </div>
+                ))}
+              </div>
+
+              {product.routineVideo && (
+                <div className="lg:col-span-4 flex justify-center lg:justify-end">
+                  <RoutineVideoCard
+                    src={product.routineVideo}
+                    posterSrc={product.posterImage}
+                    caption={`Preparing ${product.name} as directed`}
+                  />
                 </div>
-              ))}
+              )}
             </div>
           </div>
 

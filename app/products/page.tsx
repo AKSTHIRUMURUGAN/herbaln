@@ -1,11 +1,11 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, PhoneCall } from "lucide-react";
 import { PRODUCTS } from "@/lib/data";
 import { useCallbackModal } from "@/components/SmoothScrollProvider";
+import { ProductHoverImage } from "@/components/ProductHoverImage";
 
 export default function ProductsPage() {
   const { openCallback } = useCallbackModal();
@@ -35,15 +35,12 @@ export default function ProductsPage() {
             >
               <div className="space-y-5">
                 {product.posterImage && (
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-surface">
-                    <Image
-                      src={product.posterImage}
-                      alt={`${product.name} (${product.netQuantity})`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 45vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
+                  <ProductHoverImage
+                    primarySrc={product.posterImage}
+                    secondarySrc={product.secondaryImage}
+                    alt={`${product.name} (${product.netQuantity})`}
+                    direction={product.slug === "naturalslimcare" ? "ltr" : "rtl"}
+                  />
                 )}
 
                 <div className="flex items-center justify-between gap-4">

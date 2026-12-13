@@ -8,15 +8,20 @@ import { ArrowDown, ArrowRight, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function ScrollVideoExperience({
-  videoSrc = "/open_video.mp4",
-  posterSrc = "/assets/natural-slim-care-call-first.jpg",
+  webmSrc = "/video_open.webm",
+  mp4Src = "/open_video.mp4",
+  firstFrameSrc = "/assets/opening-first-frame.jpg",
+  lastFrameSrc = "/assets/opening-last-frame.jpg",
 }: {
-  videoSrc?: string;
-  posterSrc?: string;
+  webmSrc?: string;
+  mp4Src?: string;
+  firstFrameSrc?: string;
+  lastFrameSrc?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [docked, setDocked] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
+  const [resolvedWebmSrc, setResolvedWebmSrc] = useState(webmSrc);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -27,6 +32,36 @@ export function ScrollVideoExperience({
       setDocked(true);
       return;
     }
+
+    let objectUrl: string | null = null;
+    let cancelled = false;
+
+    const loadCachedVideo = async () => {
+      try {
+        if ("caches" in window) {
+          const cache = await caches.open("herbaln-media-v1");
+          const cached = await cache.match(webmSrc);
+          if (cached && !cancelled) {
+            const blob = await cached.blob();
+            objectUrl = URL.createObjectURL(blob);
+            setResolvedWebmSrc(objectUrl);
+            if (videoRef.current) {
+              videoRef.current.load();
+              videoRef.current.play().catch(() => {});
+            }
+          } else {
+            const res = await fetch(webmSrc);
+            if (res.ok) {
+              await cache.put(webmSrc, res);
+            }
+          }
+        }
+      } catch {
+        // Fallback silently to direct <source> URL
+      }
+    };
+
+    loadCachedVideo();
 
     const video = videoRef.current;
     if (video) {
@@ -45,10 +80,12 @@ export function ScrollVideoExperience({
     window.addEventListener("touchmove", onScrollOrWheel, { once: true, passive: true });
 
     return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
       window.removeEventListener("wheel", onScrollOrWheel);
       window.removeEventListener("touchmove", onScrollOrWheel);
     };
-  }, []);
+  }, [webmSrc]);
 
   const lockLastFrameAndDock = () => {
     const video = videoRef.current;
@@ -66,7 +103,7 @@ export function ScrollVideoExperience({
       id="hero-section"
       className="relative w-full overflow-hidden border-b border-border bg-[#111A14] h-[calc(100svh-4.5rem)] min-h-[560px]"
     >
-      {/* Full-bleed video / final frame covering the entire Hero section */}
+      {/* Full-bleed opening video covering the entire Hero section */}
       <motion.div
         layout
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
@@ -75,8 +112,9 @@ export function ScrollVideoExperience({
           !docked ? "fixed inset-0 z-50 h-screen w-screen" : "absolute inset-0 h-full w-full"
         )}
       >
+        {/* Exact first frame while loading; exact last frame once docked/reduced-motion/failed */}
         <Image
-          src={posterSrc}
+          src={docked || reducedMotion || videoFailed ? lastFrameSrc : firstFrameSrc}
           alt="Herbal N — Natural Slim Care"
           fill
           sizes="100vw"
@@ -84,26 +122,33 @@ export function ScrollVideoExperience({
           priority
         />
 
-        {!reducedMotion && !videoFailed && (
+        {!reducedMotion && !videoFailed && !docked && (
           <video
             ref={videoRef}
-            src={videoSrc}
-            poster={posterSrc}
             autoPlay
             muted
             playsInline
             preload="auto"
-            onCanPlay={() => setVideoReady(true)}
+            poster={firstFrameSrc}
+            onPlaying={() => setVideoPlaying(true)}
+            onCanPlay={() => {
+              if (videoRef.current && videoRef.current.paused && !docked) {
+                videoRef.current.play().catch(() => {});
+              }
+            }}
             onEnded={lockLastFrameAndDock}
             onError={() => {
               setVideoFailed(true);
               setDocked(true);
             }}
             className={cn(
-              "absolute inset-0 h-full w-full object-cover transition-opacity duration-500",
-              videoReady ? "opacity-100" : "opacity-0"
+              "absolute inset-0 h-full w-full object-cover transition-opacity duration-300",
+              videoPlaying ? "opacity-100" : "opacity-0"
             )}
-          />
+          >
+            <source src={resolvedWebmSrc} type="video/webm" />
+            <source src={mp4Src} type="video/mp4" />
+          </video>
         )}
 
         {!docked && (

@@ -24,6 +24,8 @@ import { IngredientStory } from "./IngredientStory";
 import { FaqAccordion } from "./FaqAccordion";
 import { ScrollVideoExperience } from "./experience/ScrollVideoExperience";
 import { InlineCallbackForm } from "./experience/InlineCallbackForm";
+import { RoutineVideoCard } from "./RoutineVideoCard";
+import { ProductHoverImage } from "./ProductHoverImage";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -170,7 +172,7 @@ export function HomeExperience() {
   return (
     <div ref={rootRef} className="overflow-x-clip">
       {/* SCENE 01 — INITIAL SCROLLABLE VIDEO HERO */}
-      <ScrollVideoExperience videoSrc="/open_video.mp4" />
+      <ScrollVideoExperience />
 
       {/* SCENE 02 — THE BOTANICAL ORIGIN */}
       <section id="botanical-origin" className="border-b border-border bg-background py-16 sm:py-24">
@@ -234,15 +236,12 @@ export function HomeExperience() {
               >
                 <div className="space-y-5">
                   {product.posterImage && (
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-surface">
-                      <Image
-                        src={product.posterImage}
-                        alt={`${product.name} (${product.netQuantity})`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 45vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
+                    <ProductHoverImage
+                      primarySrc={product.posterImage}
+                      secondarySrc={product.secondaryImage}
+                      alt={`${product.name} (${product.netQuantity})`}
+                      direction={product.slug === "naturalslimcare" ? "ltr" : "rtl"}
+                    />
                   )}
 
                   <div className="flex items-center justify-between gap-4">
@@ -299,49 +298,21 @@ export function HomeExperience() {
 
       {/* SCENE 05 — INSIDE THE BLEND */}
       <section id="inside-the-blend" className="border-b border-border bg-surface py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-              <div className="space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                  Inside the Blend
-                </p>
-                <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-                  Know what&apos;s inside.
-                </h2>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Select any ingredient card to inspect its botanical name, declared quantity, and
-                  traditional context.
-                </p>
-              </div>
-
-              <div className="inline-flex flex-wrap gap-1 rounded-full border border-border bg-background p-1">
-                {PRODUCTS.map((p) => (
-                  <button
-                    key={p.slug}
-                    type="button"
-                    onClick={() => setActiveBlendSlug(p.slug)}
-                    className={cn(
-                      "rounded-full px-4 py-2 text-xs font-semibold transition-colors",
-                      activeBlendSlug === p.slug
-                        ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    {p.name}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-8">
-              <IngredientStory
-                key={activeProduct.slug}
-                ingredients={activeProduct.ingredients}
-                note={activeProduct.ingredientsNote}
-              />
-            </div>
+        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+              Inside the Blend
+            </p>
+            <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
+              Know what&apos;s inside.
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Choose a product below to bring it to the center, then click any surrounding
+              ingredient to rotate it into view and explore its benefits.
+            </p>
           </div>
+
+          <IngredientStory products={PRODUCTS} onRequestCall={openCallback} />
         </div>
       </section>
 
@@ -422,38 +393,58 @@ export function HomeExperience() {
 
       {/* SCENE 06 — PRODUCT PREPARATION */}
       <section id="simple-routine" className="border-b border-border bg-surface py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
-          <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              Product Preparation
-            </p>
-            <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-              Simple instructions. Clear information.
-            </h2>
-            <p className="text-base text-muted-foreground">
-              Mix 2 level teaspoons in lukewarm water. Always follow the printed product label
-              instructions.
-            </p>
-          </div>
+        <div className="mx-auto max-w-7xl px-6 lg:px-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-8 space-y-10">
+              <div className="max-w-2xl space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+                  Product Preparation
+                </p>
+                <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
+                  Simple instructions. Clear information.
+                </h2>
+                <p className="text-base text-muted-foreground">
+                  Mix 2 level teaspoons in lukewarm water and drink on an empty stomach in the
+                  morning and night. Always follow the printed product label instructions.
+                </p>
+              </div>
 
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="routine-connector hidden md:block absolute top-8 left-8 right-8 h-px origin-left bg-border"
-            />
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {PRODUCTS[0].directions.map((dir) => (
+              {/* Mobile centered vertical video between heading and steps */}
+              <div className="lg:hidden">
+                <RoutineVideoCard
+                  src="/wd.webm"
+                  caption="Preparing Natural Slim Care with lukewarm water"
+                />
+              </div>
+
+              <div className="relative">
                 <div
-                  key={dir.step}
-                  className="routine-step relative rounded-xl border border-border bg-surface-elevated p-6 sm:p-8 space-y-3"
-                >
-                  <span className="inline-block rounded-full bg-secondary px-3 py-1 font-mono text-xs font-medium text-primary">
-                    STEP {dir.step}
-                  </span>
-                  <h3 className="font-serif text-xl font-medium text-foreground">{dir.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{dir.detail}</p>
+                  aria-hidden="true"
+                  className="routine-connector hidden md:block absolute top-8 left-8 right-8 h-px origin-left bg-border"
+                />
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                  {PRODUCTS[0].directions.map((dir) => (
+                    <div
+                      key={dir.step}
+                      className="routine-step relative rounded-xl border border-border bg-surface-elevated p-6 space-y-3"
+                    >
+                      <span className="inline-block rounded-full bg-secondary px-3 py-1 font-mono text-xs font-medium text-primary">
+                        STEP {dir.step}
+                      </span>
+                      <h3 className="font-serif text-xl font-medium text-foreground">{dir.title}</h3>
+                      <p className="text-sm leading-relaxed text-muted-foreground">{dir.detail}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+            </div>
+
+            {/* Desktop vertical side video */}
+            <div className="hidden lg:flex lg:col-span-4 lg:justify-end">
+              <RoutineVideoCard
+                src="/wd.webm"
+                caption="Preparing Natural Slim Care with lukewarm water"
+              />
             </div>
           </div>
         </div>
