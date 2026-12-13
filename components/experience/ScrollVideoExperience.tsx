@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, ShieldCheck } from "lucide-react";
 import { PRODUCTS } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -56,8 +56,8 @@ export function ScrollVideoExperience({
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: sectionRef.current,
-        start: "top top",
-        end: isDesktop ? "+=220%" : "+=100%",
+        start: "top 72px",
+        end: isDesktop ? "+=220%" : "+=90%",
         pin: isDesktop,
         scrub: true,
         anticipatePin: 1,
@@ -98,45 +98,90 @@ export function ScrollVideoExperience({
     <section
       id="hero-section"
       ref={sectionRef}
-      className="relative border-b border-border bg-background py-12 sm:py-16 lg:min-h-[calc(100vh-4.5rem)] lg:flex lg:items-center"
+      className="relative w-full overflow-hidden border-b border-border bg-[#111A14] h-[calc(100svh-4.5rem)] min-h-[540px]"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 lg:grid-cols-12 lg:gap-14 lg:px-12">
-        <div className="lg:col-span-6 space-y-6">
-          <div className="flex items-center gap-2">
-            {HERO_SCROLL_BEATS.map((beat, idx) => (
-              <button
-                key={beat.step}
-                type="button"
-                onClick={() => setActiveBeat(idx)}
-                className={cn(
-                  "h-1.5 rounded-full transition-all duration-300",
-                  activeBeat === idx ? "w-10 bg-accent" : "w-4 bg-border hover:bg-muted-foreground"
-                )}
-                aria-label={`View stage ${beat.step}: ${beat.headline}`}
-              />
-            ))}
-            <span className="ml-2 font-mono text-[11px] text-muted-foreground">
-              Scroll to explore
-            </span>
-          </div>
+      {/* Full-bleed video attached directly to header */}
+      {!videoFailed && (
+        <video
+          ref={videoRef}
+          src={videoSrc}
+          poster={posterSrc}
+          muted
+          playsInline
+          preload="auto"
+          onLoadedData={() => {
+            setVideoReady(true);
+            if (videoRef.current) {
+              videoRef.current.pause();
+            }
+          }}
+          onError={() => setVideoFailed(true)}
+          className={cn(
+            "absolute inset-0 h-full w-full object-cover transition-opacity duration-500",
+            videoReady ? "opacity-100" : "opacity-0"
+          )}
+        />
+      )}
 
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-            <ShieldCheck className="h-3.5 w-3.5 text-leaf" />
+      {(!videoReady || videoFailed) && (
+        <Image
+          src={posterSrc}
+          alt={currentBeat.headline}
+          fill
+          sizes="100vw"
+          className="object-cover"
+          priority
+        />
+      )}
+
+      {/* Editorial gradient scrim for crisp WCAG contrast */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#111A14]/85 via-[#111A14]/50 to-[#111A14]/15"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#111A14]/70 via-transparent to-transparent"
+      />
+
+      {/* Foreground scroll-linked storytelling content */}
+      <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-between px-6 py-10 sm:py-14 lg:px-12">
+        <div className="flex items-center gap-2">
+          {HERO_SCROLL_BEATS.map((beat, idx) => (
+            <button
+              key={beat.step}
+              type="button"
+              onClick={() => setActiveBeat(idx)}
+              className={cn(
+                "h-1.5 rounded-full transition-all duration-300",
+                activeBeat === idx ? "w-10 bg-accent" : "w-4 bg-white/35 hover:bg-white/60"
+              )}
+              aria-label={`View stage ${beat.step}: ${beat.headline}`}
+            />
+          ))}
+          <span className="ml-2 font-mono text-[11px] text-white/75">
+            {currentBeat.step} / 03
+          </span>
+        </div>
+
+        <div className="max-w-2xl space-y-5">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-xs px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+            <ShieldCheck className="h-3.5 w-3.5 text-accent" />
             {currentBeat.eyebrow}
           </p>
 
-          <h1 className="font-serif text-[2.5rem] leading-[1.06] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-[4rem] transition-all duration-300">
+          <h1 className="font-serif text-[2.4rem] leading-[1.06] tracking-[-0.025em] text-white sm:text-5xl lg:text-[4.25rem]">
             {currentBeat.headline}
           </h1>
 
-          <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
             {currentBeat.body}
           </p>
 
           <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
             <Link
               href="/products/naturalslimcare"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primary transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Explore Natural Slim Care
               <ArrowRight className="h-4 w-4" />
@@ -144,21 +189,21 @@ export function ScrollVideoExperience({
 
             <Link
               href="#why-herbaln"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface-elevated px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-xs px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Why HerbalN
             </Link>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 pt-1">
+          <div className="hidden sm:flex flex-wrap gap-1.5 pt-1">
             {PRODUCTS[0].ingredients.map((ing) => (
               <span
                 key={ing.name}
                 className={cn(
                   "rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors duration-300",
                   activeBeat === 1
-                    ? "border-primary/50 bg-secondary text-primary"
-                    : "border-border bg-surface text-muted-foreground"
+                    ? "border-accent bg-accent/20 text-white"
+                    : "border-white/20 bg-white/10 text-white/80"
                 )}
               >
                 {ing.name} · {ing.quantity}
@@ -167,45 +212,12 @@ export function ScrollVideoExperience({
           </div>
         </div>
 
-        <div className="lg:col-span-6">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-sm">
-            {!videoFailed && (
-              <video
-                ref={videoRef}
-                src={videoSrc}
-                poster={posterSrc}
-                muted
-                playsInline
-                preload="auto"
-                onLoadedData={() => {
-                  setVideoReady(true);
-                  if (videoRef.current) {
-                    videoRef.current.pause();
-                  }
-                }}
-                onError={() => setVideoFailed(true)}
-                className={cn(
-                  "h-full w-full object-cover transition-opacity duration-300",
-                  videoReady ? "opacity-100" : "opacity-0"
-                )}
-              />
-            )}
-
-            {(!videoReady || videoFailed) && (
-              <Image
-                src={posterSrc}
-                alt={currentBeat.headline}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-                priority
-              />
-            )}
-          </div>
-          <div className="mt-3 flex items-center justify-between px-1 text-xs text-muted-foreground">
-            <span>Manufactured in Coonoor, Tamil Nadu</span>
-            <span className="font-mono text-accent-text">COD Confirmed</span>
-          </div>
+        <div className="flex items-center justify-between text-xs text-white/75">
+          <span>Manufactured in Coonoor, Tamil Nadu · COD Confirmed</span>
+          <span className="inline-flex items-center gap-1.5 font-mono">
+            Scroll to reveal
+            <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
+          </span>
         </div>
       </div>
     </section>
