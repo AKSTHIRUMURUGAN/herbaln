@@ -28,6 +28,7 @@ interface ProductHoverImageProps {
   alt: string;
   direction?: "ltr" | "rtl";
   sizes?: string;
+  className?: string;
 }
 
 export function ProductHoverImage({
@@ -36,6 +37,7 @@ export function ProductHoverImage({
   alt,
   direction = "ltr",
   sizes = "(max-width: 768px) 100vw, 45vw",
+  className,
 }: ProductHoverImageProps) {
   const fallbackEdge: Edge = direction === "ltr" ? "left" : "right";
   const [hovered, setHovered] = useState(false);
@@ -67,7 +69,10 @@ export function ProductHoverImage({
     <div
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-surface"
+      className={cn(
+        "relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-surface",
+        className
+      )}
     >
       <Image
         src={primarySrc}

@@ -26,19 +26,17 @@ export function SiteHeader() {
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6 lg:px-12">
         <Link
           href="/"
-          className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring rounded-sm"
+          aria-label="Herbal N Home"
+          className="flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring rounded-sm"
         >
           <Image
             src="/assets/herbaln-logo.png"
-            alt="Herbal N logo"
-            width={40}
-            height={40}
-            className="h-9 w-9 rounded-lg object-contain bg-surface-elevated p-0.5 border border-border/60"
+            alt="Herbal N"
+            width={160}
+            height={56}
+            className="h-12 w-auto object-contain sm:h-14"
             priority
           />
-          <span className="font-serif text-xl font-medium tracking-tight text-foreground">
-            Herbal N
-          </span>
         </Link>
 
         <nav aria-label="Primary" className="hidden md:flex items-center gap-8">

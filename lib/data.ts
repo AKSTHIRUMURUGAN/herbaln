@@ -31,8 +31,20 @@ export interface ProductSpec {
   storageAndPrecautions: string[];
   posterImage?: string;
   secondaryImage?: string;
+  galleryImages?: string[];
   transparentImage: string;
   routineVideo?: string;
+  heroVideoDesktop?: string;
+  heroVideoMobile?: string;
+  heroVideoFirstFrameDesktop?: string;
+  heroVideoLastFrameDesktop?: string;
+  heroVideoFirstFrameMobile?: string;
+  heroVideoLastFrameMobile?: string;
+  whyChoose?: { title: string; description: string }[];
+  productInfo?: { label: string; value: string }[];
+  dailyRoutineNote?: string[];
+  shippingHighlights?: string[];
+  returnsNote?: string;
   accentTone: "eucalyptus" | "ochre";
 }
 
@@ -60,7 +72,7 @@ export const PRODUCTS: ProductSpec[] = [
     netQuantity: "100 g",
     origin: "Manufactured & packed in Tamil Nadu",
     shortDescription:
-      "A traditionally formulated herbal wellness powder made with eight clearly declared botanical and mineral ingredients, prepared simply with lukewarm water as part of a balanced daily routine.",
+      "Natural Slim Care is a traditionally formulated herbal wellness powder made with a carefully selected blend of herbal ingredients. Created for those who prefer a simple, traditional approach to everyday wellness, it can be conveniently incorporated into your regular wellness routine and balanced lifestyle.",
     whatItIs: [
       "A traditional 100 g herbal wellness powder with eight declared ingredients.",
       "Intended for adults who prefer a traditional herbal routine alongside a balanced diet and active lifestyle.",
@@ -181,22 +193,80 @@ export const PRODUCTS: ProductSpec[] = [
       {
         step: "02",
         title: "Mix in lukewarm water",
-        detail: "Stir thoroughly into a glass of lukewarm water until evenly dispersed.",
+        detail: "Mix 2 level teaspoons of Natural Slim Care powder in a glass of lukewarm water.",
       },
       {
         step: "03",
         title: "Follow label instructions",
-        detail: "Consume as directed on the product label alongside a balanced diet and regular routine.",
+        detail: "Consume as directed on the product label and follow the recommended serving instructions.",
       },
     ],
+    whyChoose: [
+      {
+        title: "Traditional Herbal Formulation",
+        description:
+          "Prepared using a carefully selected combination of herbal ingredients traditionally used in wellness practices.",
+      },
+      {
+        title: "Simple & Convenient",
+        description:
+          "Easy to prepare with lukewarm water and convenient to include in your daily routine.",
+      },
+      {
+        title: "Clearly Declared Ingredients",
+        description:
+          "The formulation provides transparency about the ingredients used and their respective quantities.",
+      },
+      {
+        title: "No Added Preservatives",
+        description: "Formulated without added preservatives.",
+      },
+      {
+        title: "Routine-Friendly",
+        description: "Designed to complement a balanced diet and active lifestyle.",
+      },
+      {
+        title: "Made in Tamil Nadu",
+        description: "Manufactured and packed in Tamil Nadu.",
+      },
+    ],
+    productInfo: [
+      { label: "Net Quantity", value: "100 g" },
+      { label: "Product Type", value: "Traditional Herbal Wellness Product" },
+      {
+        label: "Storage",
+        value:
+          "Store in a cool, dry place away from direct sunlight. Keep the container tightly closed after use.",
+      },
+    ],
+    dailyRoutineNote: [
+      "Natural Slim Care brings together selected herbal ingredients in a convenient powder format, making it easy to incorporate into your everyday wellness routine.",
+      "It is intended to be used as part of a balanced diet and healthy lifestyle and should always be consumed according to the directions provided on the product label.",
+    ],
+    shippingHighlights: [
+      "Orders are processed promptly after confirmation",
+      "Delivery typically takes 2–3 working days depending on location",
+      "Free shipping is provided on all orders",
+    ],
+    returnsNote:
+      "Customers are advised to review our Refund and Return Policy before placing an order to understand eligibility, timelines, and conditions.",
     storageAndPrecautions: [
       "Store in a cool, dry place away from direct sunlight. Keep the container tightly closed after every use.",
       "Follow only the recommended serving instructions on the product label.",
       "Natural does not automatically mean suitable for everyone—if you are pregnant, nursing, or under medical supervision, consult a qualified healthcare professional first.",
       "Our team will walk through usage, ingredients, and precautions with you on a call before confirming any COD order.",
     ],
-    posterImage: "/assets/natural-slim-care-call-first.jpg",
-    secondaryImage: "/assets/natural-slim-care-benefits.jpg",
+    posterImage: "/assets/nsc/nsc-1.jpg",
+    secondaryImage: "/assets/nsc/nsc-2.jpg",
+    galleryImages: [
+      "/assets/nsc/nsc-1.jpg",
+      "/assets/nsc/nsc-2.jpg",
+      "/assets/nsc/nsc-3.jpg",
+      "/assets/nsc/nsc-4.jpg",
+      "/assets/nsc/nsc-5.jpg",
+      "/assets/nsc/nsc-6.jpg",
+      "/assets/nsc/nsc-7.jpg",
+    ],
     transparentImage: "/assets/nsc.png",
     routineVideo: "/wd.webm",
     accentTone: "eucalyptus",
@@ -224,94 +294,134 @@ export const PRODUCTS: ProductSpec[] = [
       {
         name: "Pungam Oil",
         botanicalName: "Pongamia pinnata",
-        quantity: "Base Blend",
-        role: "Traditional botanical seed oil used in external massage formulations.",
+        quantity: "Botanical Oil",
+        role: "Reduces inflammation and muscle pain.",
         image: "/assets/ingredients/pungam.jpg",
         benefits: [
-          { label: "Supports soothing relief for tired muscles", icon: "droplets" },
+          { label: "Reduces inflammation and muscle pain", icon: "leaf" },
           { label: "Traditionally used in external joint massage", icon: "activity" },
-          { label: "Calms surface tension on application", icon: "leaf" },
+          { label: "Supports gentle, soothing relaxation", icon: "droplets" },
         ],
       },
       {
         name: "Iluppai Oil",
         botanicalName: "Madhuca longifolia",
-        quantity: "Base Blend",
-        role: "Traditional emollient oil valued for skin nourishment during massage.",
+        quantity: "Botanical Oil",
+        role: "Nourishes tissues and supports healing.",
         image: "/assets/ingredients/iluppai.jpg",
         benefits: [
-          { label: "Nourishes skin during circular massage", icon: "droplets" },
-          { label: "Supports comfort around stiff joints", icon: "activity" },
-          { label: "Traditional botanical emollient base", icon: "leaf" },
+          { label: "Nourishes tissues and supports healing", icon: "droplets" },
+          { label: "Contains bioactive compounds for comfort", icon: "leaf" },
+          { label: "Helps ease discomfort in joints and muscles", icon: "activity" },
         ],
       },
       {
         name: "Castor Oil",
         botanicalName: "Ricinus communis",
-        quantity: "Base Blend",
-        role: "Rich carrier oil that allows slow, steady massage absorption.",
+        quantity: "Botanical Oil",
+        role: "Penetrates deeply to reduce inflammation, enhance circulation, and relax stiff muscles.",
         image: "/assets/ingredients/castor.jpg",
         benefits: [
-          { label: "Allows deep, steady massage glide", icon: "droplets" },
-          { label: "Helps relax tight muscle areas", icon: "flame" },
-          { label: "Supports warming skin absorption", icon: "shield" },
+          { label: "Penetrates deeply to relax stiff muscles", icon: "droplets" },
+          { label: "Rich in ricinoleic acid for microcirculation", icon: "flame" },
+          { label: "Enhances absorption of herbal components", icon: "shield" },
         ],
       },
       {
         name: "Veppalai Oil",
         botanicalName: "Wrightia tinctoria",
-        quantity: "Botanical Infusion",
-        role: "Traditional South Indian leaf oil used in topical herbal preparations.",
+        quantity: "Botanical Oil",
+        role: "Relieves tension and supports detoxification.",
         image: "/assets/ingredients/veppalai.jpg",
         benefits: [
-          { label: "Supports calm skin comfort during massage", icon: "leaf" },
-          { label: "Traditionally infused for topical wellness", icon: "sprout" },
-          { label: "Helps ease everyday surface tension", icon: "shield" },
+          { label: "Relieves tension and supports detoxification", icon: "sprout" },
+          { label: "Natural warming property calms Vata imbalance", icon: "flame" },
+          { label: "Helps reduce muscle tension and spasms", icon: "leaf" },
         ],
       },
       {
         name: "Veliparuthi",
         botanicalName: "Pergularia daemia",
-        quantity: "Botanical Infusion",
-        role: "Traditional herb included to support joint comfort in external applications.",
+        quantity: "Botanical Extract",
+        role: "Promotes flexibility and joint comfort.",
         image: "/assets/ingredients/veliparuthi.jpg",
         benefits: [
-          { label: "Supports joint flexibility and ease of movement", icon: "activity" },
-          { label: "Traditional botanical leaf for topical care", icon: "leaf" },
+          { label: "Promotes flexibility and joint comfort", icon: "activity" },
+          { label: "Supports relaxation alongside Veppalai", icon: "leaf" },
           { label: "Complements warm circular massage", icon: "flame" },
         ],
       },
       {
         name: "Mudakathan",
         botanicalName: "Cardiospermum halicacabum",
-        quantity: "Botanical Infusion",
-        role: "Traditional botanical leaf paired with warm massage oils.",
+        quantity: "Botanical Extract",
+        role: "Supports mobility and long-term joint health.",
         image: "/assets/ingredients/mudakathan.jpg",
         benefits: [
-          { label: "Supports long-term joint mobility routines", icon: "activity" },
-          { label: "Traditionally paired with warm herbal oils", icon: "sprout" },
-          { label: "Botanical care for external use", icon: "leaf" },
+          { label: "Supports mobility and long-term joint health", icon: "activity" },
+          { label: "Improves lubrication and circulation with Castor & Pungam", icon: "sprout" },
+          { label: "Helps reduce stiffness for smoother movement", icon: "leaf" },
         ],
       },
     ],
     ingredientsNote:
       "For external use only. Exact label percentages are verified on the pack; our team can answer questions about the formulation during your pre-order call.",
-    directionsTitle: "External massage directions",
+    directionsTitle: "Usage — 5-Step External Massage",
     directions: [
       {
-        step: "01",
-        title: "Shake well & pour",
-        detail: "Shake the 50 ml bottle gently before use and take a small amount of oil on your palm.",
+        step: "STEP I",
+        title: "Shake well",
+        detail: "Shake the bottle well before use.",
       },
       {
-        step: "02",
-        title: "Massage in circular motions",
-        detail: "Apply onto the target joint or muscle using steady, even circular motions.",
+        step: "STEP II",
+        title: "Pour onto palm",
+        detail: "Take a small amount of Ortho Pain Relief Oil on your palm.",
       },
       {
-        step: "03",
-        title: "Allow warm absorption",
-        detail: "Continue gentle massage until the oil absorbs and the skin feels comfortably warm.",
+        step: "STEP III",
+        title: "Apply gently",
+        detail: "Gently massage the oil onto the affected joint or muscle.",
+      },
+      {
+        step: "STEP IV",
+        title: "Circular motions",
+        detail: "Use circular motions with steady, even pressure.",
+      },
+      {
+        step: "STEP V",
+        title: "Warm absorption",
+        detail: "Massage until absorbed and the skin feels comfortably warm.",
+      },
+    ],
+    whyChoose: [
+      {
+        title: "Gives gentle, soothing relaxation",
+        description:
+          "Pungam and Iluppai Oils contain bioactive compounds that exhibit strong anti-inflammatory and analgesic effects, helping to ease discomfort in joints and muscles.",
+      },
+      {
+        title: "Supports natural skin microcirculation",
+        description:
+          "Castor Oil, rich in ricinoleic acid, improves local blood flow and helps transport the active herbal components deep into tissues. This enhances absorption and sustains long-lasting relief.",
+      },
+      {
+        title: "Helps ease muscle discomfort",
+        description:
+          "Veppalai (Neem) and Veliparuthi help reduce muscle tension and spasms. Their natural warming and detoxifying properties calm Vata imbalance, supporting flexibility and relaxation.",
+      },
+      {
+        title: "Helps to reduce joint stiffness",
+        description:
+          "The synergistic blend of Castor, Pungam, and Mudakathan Oils improves lubrication and circulation in affected areas, helping reduce stiffness and promote smoother movement.",
+      },
+    ],
+    productInfo: [
+      { label: "Net Quantity", value: "50 ml" },
+      { label: "Product Type", value: "Topical Traditional Herbal Oil (External Use Only)" },
+      {
+        label: "Storage",
+        value: "Store in a cool, dry place away from direct sunlight. Keep the cap tightly closed.",
       },
     ],
     storageAndPrecautions: [
@@ -323,6 +433,13 @@ export const PRODUCTS: ProductSpec[] = [
     posterImage: "/assets/ortho-pain-relief-oil-1.jpg",
     secondaryImage: "/assets/ortho-pain-relief-oil-2.jpg",
     transparentImage: "/assets/oil.png",
+    routineVideo: "/clean_oil_use.webm",
+    heroVideoDesktop: "/clean_oil_landscape.webm",
+    heroVideoMobile: "/clean_oil_potrait.webm",
+    heroVideoFirstFrameDesktop: "/assets/oil-landscape-first-frame.jpg",
+    heroVideoLastFrameDesktop: "/assets/oil-landscape-last-frame.jpg",
+    heroVideoFirstFrameMobile: "/assets/oil-portrait-first-frame.jpg",
+    heroVideoLastFrameMobile: "/assets/oil-portrait-last-frame.jpg",
     accentTone: "ochre",
   },
 ];

@@ -1,9 +1,22 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AlertTriangle, Check, ChevronRight, MessageCircle, PhoneCall, XCircle } from "lucide-react";
+import {
+  AlertTriangle,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  MessageCircle,
+  Package,
+  PhoneCall,
+  Play,
+  RotateCcw,
+  Truck,
+  XCircle,
+} from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import type { ProductSpec } from "@/lib/data";
 import { BRAND } from "@/lib/data";
 import { useCallbackModal } from "./SmoothScrollProvider";
@@ -13,8 +26,54 @@ import { cn } from "@/lib/utils";
 
 export function ProductDetailView({ product }: { product: ProductSpec }) {
   const { openCallback } = useCallbackModal();
-  const gallery = [product.posterImage, product.secondaryImage].filter(Boolean) as string[];
-  const [activeImage, setActiveImage] = useState(gallery[0] ?? "");
+  const hasHeroVideo = Boolean(product.heroVideoDesktop || product.heroVideoMobile);
+  const gallery =
+    product.galleryImages && product.galleryImages.length > 0
+      ? product.galleryImages
+      : ([product.posterImage, product.secondaryImage].filter(Boolean) as string[]);
+
+  const [showVideo, setShowVideo] = useState(hasHeroVideo);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [slideDir, setSlideDir] = useState(1);
+  const [carouselPaused, setCarouselPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [videoEnded, setVideoEnded] = useState(false);
+
+  const activeImage = gallery[activeSlide] ?? gallery[0] ?? "";
+
+  const goToSlide = (nextIdx: number) => {
+    if (gallery.length === 0) return;
+    const wrapped = (nextIdx + gallery.length) % gallery.length;
+    setSlideDir(nextIdx >= activeSlide ? 1 : -1);
+    setShowVideo(false);
+    setActiveSlide(wrapped);
+  };
+
+  useEffect(() => {
+    if (showVideo || gallery.length <= 1 || carouselPaused || reducedMotion) return;
+    const timer = window.setInterval(() => {
+      setSlideDir(1);
+      setActiveSlide((prev) => (prev + 1) % gallery.length);
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [showVideo, gallery.length, carouselPaused, reducedMotion]);
+
+  useEffect(() => {
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setIsMobile(window.matchMedia("(max-width: 767px)").matches);
+  }, []);
+
+  const videoSrc = isMobile
+    ? product.heroVideoMobile ?? product.heroVideoDesktop
+    : product.heroVideoDesktop ?? product.heroVideoMobile;
+  const firstFrame = isMobile
+    ? product.heroVideoFirstFrameMobile ?? product.posterImage
+    : product.heroVideoFirstFrameDesktop ?? product.posterImage;
+  const lastFrame = isMobile
+    ? product.heroVideoLastFrameMobile ?? product.posterImage
+    : product.heroVideoLastFrameDesktop ?? product.posterImage;
 
   return (
     <div className="bg-background">
@@ -36,17 +95,113 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
       {/* 01 — First Impression */}
       <section className="border-b border-border py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:px-12">
-          <div className="lg:col-span-6 space-y-4">
-            <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-surface p-4 flex items-center justify-center">
-              {activeImage ? (
-                <Image
-                  src={activeImage}
-                  alt={`${product.name} — ${product.netQuantity} packaging`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain p-3"
-                  priority
-                />
+          <div
+            onMouseEnter={() => setCarouselPaused(true)}
+            onMouseLeave={() => setCarouselPaused(false)}
+            className="lg:col-span-6 space-y-4"
+          >
+            <div
+              className={cn(
+                "relative overflow-hidden rounded-2xl border border-border bg-surface flex items-center justify-center",
+                showVideo && hasHeroVideo
+                  ? isMobile
+                    ? "aspect-[9/16] max-w-[360px] mx-auto"
+                    : "aspect-[16/10]"
+                  : "aspect-square p-4"
+              )}
+            >
+              {showVideo && hasHeroVideo && videoSrc ? (
+                <>
+                  {(videoEnded || reducedMotion || !videoPlaying) && (firstFrame || lastFrame) && (
+                    <Image
+                      src={videoEnded || reducedMotion ? lastFrame! : firstFrame!}
+                      alt={`${product.name} — ${product.netQuantity}`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                      priority
+                    />
+                  )}
+
+                  {!reducedMotion && !videoEnded && (
+                    <video
+                      key={videoSrc}
+                      src={videoSrc}
+                      poster={firstFrame}
+                      autoPlay
+                      muted
+                      playsInline
+                      preload="auto"
+                      onPlaying={() => setVideoPlaying(true)}
+                      onEnded={() => setVideoEnded(true)}
+                      className={cn(
+                        "absolute inset-0 h-full w-full object-cover transition-opacity duration-300",
+                        videoPlaying ? "opacity-100" : "opacity-0"
+                      )}
+                    />
+                  )}
+                </>
+              ) : activeImage ? (
+                <>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={activeImage}
+                      initial={{ opacity: 0, x: slideDir * 28 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: slideDir * -28 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="relative h-full w-full"
+                    >
+                      <Image
+                        src={activeImage}
+                        alt={`${product.name} — view ${activeSlide + 1} of ${gallery.length}`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-contain p-2"
+                        priority={activeSlide === 0}
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {gallery.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => goToSlide(activeSlide - 1)}
+                        aria-label="Previous product image"
+                        className="absolute left-3 top-1/2 z-10 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-sm backdrop-blur-xs transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-ring"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => goToSlide(activeSlide + 1)}
+                        aria-label="Next product image"
+                        className="absolute right-3 top-1/2 z-10 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-sm backdrop-blur-xs transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-ring"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+
+                      <div className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3 py-1.5 backdrop-blur-xs">
+                        {gallery.map((src, idx) => (
+                          <button
+                            key={src}
+                            type="button"
+                            onClick={() => goToSlide(idx)}
+                            aria-label={`Go to slide ${idx + 1}`}
+                            className={cn(
+                              "h-1.5 rounded-full transition-all",
+                              activeSlide === idx
+                                ? "w-5 bg-primary"
+                                : "w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground"
+                            )}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </>
               ) : (
                 <div className="text-center space-y-3">
                   <div className="mx-auto h-44 w-28 rounded-2xl bg-primary flex items-center justify-center shadow-md">
@@ -61,16 +216,47 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
               )}
             </div>
 
-            {gallery.length > 1 && (
-              <div className="flex gap-3">
+            {(gallery.length > 1 || hasHeroVideo) && (
+              <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
+                {hasHeroVideo && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowVideo(true);
+                      setVideoEnded(false);
+                      setVideoPlaying(false);
+                    }}
+                    className={cn(
+                      "relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl border bg-surface transition-all",
+                      showVideo
+                        ? "border-primary ring-2 ring-primary/30"
+                        : "border-border opacity-75 hover:opacity-100"
+                    )}
+                    aria-label="Play product video"
+                  >
+                    {firstFrame && (
+                      <Image
+                        src={firstFrame}
+                        alt={`${product.name} video preview`}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    )}
+                    <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-background/90 text-primary shadow-sm">
+                      <Play className="h-3.5 w-3.5 fill-current" />
+                    </span>
+                  </button>
+                )}
+
                 {gallery.map((src, idx) => (
                   <button
                     key={src}
                     type="button"
-                    onClick={() => setActiveImage(src)}
+                    onClick={() => goToSlide(idx)}
                     className={cn(
-                      "relative h-20 w-20 overflow-hidden rounded-xl border bg-surface transition-all",
-                      activeImage === src
+                      "relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-xl border bg-surface transition-all",
+                      !showVideo && activeSlide === idx
                         ? "border-primary ring-2 ring-primary/30"
                         : "border-border opacity-75 hover:opacity-100"
                     )}
@@ -236,12 +422,136 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                   <RoutineVideoCard
                     src={product.routineVideo}
                     posterSrc={product.posterImage}
-                    caption={`Preparing ${product.name} as directed`}
+                    caption={`Using ${product.name} as directed`}
                   />
                 </div>
               )}
             </div>
           </div>
+
+          {/* Why Choose (when provided) */}
+          {product.whyChoose && (
+            <div className="space-y-6">
+              <div className="space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+                  Formulation Highlights
+                </p>
+                <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground">
+                  Why Choose {product.name}?
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {product.whyChoose.map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-xl border border-border bg-background p-6 space-y-2"
+                  >
+                    <div className="flex items-center gap-2 text-primary">
+                      <Check className="h-4 w-4 shrink-0 text-leaf" />
+                      <h3 className="font-serif text-lg font-medium text-foreground">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Product Information & Daily Routine Note */}
+          {(product.productInfo || product.dailyRoutineNote) && (
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              {product.productInfo && (
+                <div className="lg:col-span-5 rounded-2xl border border-border bg-background p-6 sm:p-8 space-y-4">
+                  <div className="flex items-center gap-2.5 text-primary">
+                    <Package className="h-5 w-5 shrink-0" />
+                    <h3 className="font-serif text-xl font-medium text-foreground">
+                      Product Information
+                    </h3>
+                  </div>
+                  <dl className="divide-y divide-border text-sm">
+                    {product.productInfo.map((row) => (
+                      <div key={row.label} className="py-3 first:pt-0 last:pb-0 space-y-1">
+                        <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                          {row.label}
+                        </dt>
+                        <dd className="text-foreground leading-relaxed">{row.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+
+              {product.dailyRoutineNote && (
+                <div className="lg:col-span-7 rounded-2xl border border-border bg-background p-6 sm:p-8 space-y-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+                    Everyday Wellness
+                  </p>
+                  <h3 className="font-serif text-2xl font-medium text-foreground">
+                    A Simple Addition to Your Daily Routine
+                  </h3>
+                  <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+                    {product.dailyRoutineNote.map((para) => (
+                      <p key={para}>{para}</p>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Shipping & Returns */}
+          {(product.shippingHighlights || product.returnsNote) && (
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+              {product.shippingHighlights && (
+                <div className="rounded-2xl border border-border bg-background p-6 sm:p-8 space-y-4">
+                  <div className="flex items-center gap-2.5 text-primary">
+                    <Truck className="h-5 w-5 shrink-0" />
+                    <h3 className="font-serif text-xl font-medium text-foreground">
+                      Shipping &amp; Delivery
+                    </h3>
+                  </div>
+                  <ul className="space-y-2.5 text-sm text-muted-foreground">
+                    {product.shippingHighlights.map((line) => (
+                      <li key={line} className="flex items-start gap-2.5">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {product.returnsNote && (
+                <div className="rounded-2xl border border-border bg-background p-6 sm:p-8 space-y-4 flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2.5 text-primary">
+                      <RotateCcw className="h-5 w-5 shrink-0" />
+                      <h3 className="font-serif text-xl font-medium text-foreground">
+                        Returns &amp; Refund Policy
+                      </h3>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {product.returnsNote}
+                    </p>
+                  </div>
+                  <div>
+                    <Link
+                      href="/policies/refund"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
+                    >
+                      Read Refund &amp; Return Policy
+                      <ChevronRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="rounded-2xl border border-border bg-background p-6 sm:p-8 space-y-4">
             <div className="flex items-center gap-2.5 text-warning">

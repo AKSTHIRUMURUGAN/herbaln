@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { BRAND } from "@/lib/data";
@@ -8,11 +8,49 @@ import { useCallbackModal } from "./SmoothScrollProvider";
 
 export function SiteFooter() {
   const { openCallback } = useCallbackModal();
+  const [isMobile, setIsMobile] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setIsMobile(window.matchMedia("(max-width: 767px)").matches);
+  }, []);
+
+  const videoSrc = isMobile ? "/clean_oil_potrait.webm" : "/clean_oil_landscape.webm";
+  const fallbackImg = isMobile
+    ? "/assets/oil-portrait-last-frame.jpg"
+    : "/assets/oil-landscape-last-frame.jpg";
 
   return (
-    <footer className="border-t border-border bg-surface text-foreground">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+    <footer className="relative overflow-hidden border-t border-border bg-[#111A14] text-white">
+      {/* Background Oil Video */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        {reducedMotion ? (
+          <Image
+            src={fallbackImg}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        ) : (
+          <video
+            key={videoSrc}
+            src={videoSrc}
+            poster={fallbackImg}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            className="h-full w-full object-cover object-center"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#111A14]/75 via-[#111A14]/82 to-[#111A14]/92" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-6 py-12 lg:px-12 lg:py-20">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
               <Image
@@ -20,107 +58,112 @@ export function SiteFooter() {
                 alt="Herbal N logo"
                 width={40}
                 height={40}
-                className="h-9 w-9 rounded-lg object-contain bg-surface-elevated p-0.5 border border-border/60"
+                className="h-9 w-9 rounded-lg object-contain bg-white p-0.5 border border-white/20"
               />
-              <span className="font-serif text-xl font-medium tracking-tight">Herbal N</span>
+              <span className="font-serif text-xl font-medium tracking-tight text-white">
+                Herbal N
+              </span>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+            <p className="max-w-sm text-sm leading-relaxed text-white/85">
               {BRAND.tagline}
             </p>
-            <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
+            <p className="max-w-sm text-xs leading-relaxed text-white/70">
               A callback request is an enquiry, not an order. All orders are confirmed only after a
               direct product explanation call and dispatched strictly via Cash on Delivery (COD).
             </p>
-            <div className="pt-2">
+            <div className="pt-1">
               <button
                 type="button"
                 onClick={() => openCallback()}
-                className="rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="w-full sm:w-auto rounded-full bg-white px-6 py-3 text-xs font-semibold text-primary transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Talk to Our Team
               </button>
             </div>
           </div>
 
-          <div className="md:col-span-2 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Explore
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/products" className="hover:text-primary transition-colors">
-                  All Products
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/products/naturalslimcare"
-                  className="hover:text-primary transition-colors"
-                >
-                  Natural Slim Care
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/products/ortho-pain-relief-oil"
-                  className="hover:text-primary transition-colors"
-                >
-                  Ortho Pain Relief Oil
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-primary transition-colors">
-                  Our Story
-                </Link>
-              </li>
-              <li>
-                <Link href="/lab-reports" className="hover:text-primary transition-colors">
-                  Quality &amp; Lab Reports
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* Side-by-side 2 columns on mobile, individual columns on desktop */}
+          <div className="grid grid-cols-2 gap-8 md:col-span-4">
+            <div className="space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/60">
+                Explore
+              </h3>
+              <ul className="space-y-2.5 text-sm text-white/85">
+                <li>
+                  <Link href="/products" className="hover:text-white transition-colors">
+                    All Products
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/products/naturalslimcare"
+                    className="hover:text-white transition-colors"
+                  >
+                    Natural Slim Care
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/products/ortho-pain-relief-oil"
+                    className="hover:text-white transition-colors"
+                  >
+                    Ortho Pain Relief Oil
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about" className="hover:text-white transition-colors">
+                    Our Story
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/lab-reports" className="hover:text-white transition-colors">
+                    Quality &amp; Reports
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          <div className="md:col-span-2 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Policies
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/policies/shipping" className="hover:text-primary transition-colors">
-                  Shipping &amp; COD
-                </Link>
-              </li>
-              <li>
-                <Link href="/policies/refund" className="hover:text-primary transition-colors">
-                  Return &amp; Refund
-                </Link>
-              </li>
-              <li>
-                <Link href="/policies/privacy" className="hover:text-primary transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/policies/terms" className="hover:text-primary transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-            </ul>
+            <div className="space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/60">
+                Policies
+              </h3>
+              <ul className="space-y-2.5 text-sm text-white/85">
+                <li>
+                  <Link href="/policies/shipping" className="hover:text-white transition-colors">
+                    Shipping &amp; COD
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/policies/refund" className="hover:text-white transition-colors">
+                    Return &amp; Refund
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/policies/privacy" className="hover:text-white transition-colors">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/policies/terms" className="hover:text-white transition-colors">
+                    Terms of Service
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/60">
               Customer Support
             </h3>
-            <div className="space-y-2 text-sm text-muted-foreground">
+            <div className="space-y-2 text-sm text-white/80">
               <p>
-                <a href={`tel:${BRAND.phone}`} className="text-foreground hover:text-primary">
+                <a href={`tel:${BRAND.phone}`} className="text-white hover:underline">
                   {BRAND.phone}
                 </a>
               </p>
               <p>
-                <a href={`mailto:${BRAND.email}`} className="hover:text-primary">
+                <a href={`mailto:${BRAND.email}`} className="hover:text-white break-all">
                   {BRAND.email}
                 </a>
               </p>
@@ -130,7 +173,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {BRAND.legalEntity}. All rights reserved.</p>
           <p>Traditional wellness products · No instant-outcome or medical-cure claims.</p>
         </div>

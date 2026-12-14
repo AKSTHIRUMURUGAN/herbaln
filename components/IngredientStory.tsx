@@ -100,7 +100,10 @@ export function IngredientStory({
                 alt={p.name}
                 fill
                 sizes="288px"
-                className="object-contain drop-shadow-[0_18px_28px_rgba(17,26,20,0.18)]"
+                className={cn(
+                  "object-contain drop-shadow-[0_18px_28px_rgba(17,26,20,0.18)]",
+                  p.transparentImage.includes("oil") && "scale-[1.38]"
+                )}
               />
             </div>
 
@@ -208,7 +211,10 @@ export function IngredientStory({
                     alt={productName}
                     fill
                     sizes="176px"
-                    className="object-contain drop-shadow-[0_14px_24px_rgba(17,26,20,0.2)] transition-transform duration-300 group-hover:scale-105"
+                    className={cn(
+                      "object-contain drop-shadow-[0_14px_24px_rgba(17,26,20,0.2)] transition-transform duration-300 group-hover:scale-105",
+                      centerImage.includes("oil") && "scale-125 group-hover:scale-[1.3]"
+                    )}
                   />
                 </motion.button>
 
@@ -296,7 +302,10 @@ export function IngredientStory({
                   alt={productName}
                   fill
                   sizes="160px"
-                  className="object-contain drop-shadow-[0_12px_20px_rgba(17,26,20,0.16)]"
+                  className={cn(
+                    "object-contain drop-shadow-[0_12px_20px_rgba(17,26,20,0.16)]",
+                    centerImage.includes("oil") && "scale-125"
+                  )}
                 />
               </button>
             )}

@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Check, MessageCircle, PhoneCall } from "lucide-react";
@@ -24,147 +25,91 @@ import { IngredientStory } from "./IngredientStory";
 import { FaqAccordion } from "./FaqAccordion";
 import { ScrollVideoExperience } from "./experience/ScrollVideoExperience";
 import { InlineCallbackForm } from "./experience/InlineCallbackForm";
-import { RoutineVideoCard } from "./RoutineVideoCard";
 import { ProductHoverImage } from "./ProductHoverImage";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function HomeExperience() {
+  const router = useRouter();
   const { openCallback } = useCallbackModal();
   const rootRef = useRef<HTMLDivElement>(null);
-  const [activeBlendSlug, setActiveBlendSlug] = useState(PRODUCTS[0].slug);
-
-  const activeProduct = PRODUCTS.find((p) => p.slug === activeBlendSlug) ?? PRODUCTS[0];
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced || !rootRef.current) return;
+    const scopeEl = rootRef.current;
+    if (prefersReduced || !scopeEl || !scopeEl.isConnected) return;
 
     const ctx = gsap.context(() => {
-      // Scene 02 — Botanical Origin hairline & cards
-      gsap.fromTo(
-        ".origin-line",
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 0.85,
-          ease: "power3.out",
-          scrollTrigger: { trigger: "#botanical-origin", start: "top 82%", once: true },
-        }
-      );
-
-      gsap.fromTo(
-        ".origin-chip",
-        { y: 18, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.55,
-          stagger: 0.05,
-          ease: "power2.out",
-          scrollTrigger: { trigger: "#botanical-origin", start: "top 78%", once: true },
-        }
-      );
+      const hasTargets = (selector: string) => gsap.utils.toArray(selector).length > 0;
 
       // Scene 04 — Product Reveal
-      gsap.fromTo(
-        ".product-spotlight-card",
-        { y: 32, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.14,
-          ease: "power2.out",
-          scrollTrigger: { trigger: "#products-spotlight", start: "top 80%", once: true },
-        }
-      );
-
-      // Scene 05 — Inside the Blend
-      gsap.fromTo(
-        ".ingredient-card",
-        { y: 22, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: { amount: 0.35, ease: "power2.in" },
-          ease: "power2.out",
-          scrollTrigger: { trigger: "#inside-the-blend", start: "top 75%", once: true },
-        }
-      );
-
-      // Scene 06 — Preparation Routine
-      gsap.fromTo(
-        ".routine-connector",
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 0.85,
-          ease: "power2.out",
-          scrollTrigger: { trigger: "#simple-routine", start: "top 78%", once: true },
-        }
-      );
-
-      gsap.fromTo(
-        ".routine-step",
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.65,
-          stagger: 0.14,
-          ease: "power2.out",
-          scrollTrigger: { trigger: "#simple-routine", start: "top 78%", once: true },
-        }
-      );
+      if (hasTargets(".product-spotlight-card")) {
+        gsap.fromTo(
+          ".product-spotlight-card",
+          { y: 32, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.14,
+            ease: "power2.out",
+            scrollTrigger: { trigger: "#products-spotlight", start: "top 80%", once: true },
+          }
+        );
+      }
 
       // Scene 07 — Why HerbalN
-      gsap.fromTo(
-        ".why-pillar",
-        { y: 22, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: { amount: 0.3, ease: "power2.in" },
-          ease: "power2.out",
-          scrollTrigger: { trigger: "#why-herbaln", start: "top 78%", once: true },
-        }
-      );
+      if (hasTargets(".why-pillar")) {
+        gsap.fromTo(
+          ".why-pillar",
+          { y: 22, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: { amount: 0.3, ease: "power2.in" },
+            ease: "power2.out",
+            scrollTrigger: { trigger: "#why-herbaln", start: "top 78%", once: true },
+          }
+        );
+      }
 
       // Scene 09 — Ordering Journey Scrubbed Progress
-      gsap.fromTo(
-        ".journey-progress-bar",
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#ordering-journey",
-            start: "top 70%",
-            end: "bottom 65%",
-            scrub: 0.6,
-          },
-        }
-      );
+      if (hasTargets(".journey-progress-bar")) {
+        gsap.fromTo(
+          ".journey-progress-bar",
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#ordering-journey",
+              start: "top 70%",
+              end: "bottom 65%",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
 
-      gsap.fromTo(
-        ".journey-step",
-        { y: 22, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: "power2.out",
-          scrollTrigger: { trigger: "#ordering-journey", start: "top 78%", once: true },
-        }
-      );
+      if (hasTargets(".journey-step")) {
+        gsap.fromTo(
+          ".journey-step",
+          { y: 22, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: { trigger: "#ordering-journey", start: "top 78%", once: true },
+          }
+        );
+      }
 
       ScrollTrigger.refresh();
-    }, rootRef);
+    }, scopeEl);
 
     return () => ctx.revert();
   }, []);
@@ -174,47 +119,11 @@ export function HomeExperience() {
       {/* SCENE 01 — INITIAL SCROLLABLE VIDEO HERO */}
       <ScrollVideoExperience />
 
-      {/* SCENE 02 — THE BOTANICAL ORIGIN */}
-      <section id="botanical-origin" className="border-b border-border bg-background py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-10">
-          <div className="origin-line h-px w-full origin-left bg-border" />
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-6 space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                Botanical Origin
-              </p>
-              <h2 className="font-serif text-3xl leading-[1.12] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-5xl">
-                Every blend has a beginning.
-              </h2>
-            </div>
-            <p className="lg:col-span-6 text-base leading-relaxed text-muted-foreground">
-              Explore the eight traditional botanical and mineral ingredients that make up the
-              Natural Slim Care formulation—each clearly named and measured.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {PRODUCTS[0].ingredients.map((item) => (
-              <div
-                key={item.name}
-                className="origin-chip rounded-xl border border-border bg-surface-elevated p-5 space-y-1.5"
-              >
-                <p className="font-serif text-xl font-medium text-foreground">{item.name}</p>
-                <p className="text-xs italic text-muted-foreground">{item.botanicalName}</p>
-                <p className="font-mono text-xs font-medium text-accent-text pt-1 tabular-nums">
-                  {item.quantity}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* SCENE 04 — THE PRODUCT REVEAL */}
-      <section id="products-spotlight" className="border-b border-border bg-background py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-2">
+      <section id="products-spotlight" className="border-b border-border bg-background py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="space-y-1.5">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
                 Product Reveal
               </p>
@@ -223,29 +132,31 @@ export function HomeExperience() {
               </h2>
             </div>
             <p className="max-w-md text-sm text-muted-foreground">
-              Explore the formulation, understand the directions, and find the product information
-              you need before deciding.
+              Click any product to explore the formulation and directions, or request a call before
+              deciding.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
             {PRODUCTS.map((product) => (
               <article
                 key={product.slug}
-                className="product-spotlight-card group flex flex-col justify-between rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8 transition-shadow hover:shadow-md"
+                onClick={() => router.push(`/products/${product.slug}`)}
+                className="product-spotlight-card group flex cursor-pointer flex-col justify-between rounded-2xl border border-border bg-surface-elevated p-4 sm:p-5 transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
               >
-                <div className="space-y-5">
+                <div className="space-y-3.5">
                   {product.posterImage && (
                     <ProductHoverImage
                       primarySrc={product.posterImage}
                       secondarySrc={product.secondaryImage}
                       alt={`${product.name} (${product.netQuantity})`}
                       direction={product.slug === "naturalslimcare" ? "ltr" : "rtl"}
+                      className="aspect-[16/10]"
                     />
                   )}
 
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-secondary-foreground">
                       {product.form}
                     </span>
                     <span className="font-mono text-xs font-medium text-muted-foreground tabular-nums">
@@ -253,40 +164,37 @@ export function HomeExperience() {
                     </span>
                   </div>
 
-                  <div className="space-y-2">
-                    <h3 className="font-serif text-2xl sm:text-3xl font-medium text-foreground">
-                      {product.name}
+                  <div className="space-y-1">
+                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-foreground">
+                      <Link
+                        href={`/products/${product.slug}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="hover:text-primary focus-visible:outline-none"
+                      >
+                        {product.name}
+                      </Link>
                     </h3>
-                    <p className="text-sm font-medium text-accent-text">{product.subtitle}</p>
-                    <p className="text-base leading-relaxed text-muted-foreground pt-1">
+                    <p className="text-xs font-medium text-accent-text">{product.subtitle}</p>
+                    <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground pt-0.5">
                       {product.shortDescription}
                     </p>
                   </div>
-
-                  <ul className="space-y-2 border-t border-border pt-4 text-sm text-muted-foreground">
-                    {product.whatItIs.slice(0, 2).map((point) => (
-                      <li key={point} className="flex items-start gap-2.5">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Link
-                    href={`/products/${product.slug}`}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
-                  >
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-border/70 pt-3.5">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:underline underline-offset-4">
                     Explore Product Details
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </span>
                   <button
                     type="button"
-                    onClick={() => openCallback(product.name)}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openCallback(product.name);
+                    }}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
                   >
-                    <PhoneCall className="h-4 w-4 text-primary" />
+                    <PhoneCall className="h-3.5 w-3.5 text-primary" />
                     Request a Call
                   </button>
                 </div>
@@ -386,65 +294,6 @@ export function HomeExperience() {
                   {pillar}
                 </span>
               ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SCENE 06 — PRODUCT PREPARATION */}
-      <section id="simple-routine" className="border-b border-border bg-surface py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8 space-y-10">
-              <div className="max-w-2xl space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                  Product Preparation
-                </p>
-                <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-                  Simple instructions. Clear information.
-                </h2>
-                <p className="text-base text-muted-foreground">
-                  Mix 2 level teaspoons in lukewarm water and drink on an empty stomach in the
-                  morning and night. Always follow the printed product label instructions.
-                </p>
-              </div>
-
-              {/* Mobile centered vertical video between heading and steps */}
-              <div className="lg:hidden">
-                <RoutineVideoCard
-                  src="/wd.webm"
-                  caption="Preparing Natural Slim Care with lukewarm water"
-                />
-              </div>
-
-              <div className="relative">
-                <div
-                  aria-hidden="true"
-                  className="routine-connector hidden md:block absolute top-8 left-8 right-8 h-px origin-left bg-border"
-                />
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                  {PRODUCTS[0].directions.map((dir) => (
-                    <div
-                      key={dir.step}
-                      className="routine-step relative rounded-xl border border-border bg-surface-elevated p-6 space-y-3"
-                    >
-                      <span className="inline-block rounded-full bg-secondary px-3 py-1 font-mono text-xs font-medium text-primary">
-                        STEP {dir.step}
-                      </span>
-                      <h3 className="font-serif text-xl font-medium text-foreground">{dir.title}</h3>
-                      <p className="text-sm leading-relaxed text-muted-foreground">{dir.detail}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Desktop vertical side video */}
-            <div className="hidden lg:flex lg:col-span-4 lg:justify-end">
-              <RoutineVideoCard
-                src="/wd.webm"
-                caption="Preparing Natural Slim Care with lukewarm water"
-              />
             </div>
           </div>
         </div>
@@ -614,23 +463,25 @@ export function HomeExperience() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {CUSTOMER_STORIES.map((story) => (
-              <figure
-                key={story.src}
-                className="group overflow-hidden rounded-xl border border-border bg-surface-elevated"
-              >
-                <div className="relative aspect-square w-full overflow-hidden">
-                  <Image
-                    src={story.src}
-                    alt={story.alt}
-                    fill
-                    sizes="(max-width: 640px) 50vw, 20vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              </figure>
-            ))}
+          <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="flex w-max gap-5 animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">
+              {[...CUSTOMER_STORIES, ...CUSTOMER_STORIES].map((story, idx) => (
+                <figure
+                  key={`${story.src}-${idx}`}
+                  className="group w-56 sm:w-64 shrink-0 overflow-hidden rounded-xl border border-border bg-surface-elevated"
+                >
+                  <div className="relative aspect-square w-full overflow-hidden">
+                    <Image
+                      src={story.src}
+                      alt={story.alt}
+                      fill
+                      sizes="256px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </section>

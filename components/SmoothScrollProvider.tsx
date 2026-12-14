@@ -66,7 +66,15 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     window.addEventListener("scroll", updateProgress, { passive: true });
     updateProgress();
 
+    const resizeObserver = new ResizeObserver(() => {
+      lenis.resize();
+      ScrollTrigger.refresh();
+      updateProgress();
+    });
+    resizeObserver.observe(document.body);
+
     return () => {
+      resizeObserver.disconnect();
       window.removeEventListener("scroll", updateProgress);
       gsap.ticker.remove(tickerFn);
       lenis.destroy();

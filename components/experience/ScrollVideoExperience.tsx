@@ -7,31 +7,47 @@ import { motion } from "motion/react";
 import { ArrowDown, ArrowRight, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+// Tracks within the SPA session so the opening video plays on initial site open,
+// not on subsequent client-side redirects back to the homepage.
+let hasShownOpeningVideo = false;
+
 export function ScrollVideoExperience({
-  webmSrc = "/video_open.webm",
-  mp4Src = "/open_video.mp4",
-  firstFrameSrc = "/assets/opening-first-frame.jpg",
-  lastFrameSrc = "/assets/opening-last-frame.jpg",
+  desktopWebmSrc = "/video_open.webm",
+  mobileWebmSrc = "/video_open_phone.webm",
+  desktopFirstFrame = "/assets/opening-first-frame.jpg",
+  desktopLastFrame = "/assets/opening-last-frame.jpg",
+  mobileFirstFrame = "/assets/opening-phone-first-frame.jpg",
+  mobileLastFrame = "/assets/opening-phone-last-frame.jpg",
 }: {
-  webmSrc?: string;
-  mp4Src?: string;
-  firstFrameSrc?: string;
-  lastFrameSrc?: string;
+  desktopWebmSrc?: string;
+  mobileWebmSrc?: string;
+  desktopFirstFrame?: string;
+  desktopLastFrame?: string;
+  mobileFirstFrame?: string;
+  mobileLastFrame?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [docked, setDocked] = useState(false);
-  const [resolvedWebmSrc, setResolvedWebmSrc] = useState(webmSrc);
+  const [docked, setDocked] = useState(() => hasShownOpeningVideo);
+  const [isMobile, setIsMobile] = useState(false);
+  const [activeWebmSrc, setActiveWebmSrc] = useState<string | null>(null);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mobileViewport = window.matchMedia("(max-width: 767px)").matches;
     setReducedMotion(prefersReduced);
-    if (prefersReduced) {
+    setIsMobile(mobileViewport);
+
+    if (hasShownOpeningVideo || prefersReduced) {
+      hasShownOpeningVideo = true;
       setDocked(true);
       return;
     }
+
+    const targetWebm = mobileViewport ? mobileWebmSrc : desktopWebmSrc;
+    setActiveWebmSrc(targetWebm);
 
     let objectUrl: string | null = null;
     let cancelled = false;
@@ -40,54 +56,56 @@ export function ScrollVideoExperience({
       try {
         if ("caches" in window) {
           const cache = await caches.open("herbaln-media-v1");
-          const cached = await cache.match(webmSrc);
+          const cached = await cache.match(targetWebm);
           if (cached && !cancelled) {
             const blob = await cached.blob();
             objectUrl = URL.createObjectURL(blob);
-            setResolvedWebmSrc(objectUrl);
+            setActiveWebmSrc(objectUrl);
             if (videoRef.current) {
               videoRef.current.load();
               videoRef.current.play().catch(() => {});
             }
           } else {
-            const res = await fetch(webmSrc);
+            const res = await fetch(targetWebm);
             if (res.ok) {
-              await cache.put(webmSrc, res);
+              await cache.put(targetWebm, res);
             }
           }
         }
       } catch {
-        // Fallback silently to direct <source> URL
+        // Fallback silently to direct URL
       }
     };
 
     loadCachedVideo();
 
-    const video = videoRef.current;
-    if (video) {
-      const p = video.play();
-      if (p !== undefined) {
-        p.catch(() => {
-          setDocked(true);
-        });
-      }
-    }
-
     const onScrollOrWheel = () => {
+      hasShownOpeningVideo = true;
       setDocked(true);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (["ArrowDown", "PageDown", " ", "End"].includes(e.key)) {
+        hasShownOpeningVideo = true;
+        setDocked(true);
+      }
     };
     window.addEventListener("wheel", onScrollOrWheel, { once: true, passive: true });
     window.addEventListener("touchmove", onScrollOrWheel, { once: true, passive: true });
+    window.addEventListener("scroll", onScrollOrWheel, { once: true, passive: true });
+    window.addEventListener("keydown", onKeyDown, { once: true });
 
     return () => {
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
       window.removeEventListener("wheel", onScrollOrWheel);
       window.removeEventListener("touchmove", onScrollOrWheel);
+      window.removeEventListener("scroll", onScrollOrWheel);
+      window.removeEventListener("keydown", onKeyDown);
     };
-  }, [webmSrc]);
+  }, [desktopWebmSrc, mobileWebmSrc]);
 
   const lockLastFrameAndDock = () => {
+    hasShownOpeningVideo = true;
     const video = videoRef.current;
     if (video) {
       if (Number.isFinite(video.duration) && video.duration > 0) {
@@ -97,6 +115,9 @@ export function ScrollVideoExperience({
     }
     setDocked(true);
   };
+
+  const firstFrameSrc = isMobile ? mobileFirstFrame : desktopFirstFrame;
+  const lastFrameSrc = isMobile ? mobileLastFrame : desktopLastFrame;
 
   return (
     <section
@@ -122,15 +143,19 @@ export function ScrollVideoExperience({
           priority
         />
 
-        {!reducedMotion && !videoFailed && !docked && (
+        {!reducedMotion && !videoFailed && !docked && activeWebmSrc && (
           <video
+            key={activeWebmSrc}
             ref={videoRef}
             autoPlay
             muted
             playsInline
             preload="auto"
             poster={firstFrameSrc}
-            onPlaying={() => setVideoPlaying(true)}
+            onPlaying={() => {
+              hasShownOpeningVideo = true;
+              setVideoPlaying(true);
+            }}
             onCanPlay={() => {
               if (videoRef.current && videoRef.current.paused && !docked) {
                 videoRef.current.play().catch(() => {});
@@ -138,6 +163,7 @@ export function ScrollVideoExperience({
             }}
             onEnded={lockLastFrameAndDock}
             onError={() => {
+              hasShownOpeningVideo = true;
               setVideoFailed(true);
               setDocked(true);
             }}
@@ -146,8 +172,7 @@ export function ScrollVideoExperience({
               videoPlaying ? "opacity-100" : "opacity-0"
             )}
           >
-            <source src={resolvedWebmSrc} type="video/webm" />
-            <source src={mp4Src} type="video/mp4" />
+            <source src={activeWebmSrc} type="video/webm" />
           </video>
         )}
 
@@ -222,7 +247,7 @@ export function ScrollVideoExperience({
           <div className="flex items-center justify-between gap-4 text-xs text-white/80 lg:flex-col lg:items-end">
             <span>Coonoor, Tamil Nadu · COD Confirmed</span>
             <Link
-              href="#botanical-origin"
+              href="#products-spotlight"
               className="inline-flex items-center gap-1.5 font-mono hover:text-white transition-colors"
             >
               Scroll to explore

@@ -1,12 +1,13 @@
 import React from "react";
 import Link from "next/link";
-import { FileText, Info, PhoneCall } from "lucide-react";
+import Image from "next/image";
+import { FileText, PhoneCall } from "lucide-react";
 import { PRODUCTS } from "@/lib/data";
 
 export default function LabReportsPage() {
   return (
     <div className="bg-background py-16 sm:py-24">
-      <div className="mx-auto max-w-5xl px-6 lg:px-12 space-y-12">
+      <div className="mx-auto max-w-6xl px-6 lg:px-12 space-y-12">
         <header className="space-y-4 max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
             Quality &amp; Transparency
@@ -20,18 +21,16 @@ export default function LabReportsPage() {
           </p>
         </header>
 
-        <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 flex items-start gap-4">
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-          <div className="space-y-1.5 text-sm leading-relaxed text-muted-foreground">
-            <p className="font-semibold text-foreground">
-              Batch-level PDF reports are currently being compiled for public download.
-            </p>
-            <p>
-              If you would like to ask about manufacturing standards, Coonoor facility details, or
-              ingredient sourcing before deciding, our team is happy to share verified details on
-              a call.
-            </p>
-          </div>
+        <div className="overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-sm">
+          <Image
+            src="/assets/lab.png"
+            alt="Herbal N — Lab Reports will be displayed in this space soon"
+            width={1536}
+            height={900}
+            sizes="(max-width: 1152px) 100vw, 1152px"
+            className="w-full h-auto object-contain"
+            priority
+          />
         </div>
 
         <section className="space-y-6">
