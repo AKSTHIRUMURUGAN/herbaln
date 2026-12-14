@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -34,6 +34,7 @@ export function CallbackModal({
   defaultProduct = "Natural Slim Care",
 }: CallbackModalProps) {
   const [submitted, setSubmitted] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   const {
     register,
@@ -58,11 +59,29 @@ export function CallbackModal({
 
   useEffect(() => {
     if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    const prevFocused = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => {
+      const nameInput = document.getElementById("cb-name") as HTMLInputElement | null;
+      if (nameInput) {
+        nameInput.focus();
+      } else {
+        closeBtnRef.current?.focus();
+      }
+    }, 50);
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onOpenChange(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      prevFocused?.focus?.();
+    };
   }, [open, onOpenChange]);
 
   const onSubmit = async () => {
@@ -101,9 +120,10 @@ export function CallbackModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-lg rounded-xl border border-border bg-surface-elevated p-6 sm:p-8 shadow-[0_16px_48px_-12px_rgba(19,27,26,0.18)] max-h-[90vh] overflow-y-auto"
+            className="relative z-10 w-full max-w-lg rounded-xl border border-border bg-surface-elevated p-6 sm:p-8 shadow-[0_16px_48px_-12px_rgba(19,27,26,0.18)] max-h-[90vh] overflow-y-auto overscroll-contain"
           >
             <button
+              ref={closeBtnRef}
               type="button"
               onClick={handleClose}
               aria-label="Close callback request dialog"
@@ -173,7 +193,10 @@ export function CallbackModal({
                     <input
                       id="cb-name"
                       type="text"
+                      autoComplete="name"
                       placeholder="e.g., Priya Raman"
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "cb-name-error" : undefined}
                       {...register("name")}
                       className={cn(
                         "w-full rounded-lg border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-2 focus:outline-ring",
@@ -181,7 +204,9 @@ export function CallbackModal({
                       )}
                     />
                     {errors.name && (
-                      <p className="mt-1 text-xs text-destructive">{errors.name.message}</p>
+                      <p id="cb-name-error" className="mt-1 text-xs text-destructive">
+                        {errors.name.message}
+                      </p>
                     )}
                   </div>
 
@@ -195,7 +220,10 @@ export function CallbackModal({
                     <input
                       id="cb-phone"
                       type="tel"
+                      autoComplete="tel"
                       placeholder="+91 98XXX XXXXX"
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? "cb-phone-error" : undefined}
                       {...register("phone")}
                       className={cn(
                         "w-full rounded-lg border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-2 focus:outline-ring",
@@ -203,7 +231,9 @@ export function CallbackModal({
                       )}
                     />
                     {errors.phone && (
-                      <p className="mt-1 text-xs text-destructive">{errors.phone.message}</p>
+                      <p id="cb-phone-error" className="mt-1 text-xs text-destructive">
+                        {errors.phone.message}
+                      </p>
                     )}
                   </div>
 
@@ -258,7 +288,7 @@ export function CallbackModal({
                     <textarea
                       id="cb-message"
                       rows={2}
-                      placeholder="Any questions about ingredients, preparation, or delivery..."
+                      placeholder="Any questions about ingredients, preparation, or delivery…"
                       {...register("message")}
                       className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-2 focus:outline-ring"
                     />
@@ -273,10 +303,10 @@ export function CallbackModal({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-md disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-[transform,box-shadow,opacity] hover:-translate-y-0.5 hover:shadow-md disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
-                      <PhoneCall className="h-4 w-4" />
-                      {isSubmitting ? "Submitting..." : "Request a Call"}
+                      <PhoneCall className="h-4 w-4" aria-hidden="true" />
+                      {isSubmitting ? "Submitting…" : "Request a Call"}
                     </button>
 
                     <a

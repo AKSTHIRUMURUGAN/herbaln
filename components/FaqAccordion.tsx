@@ -34,7 +34,7 @@ export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
                   isOpen && "rotate-45 border-primary text-primary"
                 )}
               >
-                <Plus className="h-4 w-4" />
+                <Plus className="h-4 w-4" aria-hidden="true" />
               </span>
             </button>
 

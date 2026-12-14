@@ -3,10 +3,28 @@
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, Check, MessageCircle, PhoneCall } from "lucide-react";
+import {
+  ArrowRight,
+  Banknote,
+  BookOpenCheck,
+  Check,
+  CheckCircle2,
+  ClipboardCheck,
+  Compass,
+  HeartHandshake,
+  Leaf,
+  MessageCircle,
+  PackageCheck,
+  PhoneCall,
+  Scale,
+  Search,
+  ShieldCheck,
+  Sprout,
+  Sun,
+  Users,
+} from "lucide-react";
 import {
   BRAND,
   CUSTOMER_STORIES,
@@ -14,7 +32,6 @@ import {
   ORDERING_JOURNEY,
   PRE_ORDER_CALL_STEPS,
   PRODUCTS,
-  SLIM_CARE_BODY_BENEFITS,
   SLIM_CARE_RESULT_PILLARS,
   TRUST_BADGES,
   WHY_CHOOSE_SLIM_CARE,
@@ -24,14 +41,19 @@ import { useCallbackModal } from "./SmoothScrollProvider";
 import { IngredientStory } from "./IngredientStory";
 import { FaqAccordion } from "./FaqAccordion";
 import { ScrollVideoExperience } from "./experience/ScrollVideoExperience";
+import { BenefitsScrollVideo } from "./experience/BenefitsScrollVideo";
 import { InlineCallbackForm } from "./experience/InlineCallbackForm";
 import { ProductHoverImage } from "./ProductHoverImage";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const CALL_STEP_ICONS = [PhoneCall, HeartHandshake, Compass, ShieldCheck];
+const WHY_SLIM_CARE_ICONS = [Leaf, Sprout, Sun, Users];
+const WHY_HERBALN_ICONS = [BookOpenCheck, PhoneCall, ClipboardCheck, Banknote, Scale];
+const ORDERING_STEP_ICONS = [Search, PhoneCall, HeartHandshake, CheckCircle2, PackageCheck];
+
 export function HomeExperience() {
-  const router = useRouter();
   const { openCallback } = useCallbackModal();
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -43,39 +65,187 @@ export function HomeExperience() {
     const ctx = gsap.context(() => {
       const hasTargets = (selector: string) => gsap.utils.toArray(selector).length > 0;
 
-      // Scene 04 — Product Reveal
+      // Act 02 — Product Reveal (scrubbed clip-path + vertical lift)
       if (hasTargets(".product-spotlight-card")) {
         gsap.fromTo(
           ".product-spotlight-card",
-          { y: 32, opacity: 0 },
+          { y: 48, scale: 0.96, opacity: 0.35, clipPath: "inset(8% 0% 0% 0% round 16px)" },
           {
             y: 0,
+            scale: 1,
             opacity: 1,
-            duration: 0.8,
-            stagger: 0.14,
-            ease: "power2.out",
-            scrollTrigger: { trigger: "#products-spotlight", start: "top 80%", once: true },
+            clipPath: "inset(0% 0% 0% 0% round 16px)",
+            stagger: 0.18,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#products-spotlight",
+              start: "top 68%",
+              end: "top 20%",
+              scrub: 0.6,
+            },
           }
         );
       }
 
-      // Scene 07 — Why HerbalN
+      // Act 03 — Inside the Blend (scrubbed kinetic header + stage scale-in)
+      if (hasTargets(".blend-header")) {
+        gsap.fromTo(
+          ".blend-header",
+          { x: -32, opacity: 0.3 },
+          {
+            x: 0,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#inside-the-blend",
+              start: "top 68%",
+              end: "top 25%",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+
+      if (hasTargets(".blend-stage")) {
+        gsap.fromTo(
+          ".blend-stage",
+          { scale: 0.94, y: 28, opacity: 0.45 },
+          {
+            scale: 1,
+            y: 0,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#inside-the-blend",
+              start: "top 65%",
+              end: "top 20%",
+              scrub: 0.65,
+            },
+          }
+        );
+      }
+
+      // Act 05 — Why HerbalN (scrubbed hairline + scrubbed staggered pillars)
+      if (hasTargets(".why-hairline")) {
+        gsap.fromTo(
+          ".why-hairline",
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#why-herbaln",
+              start: "top 68%",
+              end: "top 22%",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+
       if (hasTargets(".why-pillar")) {
         gsap.fromTo(
           ".why-pillar",
-          { y: 22, opacity: 0 },
+          { y: 24, opacity: 0.45 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
-            stagger: { amount: 0.3, ease: "power2.in" },
-            ease: "power2.out",
-            scrollTrigger: { trigger: "#why-herbaln", start: "top 78%", once: true },
+            stagger: 0.16,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#why-herbaln",
+              start: "top 68%",
+              end: "top 22%",
+              scrub: 0.6,
+            },
           }
         );
       }
 
-      // Scene 09 — Ordering Journey Scrubbed Progress
+      if (hasTargets(".why-check-box")) {
+        gsap.fromTo(
+          ".why-check-box",
+          {
+            scale: 0.9,
+            backgroundColor: "#ECF0E9",
+            borderColor: "rgba(20, 77, 41, 0.25)",
+            boxShadow: "0 0 0 0px rgba(14, 159, 77, 0)",
+          },
+          {
+            scale: 1,
+            backgroundColor: "#E6F4EC",
+            borderColor: "#0E9F4D",
+            boxShadow: "0 0 0 4px rgba(14, 159, 77, 0.14), 0 4px 12px -2px rgba(14, 159, 77, 0.22)",
+            stagger: 0.22,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".why-notepad",
+              start: "top 68%",
+              end: "bottom 55%",
+              scrub: 0.55,
+            },
+          }
+        );
+      }
+
+      if (hasTargets(".why-check-tick")) {
+        gsap.fromTo(
+          ".why-check-tick",
+          { scale: 0.35, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            stagger: 0.22,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".why-notepad",
+              start: "top 68%",
+              end: "bottom 55%",
+              scrub: 0.55,
+            },
+          }
+        );
+      }
+
+      // Act 06 — Human Connection (scrubbed intro + scrubbed call steps)
+      if (hasTargets(".hc-left")) {
+        gsap.fromTo(
+          ".hc-left",
+          { y: 28, opacity: 0.4 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#human-connection",
+              start: "top 68%",
+              end: "top 22%",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+
+      if (hasTargets(".call-step")) {
+        gsap.fromTo(
+          ".call-step",
+          { y: 36, opacity: 0.35 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.14,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".call-steps-grid",
+              start: "top 70%",
+              end: "top 25%",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+
+      // Act 07 — Ordering Journey (scrubbed progress bar + sequential step scale/lift)
       if (hasTargets(".journey-progress-bar")) {
         gsap.fromTo(
           ".journey-progress-bar",
@@ -85,8 +255,8 @@ export function HomeExperience() {
             ease: "none",
             scrollTrigger: {
               trigger: "#ordering-journey",
-              start: "top 70%",
-              end: "bottom 65%",
+              start: "top 62%",
+              end: "top 18%",
               scrub: 0.6,
             },
           }
@@ -96,14 +266,75 @@ export function HomeExperience() {
       if (hasTargets(".journey-step")) {
         gsap.fromTo(
           ".journey-step",
-          { y: 22, opacity: 0 },
+          { y: 34, scale: 0.96, opacity: 0.35 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            stagger: 0.16,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#ordering-journey",
+              start: "top 65%",
+              end: "top 18%",
+              scrub: 0.65,
+            },
+          }
+        );
+      }
+
+      // Act 08 — Community Stories & Final CTA (scrubbed entrance)
+      if (hasTargets(".stories-track-wrap")) {
+        gsap.fromTo(
+          ".stories-track-wrap",
+          { y: 28, opacity: 0.45 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: "power2.out",
-            scrollTrigger: { trigger: "#ordering-journey", start: "top 78%", once: true },
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#customer-stories",
+              start: "top 68%",
+              end: "top 25%",
+              scrub: 0.55,
+            },
+          }
+        );
+      }
+
+      if (hasTargets(".faq-inner")) {
+        gsap.fromTo(
+          ".faq-inner",
+          { y: 28, opacity: 0.45 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#faq-section",
+              start: "top 68%",
+              end: "top 25%",
+              scrub: 0.55,
+            },
+          }
+        );
+      }
+
+      if (hasTargets(".final-cta-inner")) {
+        gsap.fromTo(
+          ".final-cta-inner",
+          { y: 36, scale: 0.97, opacity: 0.4 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#final-cta-section",
+              start: "top 68%",
+              end: "top 25%",
+              scrub: 0.6,
+            },
           }
         );
       }
@@ -111,7 +342,14 @@ export function HomeExperience() {
       ScrollTrigger.refresh();
     }, scopeEl);
 
-    return () => ctx.revert();
+    const handleRefresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", handleRefresh);
+    document.fonts?.ready.then(handleRefresh).catch(() => {});
+
+    return () => {
+      window.removeEventListener("load", handleRefresh);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -141,18 +379,23 @@ export function HomeExperience() {
             {PRODUCTS.map((product) => (
               <article
                 key={product.slug}
-                onClick={() => router.push(`/products/${product.slug}`)}
-                className="product-spotlight-card group flex cursor-pointer flex-col justify-between rounded-2xl border border-border bg-surface-elevated p-4 sm:p-5 transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
+                className="product-spotlight-card group flex flex-col justify-between rounded-2xl border border-border bg-surface-elevated p-4 sm:p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-within:ring-2 focus-within:ring-ring"
               >
                 <div className="space-y-3.5">
                   {product.posterImage && (
-                    <ProductHoverImage
-                      primarySrc={product.posterImage}
-                      secondarySrc={product.secondaryImage}
-                      alt={`${product.name} (${product.netQuantity})`}
-                      direction={product.slug === "naturalslimcare" ? "ltr" : "rtl"}
-                      className="aspect-[16/10]"
-                    />
+                    <Link
+                      href={`/products/${product.slug}`}
+                      className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      aria-label={`Explore ${product.name}`}
+                    >
+                      <ProductHoverImage
+                        primarySrc={product.posterImage}
+                        secondarySrc={product.secondaryImage}
+                        alt={`${product.name} (${product.netQuantity})`}
+                        direction={product.slug === "naturalslimcare" ? "ltr" : "rtl"}
+                        className="aspect-[16/10]"
+                      />
+                    </Link>
                   )}
 
                   <div className="flex items-center justify-between gap-3">
@@ -168,8 +411,7 @@ export function HomeExperience() {
                     <h3 className="font-serif text-xl sm:text-2xl font-medium text-foreground">
                       <Link
                         href={`/products/${product.slug}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className="hover:text-primary focus-visible:outline-none"
+                        className="hover:text-primary focus-visible:underline"
                       >
                         {product.name}
                       </Link>
@@ -182,19 +424,19 @@ export function HomeExperience() {
                 </div>
 
                 <div className="mt-5 flex items-center justify-between gap-3 border-t border-border/70 pt-3.5">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:underline underline-offset-4">
+                  <Link
+                    href={`/products/${product.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
+                  >
                     Explore Product Details
-                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                  </Link>
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openCallback(product.name);
-                    }}
+                    onClick={() => openCallback(product.name)}
                     className="inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
                   >
-                    <PhoneCall className="h-3.5 w-3.5 text-primary" />
+                    <PhoneCall className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                     Request a Call
                   </button>
                 </div>
@@ -207,7 +449,7 @@ export function HomeExperience() {
       {/* SCENE 05 — INSIDE THE BLEND */}
       <section id="inside-the-blend" className="border-b border-border bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
-          <div className="max-w-2xl space-y-3">
+          <div className="blend-header max-w-2xl space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
               Inside the Blend
             </p>
@@ -220,72 +462,45 @@ export function HomeExperience() {
             </p>
           </div>
 
-          <IngredientStory products={PRODUCTS} onRequestCall={openCallback} />
+          <div className="blend-stage">
+            <IngredientStory products={PRODUCTS} onRequestCall={openCallback} />
+          </div>
         </div>
       </section>
 
-      {/* NATURAL SLIM CARE POSTER OVERVIEW */}
+      {/* NATURAL SLIM CARE — 6-BENEFITS SCROLL STORY */}
       <section
         id="how-it-works-body"
-        className="border-b border-border bg-background py-16 sm:py-24"
+        className="border-b border-border bg-background py-12 sm:py-16"
       >
-        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                How Natural Slim Care Works in Your Body
-              </p>
-              <h2 className="font-serif text-3xl leading-[1.12] tracking-[-0.02em] text-foreground sm:text-4xl">
-                A blend of traditional herbs designed to support everyday wellness naturally.
-              </h2>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {TRUST_BADGES.map((badge) => (
-                  <span
-                    key={badge}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-foreground"
-                  >
-                    <Check className="h-3.5 w-3.5 text-leaf" />
-                    {badge}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-surface p-3">
-                <Image
-                  src="/assets/natural-slim-care-benefits.jpg"
-                  alt="How Natural Slim Care works in your body"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-contain p-2"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SLIM_CARE_BODY_BENEFITS.map((benefit) => (
-              <div
-                key={benefit.number}
-                className="rounded-xl border border-border bg-surface-elevated p-6 space-y-2.5"
-              >
-                <span className="font-mono text-xs font-medium text-accent-text">
-                  {benefit.number}
+        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-8">
+          <div className="mx-auto max-w-3xl space-y-4 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+              How Natural Slim Care Works in Your Body
+            </p>
+            <h2 className="font-serif text-3xl leading-[1.12] tracking-[-0.02em] text-foreground sm:text-4xl">
+              A blend of traditional herbs designed to support everyday wellness naturally.
+            </h2>
+            <div className="flex flex-wrap justify-center gap-2 pt-1">
+              {TRUST_BADGES.map((badge) => (
+                <span
+                  key={badge}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-foreground"
+                >
+                  <Check className="h-3.5 w-3.5 text-leaf" aria-hidden="true" />
+                  {badge}
                 </span>
-                <h3 className="font-serif text-xl font-medium text-foreground">{benefit.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {benefit.description}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <BenefitsScrollVideo />
+
+          <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 flex flex-col items-center text-center gap-4 lg:flex-row lg:items-center lg:justify-between lg:text-left">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
               The Result — A Lighter, Healthier You
             </p>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap justify-center gap-2.5 lg:justify-end">
               {SLIM_CARE_RESULT_PILLARS.map((pillar) => (
                 <span
                   key={pillar}
@@ -302,31 +517,74 @@ export function HomeExperience() {
       {/* SCENE 07 — WHY HERBALN */}
       <section id="why-herbaln" className="border-b border-border bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
-          <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              Why HerbalN
-            </p>
-            <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-              A conversation before a commitment.
-            </h2>
-            <p className="text-base text-muted-foreground">
-              Because choosing a wellness product should begin with understanding.
-            </p>
-          </div>
+          <div className="why-hairline h-px w-full origin-left bg-border" />
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {WHY_HERBALN.map((item) => (
-              <div
-                key={item.number}
-                className="why-pillar rounded-xl border border-border bg-surface p-6 space-y-3"
-              >
-                <span className="font-mono text-xs font-medium text-accent-text">
-                  {item.number}
-                </span>
-                <h3 className="font-serif text-lg font-medium text-foreground">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+            {/* Left Editorial Anchor */}
+            <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+                Why HerbalN
+              </p>
+              <h2 className="font-serif text-3xl leading-[1.1] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[2.75rem]">
+                A conversation before a commitment.
+              </h2>
+              <p className="text-base leading-relaxed text-muted-foreground">
+                Because choosing a wellness product should begin with understanding. We&apos;d rather
+                answer your questions first than ask you to order without clarity.
+              </p>
+
+              <div className="pt-2">
+                <Link
+                  href="/lab-reports"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-secondary/60"
+                >
+                  Quality &amp; Lab Reports
+                  <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                </Link>
               </div>
-            ))}
+            </div>
+
+            {/* Right Notepad Checklist (ticks 01 -> 05 one by one on scroll) */}
+            <div className="why-notepad lg:col-span-7 overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-sm">
+              <div className="flex items-center justify-between border-b border-border bg-surface/70 px-6 py-3.5">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  Herbal N · Customer-First Checklist
+                </span>
+                <span className="font-mono text-[11px] font-semibold text-primary">01 – 05</span>
+              </div>
+
+              <div className="divide-y divide-border">
+                {WHY_HERBALN.map((item, idx) => {
+                  const PrincipleIcon = WHY_HERBALN_ICONS[idx % WHY_HERBALN_ICONS.length];
+                  return (
+                    <div
+                      key={item.number}
+                      className="why-pillar group flex items-start gap-4 sm:gap-5 px-6 py-5 sm:px-7 sm:py-6 transition-colors hover:bg-surface/40"
+                    >
+                      <div className="mt-1 flex shrink-0 items-center gap-3">
+                        <span className="why-check-box inline-flex h-7 w-7 items-center justify-center rounded-lg border-2 border-primary/25 bg-surface text-leaf">
+                          <Check
+                            className="why-check-tick h-4.5 w-4.5 stroke-[3] text-leaf"
+                            aria-hidden="true"
+                          />
+                        </span>
+                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-secondary text-primary transition-transform duration-200 group-hover:scale-105">
+                          <PrincipleIcon className="h-4.5 w-4.5" aria-hidden="true" />
+                        </span>
+                      </div>
+                      <div className="space-y-1 border-l border-border/70 pl-4 sm:pl-5">
+                        <h3 className="font-serif text-lg sm:text-xl font-medium text-foreground">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-muted-foreground">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -334,73 +592,85 @@ export function HomeExperience() {
       {/* SCENE 08 — THE HUMAN CONNECTION */}
       <section id="human-connection" className="border-b border-border bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-8 rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8 space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                Questions? Let&apos;s Talk.
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-foreground">
-                Placing your order doesn&apos;t qualify your product for automatic delivery.
-              </h2>
-              <p className="text-base leading-relaxed text-muted-foreground">
-                Our team is here to help explain the product and answer your questions before you
-                decide. Every enquiry is personally connected with our product expert.
-              </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <button
-                  type="button"
-                  onClick={() => openCallback()}
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+          <div className="hc-left rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8 space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+              Questions? Let&apos;s Talk.
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-foreground max-w-3xl">
+              Placing your order doesn&apos;t qualify your product for automatic delivery.
+            </h2>
+            <p className="text-base leading-relaxed text-muted-foreground max-w-3xl">
+              Our team is here to help explain the product and answer your questions before you
+              decide. Every enquiry is personally connected with our product expert.
+            </p>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button
+                type="button"
+                onClick={() => openCallback()}
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+              >
+                <PhoneCall className="h-4 w-4" aria-hidden="true" />
+                Request a Call
+              </button>
+              <span className="text-xs text-muted-foreground">
+                Your request is an enquiry, not an order. No obligation to purchase.
+              </span>
+            </div>
+          </div>
+
+          {/* Connected 4-Step Storyline */}
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden lg:block absolute left-10 right-10 top-11 h-px border-t border-dashed border-primary/30"
+            />
+            <div className="call-steps-grid relative z-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {PRE_ORDER_CALL_STEPS.map((item, idx) => {
+                const StepIcon = CALL_STEP_ICONS[idx % CALL_STEP_ICONS.length];
+                return (
+                  <div
+                    key={item.step}
+                    className="call-step relative rounded-2xl border border-border bg-background p-6 space-y-3.5 transition-colors hover:border-primary/40"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-primary ring-4 ring-background">
+                        <StepIcon className="h-4.5 w-4.5" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-xs font-semibold tracking-wider text-accent-text">
+                        STEP {item.step}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-lg font-medium text-foreground">{item.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {item.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 4 Editorial Wellness Pillars */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {WHY_CHOOSE_SLIM_CARE.map((item, idx) => {
+              const PillarIcon = WHY_SLIM_CARE_ICONS[idx % WHY_SLIM_CARE_ICONS.length];
+              return (
+                <div
+                  key={item.title}
+                  className="flex items-start gap-3.5 rounded-2xl border border-border border-l-2 border-l-primary/50 bg-surface-elevated p-5"
                 >
-                  <PhoneCall className="h-4 w-4" />
-                  Request a Call
-                </button>
-                <span className="text-xs text-muted-foreground">
-                  Your request is an enquiry, not an order. No obligation to purchase.
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-4 rounded-2xl bg-primary p-6 sm:p-8 text-primary-foreground flex flex-col justify-between space-y-4">
-              <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground/75">
-                  A Quick Conversation Matters
-                </p>
-                <p className="font-mono text-2xl sm:text-3xl font-semibold tracking-tight">
-                  AVG. TALK TIME: 12 MIN
-                </p>
-              </div>
-              <p className="text-sm leading-relaxed text-primary-foreground/85">
-                Please spare the call and understand the product before you confirm your COD order.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PRE_ORDER_CALL_STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-xl border border-border bg-background p-6 space-y-2.5"
-              >
-                <span className="font-mono text-xs font-semibold text-accent-text">
-                  {item.step}
-                </span>
-                <h3 className="font-serif text-lg font-medium text-foreground">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {WHY_CHOOSE_SLIM_CARE.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-xl border border-border bg-surface-elevated p-5 space-y-1.5"
-              >
-                <p className="text-sm font-semibold text-foreground">{item.title}</p>
-                <p className="text-xs leading-relaxed text-muted-foreground">{item.description}</p>
-              </div>
-            ))}
+                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
+                    <PillarIcon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="space-y-1">
+                    <p className="text-sm font-semibold text-foreground">{item.title}</p>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -408,35 +678,93 @@ export function HomeExperience() {
       {/* SCENE 09 — HOW ORDERING WORKS */}
       <section id="ordering-journey" className="border-b border-border bg-background py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
-          <div className="space-y-2 max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              How Ordering Works
-            </p>
-            <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-              Understand first. Decide with confidence.
-            </h2>
-          </div>
-
-          <div className="space-y-6">
-            <div className="hidden md:block h-1 w-full overflow-hidden rounded-full bg-surface">
-              <div className="journey-progress-bar h-full w-full origin-left bg-accent" />
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="space-y-2.5 max-w-xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+                How Ordering Works
+              </p>
+              <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[2.75rem] leading-[1.1]">
+                Understand first. Decide with confidence.
+              </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-5">
-              {ORDERING_JOURNEY.map((step) => (
-                <div
-                  key={step.step}
-                  className="journey-step relative rounded-xl border border-border bg-surface p-6 space-y-3"
-                >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-secondary font-mono text-xs font-semibold text-primary">
-                    {step.step}
-                  </span>
-                  <h3 className="font-serif text-lg font-medium text-foreground">{step.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {step.description}
-                  </p>
-                </div>
-              ))}
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground">
+                <ShieldCheck className="h-3.5 w-3.5 text-leaf" aria-hidden="true" />
+                Enquiry ≠ Order · COD After Confirmation
+              </span>
+              <button
+                type="button"
+                onClick={() => openCallback()}
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+              >
+                <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
+                Start with a Call
+              </button>
+            </div>
+          </div>
+
+          <div className="relative space-y-6">
+            {/* Desktop Scrubbed Track Line */}
+            <div className="hidden lg:block relative h-1.5 w-full overflow-hidden rounded-full bg-surface">
+              <div className="journey-progress-bar h-full w-full origin-left bg-gradient-to-r from-leaf via-primary to-accent" />
+            </div>
+
+            {/* 5-Step Connected Milestone Grid (vertical timeline on mobile, 5-step row on lg+) */}
+            <div className="relative space-y-4 border-l-2 border-primary/20 pl-5 lg:border-l-0 lg:pl-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:space-y-0">
+              {ORDERING_JOURNEY.map((step, idx) => {
+                const StepIcon = ORDERING_STEP_ICONS[idx % ORDERING_STEP_ICONS.length];
+                const isFinalCod = idx === ORDERING_JOURNEY.length - 1;
+                return (
+                  <div
+                    key={step.step}
+                    className={cn(
+                      "journey-step relative flex flex-col justify-between rounded-2xl border p-5 sm:p-6 space-y-4 transition-colors",
+                      isFinalCod
+                        ? "border-primary/35 bg-secondary/45"
+                        : "border-border bg-surface-elevated hover:border-primary/35"
+                    )}
+                  >
+                    {/* Mobile Timeline Dot */}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "lg:hidden absolute -left-[27px] top-6 h-3 w-3 rounded-full border-2 border-background",
+                        isFinalCod ? "bg-accent" : "bg-primary"
+                      )}
+                    />
+
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={cn(
+                            "inline-flex h-10 w-10 items-center justify-center rounded-xl",
+                            isFinalCod
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-secondary text-primary"
+                          )}
+                        >
+                          <StepIcon className="h-4.5 w-4.5" aria-hidden="true" />
+                        </span>
+                        <span className="font-mono text-[11px] font-semibold tracking-wider text-accent-text tabular-nums">
+                          STEP {step.step}
+                        </span>
+                      </div>
+
+                      <h3 className="font-serif text-lg font-medium text-foreground">
+                        {step.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {step.description}
+                      </p>
+                    </div>
+
+                    <div className="border-t border-border/60 pt-3 text-[11px] font-mono font-medium text-muted-foreground">
+                      {idx < 2 ? "Enquiry Stage" : idx < 4 ? "Your Choice" : "Confirmed COD"}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -463,11 +791,12 @@ export function HomeExperience() {
             </p>
           </div>
 
-          <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-            <div className="flex w-max gap-5 animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">
+          <div className="stories-track-wrap relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="flex w-max gap-5 animate-marquee hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">
               {[...CUSTOMER_STORIES, ...CUSTOMER_STORIES].map((story, idx) => (
                 <figure
                   key={`${story.src}-${idx}`}
+                  aria-hidden={idx >= CUSTOMER_STORIES.length ? true : undefined}
                   className="group w-56 sm:w-64 shrink-0 overflow-hidden rounded-xl border border-border bg-surface-elevated"
                 >
                   <div className="relative aspect-square w-full overflow-hidden">
@@ -487,8 +816,8 @@ export function HomeExperience() {
       </section>
 
       {/* FAQS */}
-      <section className="border-b border-border bg-surface py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-6 lg:px-12 space-y-10">
+      <section id="faq-section" className="border-b border-border bg-surface py-16 sm:py-24">
+        <div className="faq-inner mx-auto max-w-4xl px-6 lg:px-12 space-y-10">
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
               Questions Welcome
@@ -503,8 +832,8 @@ export function HomeExperience() {
       </section>
 
       {/* SCENE 10 — FINAL CONVERSION */}
-      <section className="bg-primary py-20 sm:py-28 text-primary-foreground">
-        <div className="mx-auto max-w-4xl px-6 text-center space-y-8 lg:px-12">
+      <section id="final-cta-section" className="bg-primary py-20 sm:py-28 text-primary-foreground">
+        <div className="final-cta-inner mx-auto max-w-4xl px-6 text-center space-y-8 lg:px-12">
           <div className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground/75">
               Final Step · Talk to Our Team

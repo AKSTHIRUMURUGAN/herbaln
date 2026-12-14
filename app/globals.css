@@ -68,6 +68,22 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
+@layer base {
+  html {
+    touch-action: manipulation;
+  }
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);

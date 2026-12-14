@@ -78,19 +78,24 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
   return (
     <div className="bg-background">
       {/* Breadcrumbs */}
-      <div className="border-b border-border bg-surface/50">
+      <nav
+        aria-label="Breadcrumb"
+        className="border-b border-border bg-surface/50"
+      >
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-6 py-3 text-xs text-muted-foreground lg:px-12">
           <Link href="/" className="hover:text-foreground">
             Home
           </Link>
-          <ChevronRight className="h-3.5 w-3.5" />
+          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           <Link href="/products" className="hover:text-foreground">
             Products
           </Link>
-          <ChevronRight className="h-3.5 w-3.5" />
-          <span className="font-medium text-foreground">{product.name}</span>
+          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <span aria-current="page" className="font-medium text-foreground">
+            {product.name}
+          </span>
         </div>
-      </div>
+      </nav>
 
       {/* 01 — First Impression */}
       <section className="border-b border-border py-14 sm:py-20">
@@ -191,7 +196,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                             onClick={() => goToSlide(idx)}
                             aria-label={`Go to slide ${idx + 1}`}
                             className={cn(
-                              "h-1.5 rounded-full transition-all",
+                              "h-1.5 rounded-full transition-[width,background-color]",
                               activeSlide === idx
                                 ? "w-5 bg-primary"
                                 : "w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground"
@@ -227,7 +232,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                       setVideoPlaying(false);
                     }}
                     className={cn(
-                      "relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl border bg-surface transition-all",
+                      "relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl border bg-surface transition-[border-color,box-shadow,opacity]",
                       showVideo
                         ? "border-primary ring-2 ring-primary/30"
                         : "border-border opacity-75 hover:opacity-100"
@@ -255,7 +260,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                     type="button"
                     onClick={() => goToSlide(idx)}
                     className={cn(
-                      "relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-xl border bg-surface transition-all",
+                      "relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-xl border bg-surface transition-[border-color,box-shadow,opacity]",
                       !showVideo && activeSlide === idx
                         ? "border-primary ring-2 ring-primary/30"
                         : "border-border opacity-75 hover:opacity-100"

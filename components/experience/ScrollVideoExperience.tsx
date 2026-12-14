@@ -229,7 +229,7 @@ export function ScrollVideoExperience({
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
               <Link
                 href="/products/naturalslimcare"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primary transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primary transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Explore Natural Slim Care
                 <ArrowRight className="h-4 w-4" />
@@ -251,7 +251,7 @@ export function ScrollVideoExperience({
               className="inline-flex items-center gap-1.5 font-mono hover:text-white transition-colors"
             >
               Scroll to explore
-              <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
+              <ArrowDown className="h-3.5 w-3.5 animate-bounce motion-reduce:animate-none" aria-hidden="true" />
             </Link>
           </div>
         </div>

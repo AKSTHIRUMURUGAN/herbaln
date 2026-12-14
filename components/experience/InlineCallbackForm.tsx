@@ -73,14 +73,21 @@ export function InlineCallbackForm() {
           <input
             id="inline-name"
             type="text"
+            autoComplete="name"
             placeholder="e.g., Priya Raman"
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? "inline-name-error" : undefined}
             {...register("name")}
             className={cn(
               "w-full rounded-lg border bg-surface-elevated px-3.5 py-2.5 text-sm focus:outline-2 focus:outline-ring",
               errors.name ? "border-destructive" : "border-input"
             )}
           />
-          {errors.name && <p className="mt-1 text-xs text-destructive">{errors.name.message}</p>}
+          {errors.name && (
+            <p id="inline-name-error" className="mt-1 text-xs text-destructive">
+              {errors.name.message}
+            </p>
+          )}
         </div>
 
         <div>
@@ -90,14 +97,21 @@ export function InlineCallbackForm() {
           <input
             id="inline-phone"
             type="tel"
+            autoComplete="tel"
             placeholder="+91 98XXX XXXXX"
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? "inline-phone-error" : undefined}
             {...register("phone")}
             className={cn(
               "w-full rounded-lg border bg-surface-elevated px-3.5 py-2.5 text-sm focus:outline-2 focus:outline-ring",
               errors.phone ? "border-destructive" : "border-input"
             )}
           />
-          {errors.phone && <p className="mt-1 text-xs text-destructive">{errors.phone.message}</p>}
+          {errors.phone && (
+            <p id="inline-phone-error" className="mt-1 text-xs text-destructive">
+              {errors.phone.message}
+            </p>
+          )}
         </div>
 
         <div>
@@ -142,8 +156,8 @@ export function InlineCallbackForm() {
           disabled={isSubmitting}
           className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 disabled:opacity-60"
         >
-          <PhoneCall className="h-4 w-4" />
-          {isSubmitting ? "Submitting..." : "Request a Call"}
+          <PhoneCall className="h-4 w-4" aria-hidden="true" />
+          {isSubmitting ? "Submitting…" : "Request a Call"}
         </button>
       </div>
     </form>

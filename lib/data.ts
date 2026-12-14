@@ -56,10 +56,14 @@ export const BRAND = {
   positioning: "Understand what goes into it. Understand how to use it. Talk to us before you decide.",
   phone: "+91 9940422897",
   whatsappNumber: "919940422897",
-  email: "herbalnproducts@gmail.com",
+  whatsappUrl: "https://api.whatsapp.com/send?phone=919940422897",
+  youtubeUrl: "https://www.youtube.com/@HERBALNOFFICIAL",
+  instagramUrl: "https://www.instagram.com/herbal_n_official/",
+  facebookUrl: "https://www.facebook.com/herbalnofficial",
+  email: "Herbalnproducts@gmail.com",
   address: "Optimus Leap, 38/47, Perumal Koil Street, Kallikuppam, Ambattur, Chennai – 600063, Tamil Nadu, India",
   manufacturingLocation: "Coonoor, Tamil Nadu, India",
-  hours: "Monday – Saturday, 9:00 AM – 5:00 PM (Sunday closed)",
+  hours: "Monday - Saturday : 9am - 5pm (Sunday: Holiday)",
   paymentMode: "Cash on Delivery (COD) only — confirmed after pre-order product explanation call.",
 } as const;
 

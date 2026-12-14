@@ -15,7 +15,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Herbal N on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full bg-surface-elevated p-2 shadow-[0_12px_30px_-8px_rgba(17,26,20,0.28)] border border-border transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
+      className="fixed bottom-5 right-5 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full bg-surface-elevated p-2 shadow-[0_12px_30px_-8px_rgba(17,26,20,0.28)] border border-border transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-xl active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
     >
       <Image
         src="/assets/nsc/whatsapp-icon.png"

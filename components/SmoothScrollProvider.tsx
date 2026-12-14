@@ -40,10 +40,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.35,
     });
 
     lenis.on("scroll", ScrollTrigger.update);
@@ -66,14 +66,19 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     window.addEventListener("scroll", updateProgress, { passive: true });
     updateProgress();
 
+    let refreshTimer = 0;
     const resizeObserver = new ResizeObserver(() => {
       lenis.resize();
-      ScrollTrigger.refresh();
       updateProgress();
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 180);
     });
     resizeObserver.observe(document.body);
 
     return () => {
+      window.clearTimeout(refreshTimer);
       resizeObserver.disconnect();
       window.removeEventListener("scroll", updateProgress);
       gsap.ticker.remove(tickerFn);

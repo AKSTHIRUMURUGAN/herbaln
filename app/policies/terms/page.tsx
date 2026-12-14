@@ -1,10 +1,12 @@
 import React from "react";
 import { BRAND } from "@/lib/data";
+import { PolicyNav } from "@/components/PolicyNav";
 
 export default function TermsPage() {
   return (
     <div className="bg-background py-16 sm:py-24">
       <article className="mx-auto max-w-3xl px-6 lg:px-12 space-y-8">
+        <PolicyNav />
         <header className="space-y-2 border-b border-border pb-6">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
             Policy

@@ -52,17 +52,14 @@ export function SiteFooter() {
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-12 lg:px-12 lg:py-20">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-2.5">
+            <div>
               <Image
                 src="/assets/herbaln-logo.png"
-                alt="Herbal N logo"
-                width={40}
-                height={40}
-                className="h-9 w-9 rounded-lg object-contain bg-white p-0.5 border border-white/20"
+                alt="Herbal N"
+                width={150}
+                height={52}
+                className="h-11 w-auto object-contain brightness-0 invert"
               />
-              <span className="font-serif text-xl font-medium tracking-tight text-white">
-                Herbal N
-              </span>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-white/85">
               {BRAND.tagline}
@@ -85,19 +82,19 @@ export function SiteFooter() {
           {/* Side-by-side 2 columns on mobile, individual columns on desktop */}
           <div className="grid grid-cols-2 gap-8 md:col-span-4">
             <div className="space-y-3">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/60">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/75">
                 Explore
               </h3>
-              <ul className="space-y-2.5 text-sm text-white/85">
+              <ul className="space-y-1 text-sm text-white/85">
                 <li>
-                  <Link href="/products" className="hover:text-white transition-colors">
+                  <Link href="/products" className="inline-block py-1 hover:text-white transition-colors">
                     All Products
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/products/naturalslimcare"
-                    className="hover:text-white transition-colors"
+                    className="inline-block py-1 hover:text-white transition-colors"
                   >
                     Natural Slim Care
                   </Link>
@@ -105,18 +102,18 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/products/ortho-pain-relief-oil"
-                    className="hover:text-white transition-colors"
+                    className="inline-block py-1 hover:text-white transition-colors"
                   >
                     Ortho Pain Relief Oil
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about" className="hover:text-white transition-colors">
+                  <Link href="/about" className="inline-block py-1 hover:text-white transition-colors">
                     Our Story
                   </Link>
                 </li>
                 <li>
-                  <Link href="/lab-reports" className="hover:text-white transition-colors">
+                  <Link href="/lab-reports" className="inline-block py-1 hover:text-white transition-colors">
                     Quality &amp; Reports
                   </Link>
                 </li>
@@ -124,27 +121,27 @@ export function SiteFooter() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/60">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/75">
                 Policies
               </h3>
-              <ul className="space-y-2.5 text-sm text-white/85">
+              <ul className="space-y-1 text-sm text-white/85">
                 <li>
-                  <Link href="/policies/shipping" className="hover:text-white transition-colors">
+                  <Link href="/policies/shipping" className="inline-block py-1 hover:text-white transition-colors">
                     Shipping &amp; COD
                   </Link>
                 </li>
                 <li>
-                  <Link href="/policies/refund" className="hover:text-white transition-colors">
+                  <Link href="/policies/refund" className="inline-block py-1 hover:text-white transition-colors">
                     Return &amp; Refund
                   </Link>
                 </li>
                 <li>
-                  <Link href="/policies/privacy" className="hover:text-white transition-colors">
+                  <Link href="/policies/privacy" className="inline-block py-1 hover:text-white transition-colors">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/policies/terms" className="hover:text-white transition-colors">
+                  <Link href="/policies/terms" className="inline-block py-1 hover:text-white transition-colors">
                     Terms of Service
                   </Link>
                 </li>
@@ -153,12 +150,15 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/60">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white/75">
               Customer Support
             </h3>
             <div className="space-y-2 text-sm text-white/80">
               <p>
-                <a href={`tel:${BRAND.phone}`} className="text-white hover:underline">
+                <a
+                  href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
+                  className="inline-block py-0.5 text-white hover:underline"
+                >
                   {BRAND.phone}
                 </a>
               </p>
