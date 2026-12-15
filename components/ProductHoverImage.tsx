@@ -8,10 +8,12 @@ type Edge = "left" | "right" | "top" | "bottom";
 
 function getEntryEdge(e: React.MouseEvent<HTMLDivElement>): Edge {
   const rect = e.currentTarget.getBoundingClientRect();
+  if (!rect.width || !rect.height) return "left";
   const x = (e.clientX - rect.left - rect.width / 2) * (rect.height / rect.width);
   const y = e.clientY - rect.top - rect.height / 2;
-  const dir = Math.round((Math.atan2(y, x) * (180 / Math.PI) + 180) / 90 + 3) % 4;
-  return (["top", "right", "bottom", "left"] as const)[dir];
+  const raw = Math.round((Math.atan2(y, x) * (180 / Math.PI) + 180) / 90 + 3);
+  const dir = Number.isFinite(raw) ? ((raw % 4) + 4) % 4 : 3;
+  return (["top", "right", "bottom", "left"] as const)[dir] ?? "left";
 }
 
 // Opposite offset where the incoming image enters from
@@ -63,7 +65,7 @@ export function ProductHoverImage({
     setHovered(false);
   };
 
-  const offset = OPPOSITE_OFFSET[edge];
+  const offset = OPPOSITE_OFFSET[edge] ?? OPPOSITE_OFFSET[fallbackEdge];
 
   return (
     <div

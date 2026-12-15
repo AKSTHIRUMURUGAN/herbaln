@@ -24,6 +24,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<string>("Natural Slim Care");
   const progressRef = useRef<HTMLDivElement>(null);
+  const lenisRef = useRef<Lenis | null>(null);
 
   const openCallback = useCallback((defaultProduct?: string) => {
     if (defaultProduct) {
@@ -45,6 +46,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       smoothWheel: true,
       touchMultiplier: 1.35,
     });
+    lenisRef.current = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -83,8 +85,18 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       window.removeEventListener("scroll", updateProgress);
       gsap.ticker.remove(tickerFn);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    if (!lenisRef.current) return;
+    if (modalOpen) {
+      lenisRef.current.stop();
+    } else {
+      lenisRef.current.start();
+    }
+  }, [modalOpen]);
 
   return (
     <CallbackContext.Provider value={{ openCallback }}>

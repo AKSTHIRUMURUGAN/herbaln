@@ -101,6 +101,7 @@ export function CallbackModal({
     <AnimatePresence>
       {open && (
         <div
+          data-lenis-prevent
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
@@ -116,11 +117,12 @@ export function CallbackModal({
           />
 
           <motion.div
+            data-lenis-prevent
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-lg rounded-xl border border-border bg-surface-elevated p-6 sm:p-8 shadow-[0_16px_48px_-12px_rgba(19,27,26,0.18)] max-h-[90vh] overflow-y-auto overscroll-contain"
+            className="relative z-10 w-full max-w-lg rounded-xl border border-border bg-surface-elevated p-6 sm:p-8 shadow-[0_16px_48px_-12px_rgba(19,27,26,0.18)] max-h-[90svh] overflow-y-auto overscroll-contain touch-pan-y"
           >
             <button
               ref={closeBtnRef}

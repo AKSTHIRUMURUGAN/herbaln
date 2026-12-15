@@ -125,7 +125,7 @@ export function HomeExperience() {
         );
       }
 
-      // Act 05 — Why HerbalN (scrubbed hairline + scrubbed staggered pillars)
+      // Act 05 — Why HerbalN (scrubbed hairline + per-row scrubbed checklist ticks on desktop & mobile)
       if (hasTargets(".why-hairline")) {
         gsap.fromTo(
           ".why-hairline",
@@ -135,117 +135,115 @@ export function HomeExperience() {
             ease: "none",
             scrollTrigger: {
               trigger: "#why-herbaln",
-              start: "top 68%",
-              end: "top 22%",
-              scrub: 0.5,
+              start: "top 72%",
+              end: "top 28%",
+              scrub: 0.45,
             },
           }
         );
       }
 
-      if (hasTargets(".why-pillar")) {
+      gsap.utils.toArray<HTMLElement>(".why-pillar").forEach((row) => {
         gsap.fromTo(
-          ".why-pillar",
-          { y: 24, opacity: 0.45 },
+          row,
+          { y: 36, opacity: 0.18 },
           {
             y: 0,
             opacity: 1,
-            stagger: 0.16,
             ease: "none",
             scrollTrigger: {
-              trigger: "#why-herbaln",
-              start: "top 68%",
-              end: "top 22%",
-              scrub: 0.6,
+              trigger: row,
+              start: "top 88%",
+              end: "top 55%",
+              scrub: 0.25,
             },
           }
         );
-      }
 
-      if (hasTargets(".why-check-box")) {
-        gsap.fromTo(
-          ".why-check-box",
-          {
-            scale: 0.9,
-            backgroundColor: "#ECF0E9",
-            borderColor: "rgba(20, 77, 41, 0.25)",
-            boxShadow: "0 0 0 0px rgba(14, 159, 77, 0)",
-          },
-          {
-            scale: 1,
-            backgroundColor: "#E6F4EC",
-            borderColor: "#0E9F4D",
-            boxShadow: "0 0 0 4px rgba(14, 159, 77, 0.14), 0 4px 12px -2px rgba(14, 159, 77, 0.22)",
-            stagger: 0.22,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".why-notepad",
-              start: "top 68%",
-              end: "bottom 55%",
-              scrub: 0.55,
+        const box = row.querySelector<HTMLElement>(".why-check-box");
+        const tick = row.querySelector<HTMLElement>(".why-check-tick");
+        if (box) {
+          gsap.fromTo(
+            box,
+            {
+              scale: 0.75,
+              backgroundColor: "#ECF0E9",
+              borderColor: "rgba(20, 77, 41, 0.25)",
+              boxShadow: "0 0 0 0px rgba(14, 159, 77, 0)",
             },
-          }
-        );
-      }
+            {
+              scale: 1,
+              backgroundColor: "#E6F4EC",
+              borderColor: "#0E9F4D",
+              boxShadow:
+                "0 0 0 4px rgba(14, 159, 77, 0.14), 0 4px 12px -2px rgba(14, 159, 77, 0.22)",
+              ease: "none",
+              scrollTrigger: {
+                trigger: row,
+                start: "top 82%",
+                end: "top 50%",
+                scrub: 0.25,
+              },
+            }
+          );
+        }
+        if (tick) {
+          gsap.fromTo(
+            tick,
+            { scale: 0.2, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: row,
+                start: "top 80%",
+                end: "top 48%",
+                scrub: 0.25,
+              },
+            }
+          );
+        }
+      });
 
-      if (hasTargets(".why-check-tick")) {
-        gsap.fromTo(
-          ".why-check-tick",
-          { scale: 0.35, opacity: 0 },
-          {
-            scale: 1,
-            opacity: 1,
-            stagger: 0.22,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".why-notepad",
-              start: "top 68%",
-              end: "bottom 55%",
-              scrub: 0.55,
-            },
-          }
-        );
-      }
-
-      // Act 06 — Human Connection (scrubbed intro + scrubbed call steps)
+      // Act 06 — Human Connection (scrubbed intro + per-card scrubbed call steps)
       if (hasTargets(".hc-left")) {
         gsap.fromTo(
           ".hc-left",
-          { y: 28, opacity: 0.4 },
+          { y: 36, opacity: 0.2 },
           {
             y: 0,
             opacity: 1,
             ease: "none",
             scrollTrigger: {
               trigger: "#human-connection",
-              start: "top 68%",
-              end: "top 22%",
-              scrub: 0.6,
+              start: "top 86%",
+              end: "top 42%",
+              scrub: 0.25,
             },
           }
         );
       }
 
-      if (hasTargets(".call-step")) {
+      gsap.utils.toArray<HTMLElement>(".call-step").forEach((card) => {
         gsap.fromTo(
-          ".call-step",
-          { y: 36, opacity: 0.35 },
+          card,
+          { y: 40, opacity: 0.18 },
           {
             y: 0,
             opacity: 1,
-            stagger: 0.14,
             ease: "none",
             scrollTrigger: {
-              trigger: ".call-steps-grid",
-              start: "top 70%",
-              end: "top 25%",
-              scrub: 0.6,
+              trigger: card,
+              start: "top 88%",
+              end: "top 54%",
+              scrub: 0.25,
             },
           }
         );
-      }
+      });
 
-      // Act 07 — Ordering Journey (scrubbed progress bar + sequential step scale/lift)
+      // Act 07 — Ordering Journey (desktop horizontal track + mobile vertical timeline + per-step reveal)
       if (hasTargets(".journey-progress-bar")) {
         gsap.fromTo(
           ".journey-progress-bar",
@@ -255,33 +253,70 @@ export function HomeExperience() {
             ease: "none",
             scrollTrigger: {
               trigger: "#ordering-journey",
-              start: "top 62%",
-              end: "top 18%",
-              scrub: 0.6,
+              start: "top 72%",
+              end: "top 25%",
+              scrub: 0.3,
             },
           }
         );
       }
 
-      if (hasTargets(".journey-step")) {
+      if (hasTargets(".journey-mobile-line")) {
         gsap.fromTo(
-          ".journey-step",
-          { y: 34, scale: 0.96, opacity: 0.35 },
+          ".journey-mobile-line",
+          { scaleY: 0 },
           {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            stagger: 0.16,
+            scaleY: 1,
             ease: "none",
             scrollTrigger: {
-              trigger: "#ordering-journey",
-              start: "top 65%",
-              end: "top 18%",
-              scrub: 0.65,
+              trigger: ".journey-timeline",
+              start: "top 78%",
+              end: "bottom 58%",
+              scrub: 0.25,
             },
           }
         );
       }
+
+      gsap.utils.toArray<HTMLElement>(".journey-step").forEach((card) => {
+        gsap.fromTo(
+          card,
+          { y: 38, scale: 0.95, opacity: 0.18 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 88%",
+              end: "top 54%",
+              scrub: 0.25,
+            },
+          }
+        );
+
+        const dot = card.querySelector<HTMLElement>(".journey-mobile-dot");
+        if (dot) {
+          gsap.fromTo(
+            dot,
+            { scale: 0.72, backgroundColor: "#ECF0E9", color: "#144D29", borderColor: "#CDD5CA" },
+            {
+              scale: 1,
+              backgroundColor: "#144D29",
+              color: "#FFFFFF",
+              borderColor: "#0E9F4D",
+              ease: "none",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 84%",
+                end: "top 54%",
+                scrub: 0.25,
+              },
+            }
+          );
+        }
+      });
 
       // Act 08 — Community Stories & Final CTA (scrubbed entrance)
       if (hasTargets(".stories-track-wrap")) {
@@ -710,8 +745,16 @@ export function HomeExperience() {
               <div className="journey-progress-bar h-full w-full origin-left bg-gradient-to-r from-leaf via-primary to-accent" />
             </div>
 
-            {/* 5-Step Connected Milestone Grid (vertical timeline on mobile, 5-step row on lg+) */}
-            <div className="relative space-y-4 border-l-2 border-primary/20 pl-5 lg:border-l-0 lg:pl-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:space-y-0">
+            {/* 5-Step Connected Milestone Grid (real animated vertical rail on mobile, 5-step row on lg+) */}
+            <div className="journey-timeline relative space-y-5 pl-11 lg:pl-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:space-y-0">
+              {/* Mobile Vertical Rail Track + Real Scrubbed Fill */}
+              <div
+                aria-hidden="true"
+                className="lg:hidden absolute left-3.5 top-5 bottom-5 w-0.5 overflow-hidden rounded-full bg-border"
+              >
+                <div className="journey-mobile-line h-full w-full origin-top bg-gradient-to-b from-leaf via-primary to-accent" />
+              </div>
+
               {ORDERING_JOURNEY.map((step, idx) => {
                 const StepIcon = ORDERING_STEP_ICONS[idx % ORDERING_STEP_ICONS.length];
                 const isFinalCod = idx === ORDERING_JOURNEY.length - 1;
@@ -725,14 +768,13 @@ export function HomeExperience() {
                         : "border-border bg-surface-elevated hover:border-primary/35"
                     )}
                   >
-                    {/* Mobile Timeline Dot */}
+                    {/* Mobile Timeline Numbered Node (centered on the vertical rail) */}
                     <span
                       aria-hidden="true"
-                      className={cn(
-                        "lg:hidden absolute -left-[27px] top-6 h-3 w-3 rounded-full border-2 border-background",
-                        isFinalCod ? "bg-accent" : "bg-primary"
-                      )}
-                    />
+                      className="journey-mobile-dot lg:hidden absolute -left-[44px] top-5 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-input bg-surface font-mono text-[10px] font-bold text-primary shadow-2xs"
+                    >
+                      {step.step}
+                    </span>
 
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">

@@ -171,6 +171,7 @@ export function BenefitsScrollVideo({
         end: () => (isMobile ? "+=1100" : "+=1800"),
         pin: true,
         anticipatePin: 1,
+        refreshPriority: 10,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           targetProgressRef.current = self.progress;
@@ -178,6 +179,7 @@ export function BenefitsScrollVideo({
       });
     }, stage);
 
+    ScrollTrigger.sort();
     ScrollTrigger.refresh();
 
     return () => {
@@ -220,9 +222,9 @@ export function BenefitsScrollVideo({
 
   return (
     <div ref={stageRef} id="how-it-works-stage">
-      {/* Full-Width Cinema Stage (fits cleanly inside viewport below sticky header) */}
-      <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-[#111A14] shadow-md">
-        <div className="relative aspect-video sm:aspect-auto sm:h-[calc(100svh-6rem)] sm:max-h-[660px] w-full overflow-hidden bg-[#111A14]">
+      {/* Full-Width Cinema Stage (fits cleanly inside viewport below sticky header on mobile & desktop) */}
+      <div className="flex h-[calc(100svh-5.5rem)] min-h-[480px] max-h-[720px] flex-col overflow-hidden rounded-2xl border border-border bg-[#111A14] shadow-md sm:block sm:h-auto sm:min-h-0 sm:max-h-none sm:rounded-3xl">
+        <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-[#111A14] sm:flex-none sm:h-[calc(100svh-6rem)] sm:max-h-[660px]">
           <Image
             src={firstFrameSrc}
             alt="Natural Slim Care morning routine"
@@ -304,8 +306,11 @@ export function BenefitsScrollVideo({
           </div>
         </div>
 
-        {/* Mobile Story Band (below unobstructed 16:9 video, centered on mobile) */}
-        <div aria-live="polite" className="sm:hidden bg-[#111A14] px-5 py-5 text-center text-white">
+        {/* Mobile Story Band (anchored at bottom of full-height mobile card, centered) */}
+        <div
+          aria-live="polite"
+          className="shrink-0 sm:hidden border-t border-white/10 bg-[#111A14] px-5 py-6 text-center text-white"
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={`m-${activeBeat.number}`}
@@ -336,7 +341,7 @@ export function BenefitsScrollVideo({
         </div>
 
         {/* Bottom 7-Segment Chapter Hairline */}
-        <div className="grid grid-cols-7 gap-px bg-white/10">
+        <div className="shrink-0 grid grid-cols-7 gap-px bg-white/10">
           {STORY_BEATS.map((beat, idx) => {
             const passed = idx <= activeBeatIdx;
             const current = idx === activeBeatIdx;

@@ -124,6 +124,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover"
+                      loading="eager"
                       priority
                     />
                   )}
@@ -163,6 +164,8 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                         fill
                         sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-contain p-2"
+                        loading={activeSlide === 0 ? "eager" : undefined}
+                        fetchPriority={activeSlide === 0 ? "high" : undefined}
                         priority={activeSlide === 0}
                       />
                     </motion.div>
