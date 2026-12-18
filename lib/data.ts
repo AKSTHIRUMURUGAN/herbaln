@@ -7,6 +7,7 @@ export interface IngredientBenefit {
 
 export interface IngredientItem {
   name: string;
+  dualName?: string;
   botanicalName: string;
   quantity: string;
   role: string;
@@ -18,6 +19,10 @@ export interface ProductSpec {
   slug: string;
   name: string;
   subtitle: string;
+  category: string;
+  price: number;
+  mrp: number;
+  offerBadge?: string;
   form: string;
   netQuantity: string;
   origin: string;
@@ -72,6 +77,10 @@ export const PRODUCTS: ProductSpec[] = [
     slug: "naturalslimcare",
     name: "Natural Slim Care",
     subtitle: "Traditional Herbal Wellness Powder",
+    category: "Weight & Digestion",
+    price: 825,
+    mrp: 999,
+    offerBadge: "17.5% OFF · Free Delivery",
     form: "Herbal Powder",
     netQuantity: "100 g",
     origin: "Manufactured & packed in Tamil Nadu",
@@ -90,6 +99,7 @@ export const PRODUCTS: ProductSpec[] = [
     ingredients: [
       {
         name: "Kadukkai",
+        dualName: "கடுக்காய் · Kadukkai",
         botanicalName: "Terminalia chebula",
         quantity: "25 g",
         role: "Traditional botanical fruit widely referenced in classical South Indian wellness formulations.",
@@ -102,6 +112,7 @@ export const PRODUCTS: ProductSpec[] = [
       },
       {
         name: "Mudakathan",
+        dualName: "முடக்கத்தான் · Mudakathan",
         botanicalName: "Cardiospermum halicacabum",
         quantity: "15 g",
         role: "Climbing herbal leaf traditionally included in everyday South Indian preparations.",
@@ -114,6 +125,7 @@ export const PRODUCTS: ProductSpec[] = [
       },
       {
         name: "Kuppaimeni",
+        dualName: "குப்பைமேனி · Kuppaimeni",
         botanicalName: "Acalypha indica",
         quantity: "10 g",
         role: "Traditional herbaceous plant used in regional herbal blends.",
@@ -126,6 +138,7 @@ export const PRODUCTS: ProductSpec[] = [
       },
       {
         name: "Athimadhuram",
+        dualName: "அதிமதுரம் · Athimadhuram",
         botanicalName: "Glycyrrhiza glabra",
         quantity: "10 g",
         role: "Licorice root traditionally used to balance herbal blends with natural smoothness.",
@@ -138,6 +151,7 @@ export const PRODUCTS: ProductSpec[] = [
       },
       {
         name: "Milagu",
+        dualName: "மிளகு · Milagu",
         botanicalName: "Piper nigrum",
         quantity: "10 g",
         role: "Black peppercorn included as part of the traditional warming spice triad.",
@@ -150,6 +164,7 @@ export const PRODUCTS: ProductSpec[] = [
       },
       {
         name: "Thippili",
+        dualName: "திப்பிலி · Thippili",
         botanicalName: "Piper longum",
         quantity: "10 g",
         role: "Long pepper fruit traditionally paired with black pepper and dry ginger.",
@@ -162,6 +177,7 @@ export const PRODUCTS: ProductSpec[] = [
       },
       {
         name: "Inji",
+        dualName: "இஞ்சி · Inji",
         botanicalName: "Zingiber officinale",
         quantity: "10 g",
         role: "Dried ginger rhizome commonly used in traditional warm-water herbal routines.",
@@ -174,6 +190,7 @@ export const PRODUCTS: ProductSpec[] = [
       },
       {
         name: "Indhuppu",
+        dualName: "இந்துப்பு · Indhuppu",
         botanicalName: "Rock Salt",
         quantity: "10 g",
         role: "Natural mineral rock salt measured into the 100 g formulation.",
@@ -279,6 +296,10 @@ export const PRODUCTS: ProductSpec[] = [
     slug: "ortho-pain-relief-oil",
     name: "Ortho Pain Relief Oil",
     subtitle: "Topical Traditional Herbal Oil",
+    category: "Joint & Muscle Care",
+    price: 349,
+    mrp: 425,
+    offerBadge: "18% OFF · Free Delivery",
     form: "Topical Oil",
     netQuantity: "50 ml",
     origin: "Manufactured & packed in Tamil Nadu",
@@ -297,6 +318,7 @@ export const PRODUCTS: ProductSpec[] = [
     ingredients: [
       {
         name: "Pungam Oil",
+        dualName: "புங்கம் எண்ணெய் · Pungam Oil",
         botanicalName: "Pongamia pinnata",
         quantity: "Botanical Oil",
         role: "Reduces inflammation and muscle pain.",
@@ -309,6 +331,7 @@ export const PRODUCTS: ProductSpec[] = [
       },
       {
         name: "Iluppai Oil",
+        dualName: "இலுப்பை எண்ணெய் · Iluppai Oil",
         botanicalName: "Madhuca longifolia",
         quantity: "Botanical Oil",
         role: "Nourishes tissues and supports healing.",
@@ -321,6 +344,7 @@ export const PRODUCTS: ProductSpec[] = [
       },
       {
         name: "Castor Oil",
+        dualName: "ஆமணக்கு எண்ணெய் · Castor Oil",
         botanicalName: "Ricinus communis",
         quantity: "Botanical Oil",
         role: "Penetrates deeply to reduce inflammation, enhance circulation, and relax stiff muscles.",
@@ -333,6 +357,7 @@ export const PRODUCTS: ProductSpec[] = [
       },
       {
         name: "Veppalai Oil",
+        dualName: "வெப்பாலை எண்ணெய் · Veppalai Oil",
         botanicalName: "Wrightia tinctoria",
         quantity: "Botanical Oil",
         role: "Relieves tension and supports detoxification.",
@@ -345,6 +370,7 @@ export const PRODUCTS: ProductSpec[] = [
       },
       {
         name: "Veliparuthi",
+        dualName: "வேலிப்பருத்தி · Veliparuthi",
         botanicalName: "Pergularia daemia",
         quantity: "Botanical Extract",
         role: "Promotes flexibility and joint comfort.",
@@ -357,6 +383,7 @@ export const PRODUCTS: ProductSpec[] = [
       },
       {
         name: "Mudakathan",
+        dualName: "முடக்கத்தான் · Mudakathan",
         botanicalName: "Cardiospermum halicacabum",
         quantity: "Botanical Extract",
         role: "Supports mobility and long-term joint health.",

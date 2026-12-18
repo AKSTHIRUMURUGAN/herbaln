@@ -1,11 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, PhoneCall } from "lucide-react";
-import { PRODUCTS } from "@/lib/data";
+import { ArrowRight, ChevronLeft, ChevronRight, Heart, MessageCircle, PhoneCall, ShoppingBag } from "lucide-react";
+import { getLocalizedCatalog } from "@/lib/data.ta";
+import { getUiCopy } from "@/lib/i18n";
+import { useLanguage } from "@/components/LanguageProvider";
 import { useCallbackModal } from "@/components/SmoothScrollProvider";
+import { formatINR, useShop } from "@/components/ShopProvider";
 import { ProductHoverImage } from "@/components/ProductHoverImage";
 import { cn } from "@/lib/utils";
 
@@ -24,9 +27,44 @@ const HERO_BANNERS = [
 
 export default function ProductsPage() {
   const { openCallback } = useCallbackModal();
+  const { lang } = useLanguage();
+  const isTa = lang === "ta";
+  const ui = getUiCopy(lang);
+  const catalog = getLocalizedCatalog(lang);
+  const { addToCart, buyNow, toggleWishlist, isWishlisted } = useShop();
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [addedSlug, setAddedSlug] = useState<string | null>(null);
   const [bannerIdx, setBannerIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    setSelectedCategory("all");
+  }, [lang]);
+
+  const categories = useMemo(
+    () => [
+      { id: "all", label: isTa ? "அனைத்தும்" : "All Formulations" },
+      ...catalog.products.map((p) => ({ id: p.category, label: p.category })),
+    ],
+    [catalog.products, isTa]
+  );
+
+  const filteredProducts = useMemo(
+    () =>
+      selectedCategory === "all"
+        ? catalog.products
+        : catalog.products.filter((p) => p.category === selectedCategory),
+    [catalog.products, selectedCategory]
+  );
+
+  const handleAddToCart = (slug: string) => {
+    addToCart(slug, 1);
+    setAddedSlug(slug);
+    setTimeout(() => {
+      setAddedSlug((curr) => (curr === slug ? null : curr));
+    }, 1500);
+  };
 
   useEffect(() => {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -128,90 +166,193 @@ export default function ProductsPage() {
       </section>
 
       <div className="mx-auto max-w-6xl px-6 pt-10 sm:pt-14 lg:px-12 space-y-8">
-        <div className="max-w-2xl space-y-2.5">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-            Product Catalogue
-          </p>
-          <h1 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-            Understand what goes into every formulation.
-          </h1>
-          <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-            Click any product to explore declared ingredients and usage directions, or request a
-            call before deciding on a Cash on Delivery order.
-          </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+              {ui.productsPage.eyebrow}
+            </p>
+            <h1 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
+              {ui.productsPage.title}
+            </h1>
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              {ui.productsPage.sub}
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label={isTa ? "தயாரிப்பு வகைகள்" : "Product categories"}
+            className="flex flex-wrap items-center gap-2"
+          >
+            {categories.map((cat) => {
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={cn(
+                    "rounded-full px-4 py-1.5 text-xs font-semibold transition-all",
+                    active
+                      ? "bg-primary text-primary-foreground shadow-xs"
+                      : "border border-border bg-surface text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
-          {PRODUCTS.map((product) => (
-            <article
-              key={product.slug}
-              className="group flex flex-col justify-between rounded-2xl border border-border bg-surface-elevated p-4 sm:p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-within:ring-2 focus-within:ring-ring"
-            >
-              <div className="space-y-3.5">
-                {product.posterImage && (
-                  <Link
-                    href={`/products/${product.slug}`}
-                    className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                    aria-label={`Explore ${product.name}`}
-                  >
-                    <ProductHoverImage
-                      primarySrc={product.posterImage}
-                      secondarySrc={product.secondaryImage}
-                      alt={`${product.name} (${product.netQuantity})`}
-                      direction={product.slug === "naturalslimcare" ? "ltr" : "rtl"}
-                      className="aspect-[16/10]"
-                    />
-                  </Link>
-                )}
+          {filteredProducts.map((product) => {
+            const wishlisted = isWishlisted(product.slug);
+            const isAdded = addedSlug === product.slug;
+            return (
+              <article
+                key={product.slug}
+                className="group flex flex-col justify-between rounded-2xl border border-border bg-surface-elevated p-4 sm:p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-within:ring-2 focus-within:ring-ring"
+              >
+                <div className="space-y-3.5">
+                  {product.posterImage && (
+                    <div className="relative">
+                      <Link
+                        href={`/products/${product.slug}`}
+                        className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        aria-label={product.name}
+                      >
+                        <ProductHoverImage
+                          primarySrc={product.posterImage}
+                          secondarySrc={product.secondaryImage}
+                          alt={`${product.name} (${product.netQuantity})`}
+                          direction={product.slug === "naturalslimcare" ? "ltr" : "rtl"}
+                          className="aspect-[16/10]"
+                        />
+                      </Link>
+                      {product.offerBadge && (
+                        <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary-foreground shadow-xs">
+                          {product.offerBadge}
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => toggleWishlist(product.slug)}
+                        aria-label={
+                          wishlisted
+                            ? `Remove ${product.name} from wishlist`
+                            : `Save ${product.name} to wishlist`
+                        }
+                        aria-pressed={wishlisted}
+                        className="absolute right-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 border border-border/70 text-foreground shadow-sm hover:scale-105 transition-transform"
+                      >
+                        <Heart
+                          className={cn(
+                            "h-4 w-4 transition-colors",
+                            wishlisted ? "fill-rose-500 text-rose-500" : "text-muted-foreground"
+                          )}
+                        />
+                      </button>
+                    </div>
+                  )}
 
-                <div className="flex items-center justify-between gap-3">
-                  <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-secondary-foreground">
-                    {product.form}
-                  </span>
-                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                    {product.netQuantity} · Pack of 1
-                  </span>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-secondary-foreground">
+                      {product.category}
+                    </span>
+                    <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                      {product.netQuantity} · {ui.productsPage.packOf1}
+                    </span>
+                  </div>
+
+                  <div className="space-y-1">
+                    <h2 className="font-serif text-xl sm:text-2xl font-medium text-foreground">
+                      <Link
+                        href={`/products/${product.slug}`}
+                        className="hover:text-primary focus-visible:underline"
+                      >
+                        {product.name}
+                      </Link>
+                    </h2>
+                    <p className="text-xs font-medium text-accent-text">{product.subtitle}</p>
+                    <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground pt-0.5">
+                      {product.shortDescription}
+                    </p>
+                  </div>
+
+                  <div className="flex items-baseline gap-2.5 pt-1">
+                    <span className="font-serif text-2xl font-semibold text-foreground tabular-nums">
+                      {formatINR(product.price)}
+                    </span>
+                    {product.mrp > product.price && (
+                      <span className="text-sm text-muted-foreground line-through tabular-nums">
+                        {formatINR(product.mrp)}
+                      </span>
+                    )}
+                    <span className="text-[11px] font-medium text-emerald-700">
+                      {isTa ? "இலவச டெலிவரி" : "Free Shipping"}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="space-y-1">
-                  <h2 className="font-serif text-xl sm:text-2xl font-medium text-foreground">
+                <div className="mt-4 space-y-2.5 border-t border-border/70 pt-3.5">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => handleAddToCart(product.slug)}
+                      className={cn(
+                        "inline-flex items-center justify-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors",
+                        isAdded
+                          ? "border-emerald-600 bg-emerald-50 text-emerald-700"
+                          : "border-primary bg-surface text-primary hover:bg-primary/5"
+                      )}
+                    >
+                      <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
+                      {isAdded
+                        ? isTa
+                          ? "சேர்க்கப்பட்டது ✓"
+                          : "Added ✓"
+                        : isTa
+                        ? "கூடையில் சேர்"
+                        : "Add to Cart"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => buyNow(product.slug, 1)}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      {isTa ? "இப்போது வாங்கு" : "Buy Now"}
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-1">
                     <Link
                       href={`/products/${product.slug}`}
-                      className="hover:text-primary focus-visible:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline underline-offset-4"
                     >
-                      {product.name}
+                      {ui.productsPage.exploreProduct}
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </Link>
-                  </h2>
-                  <p className="text-xs font-medium text-accent-text">{product.subtitle}</p>
-                  <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground pt-0.5">
-                    {product.shortDescription}
-                  </p>
+
+                    <button
+                      type="button"
+                      onClick={() => openCallback(product.name)}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
+                    >
+                      <PhoneCall className="h-3 w-3 text-primary" aria-hidden="true" />
+                      {ui.nav.requestCall}
+                    </button>
+                  </div>
                 </div>
-              </div>
-
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-border/70 pt-3.5">
-                <Link
-                  href={`/products/${product.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
-                >
-                  Explore Product
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={() => openCallback(product.name)}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
-                >
-                  <PhoneCall className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                  Request a Call
-                </button>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </div>

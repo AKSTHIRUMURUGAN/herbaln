@@ -1,23 +1,30 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { FileText, PhoneCall } from "lucide-react";
-import { PRODUCTS } from "@/lib/data";
+import { getLocalizedCatalog } from "@/lib/data.ta";
+import { getUiCopy } from "@/lib/i18n";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function LabReportsPage() {
+  const { lang } = useLanguage();
+  const ui = getUiCopy(lang);
+  const catalog = getLocalizedCatalog(lang);
+
   return (
     <div className="bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-12 space-y-12">
         <header className="space-y-4 max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-            Quality &amp; Transparency
+            {ui.labReportsPage.eyebrow}
           </p>
           <h1 className="font-serif text-4xl tracking-[-0.02em] text-foreground sm:text-5xl">
-            Quality &amp; Lab Reports
+            {ui.labReportsPage.title}
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            We distinguish clearly between facility standards, declared label ingredients, and
-            batch-level test reports. We never publish placeholder or fabricated certificates.
+            {ui.labReportsPage.sub}
           </p>
         </header>
 
@@ -35,11 +42,11 @@ export default function LabReportsPage() {
 
         <section className="space-y-6">
           <h2 className="font-serif text-2xl font-medium text-foreground">
-            Product Documentation Status
+            {ui.labReportsPage.statusSectionTitle}
           </h2>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {PRODUCTS.map((product) => (
+            {catalog.products.map((product) => (
               <div
                 key={product.slug}
                 className="rounded-2xl border border-border bg-surface-elevated p-6 space-y-4"
@@ -53,13 +60,13 @@ export default function LabReportsPage() {
                       {product.netQuantity} · {product.form}
                     </p>
                   </div>
-                  <FileText className="h-5 w-5 text-muted-foreground" />
+                  <FileText className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
                 </div>
 
                 <div className="rounded-lg border border-border bg-surface px-4 py-3 text-xs text-muted-foreground">
-                  Status:{" "}
+                  {ui.labReportsPage.statusLabel}{" "}
                   <span className="font-medium text-foreground">
-                    Batch PDF report not yet published online
+                    {ui.labReportsPage.statusValue}
                   </span>
                 </div>
 
@@ -68,14 +75,14 @@ export default function LabReportsPage() {
                     href={`/products/${product.slug}`}
                     className="font-semibold text-primary hover:underline underline-offset-4"
                   >
-                    View declared ingredients
+                    {ui.labReportsPage.viewIngredients}
                   </Link>
                   <Link
                     href="/contact"
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
                   >
-                    <PhoneCall className="h-3.5 w-3.5" />
-                    Ask our team
+                    <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
+                    {ui.labReportsPage.askOurTeam}
                   </Link>
                 </div>
               </div>

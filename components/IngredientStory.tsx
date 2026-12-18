@@ -26,6 +26,8 @@ import {
   Sprout,
 } from "lucide-react";
 import type { BenefitIconKey, IngredientItem, ProductSpec } from "@/lib/data";
+import { getUiCopy } from "@/lib/i18n";
+import { useLanguage } from "./LanguageProvider";
 import { cn } from "@/lib/utils";
 
 const BENEFIT_ICONS: Record<BenefitIconKey, React.ComponentType<{ className?: string }>> = {
@@ -56,9 +58,11 @@ export function IngredientStory({
   product: singleProduct,
   onRequestCall,
 }: IngredientStoryProps) {
-  // If `products` (2 products) is provided, start at null (2-product left/right showcase)
+  const { lang } = useLanguage();
+  const ui = getUiCopy(lang);
+  // Default to the first product (Natural Slim Care) so its 8 declared ingredients orbit immediately
   const [selectedSlug, setSelectedSlug] = useState<string | null>(
-    products ? null : singleProduct?.slug ?? "single"
+    products?.[0]?.slug ?? singleProduct?.slug ?? "single"
   );
   // null = center product overview; number = rotated ingredient index at focal slot
   const [selectedIngIdx, setSelectedIngIdx] = useState<number | null>(null);
@@ -172,15 +176,15 @@ export function IngredientStory({
 
             <div className="mt-6 space-y-2">
               <span className="inline-block rounded-full bg-secondary px-3 py-1 font-mono text-[11px] font-semibold text-primary">
-                {p.netQuantity} · {p.ingredients.length} Ingredients
+                {p.netQuantity} · {p.ingredients.length} {ui.ingredientStory.ingredientsCount}
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl font-medium text-foreground">
                 {p.name}
               </h3>
               <p className="text-sm text-muted-foreground">{p.subtitle}</p>
               <span className="inline-flex items-center gap-1.5 pt-2 text-xs font-semibold text-primary group-hover:underline underline-offset-4">
-                Click to explore inside
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                {ui.ingredientStory.clickToExplore}
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </span>
             </div>
           </button>
@@ -203,8 +207,8 @@ export function IngredientStory({
             }}
             className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-surface-elevated"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            All Products
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            {ui.ingredientStory.allProducts}
           </button>
 
           <div className="inline-flex gap-1 rounded-full border border-border bg-background p-1">
@@ -266,27 +270,29 @@ export function IngredientStory({
               {/* Left Layer — Click Ingredient Prompt */}
               <div className="relative z-10 max-w-[240px] space-y-2.5 pr-4">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-text">
-                  01 · Declared Blend
+                  {ui.ingredientStory.backdropLeftEyebrow}
                 </p>
                 <p className="font-serif text-2xl xl:text-[1.75rem] leading-[1.18] text-foreground/80">
-                  Click any herb to reveal its benefits.
+                  {ui.ingredientStory.backdropLeftTitle}
                 </p>
                 <p className="text-xs leading-relaxed text-muted-foreground">
-                  Every ingredient is listed with its botanical name and exact quantity.
+                  {ui.ingredientStory.backdropLeftSub}
                 </p>
               </div>
 
               {/* Right Layer — Click Product Prompt */}
               <div className="relative z-10 max-w-[240px] space-y-2.5 pl-4 text-right">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-text">
-                  02 · Full Overview
+                  {ui.ingredientStory.backdropRightEyebrow}
                 </p>
                 <p className="font-serif text-2xl xl:text-[1.75rem] leading-[1.18] text-foreground/80">
-                  Tap the center {activeProduct?.form.toLowerCase() ?? "product"} for details.
+                  {ui.ingredientStory.backdropRightTitlePrefix}{" "}
+                  {activeProduct?.form.toLowerCase() ?? "product"}{" "}
+                  {ui.ingredientStory.backdropRightTitleSuffix}
                 </p>
                 <div className="flex justify-end pt-0.5">
                   <span className="rounded-full border border-border bg-background/80 px-3 py-1 font-mono text-[11px] font-medium text-primary tabular-nums">
-                    {ingredients.length} Ingredients
+                    {ingredients.length} {ui.ingredientStory.ingredientsCount}
                     {activeProduct?.netQuantity ? ` · ${activeProduct.netQuantity}` : ""}
                   </span>
                 </div>
@@ -393,13 +399,13 @@ export function IngredientStory({
                           </div>
                           <span
                             className={cn(
-                              "mt-0.5 md:mt-1 max-w-[78px] md:max-w-none truncate whitespace-nowrap rounded-full px-1.5 md:px-2 py-0.5 text-[10px] md:text-[11px] font-semibold shadow-2xs transition-colors",
+                              "mt-0.5 md:mt-1 max-w-[98px] md:max-w-none text-center leading-tight md:whitespace-nowrap rounded-full px-1.5 md:px-2.5 py-0.5 text-[9.5px] md:text-[11px] font-semibold shadow-2xs transition-colors",
                               isSelected
                                 ? "bg-primary text-primary-foreground"
                                 : "bg-surface-elevated/95 text-foreground border border-border"
                             )}
                           >
-                            {item.name}
+                            {item.dualName ?? item.name}
                           </span>
                         </motion.button>
                       </div>
@@ -441,11 +447,11 @@ export function IngredientStory({
                     </div>
                     <span
                       className={cn(
-                        "mt-2 font-serif text-base font-medium transition-colors",
+                        "mt-2 font-serif text-sm sm:text-base font-medium transition-colors",
                         isSelected ? "text-primary" : "text-foreground"
                       )}
                     >
-                      {item.name}
+                      {item.dualName ?? item.name}
                     </span>
                     <span className="mt-0.5 rounded-full bg-secondary px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent-text tabular-nums">
                       {item.quantity}
@@ -504,8 +510,8 @@ export function IngredientStory({
                   href={`/products/${activeProduct.slug}`}
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
                 >
-                  Explore Full Details
-                  <ArrowRight className="h-4 w-4" />
+                  {ui.ingredientStory.viewFullDetails}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 {onRequestCall && (
                   <button
@@ -513,8 +519,8 @@ export function IngredientStory({
                     onClick={() => onRequestCall(activeProduct.name)}
                     className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold text-foreground hover:bg-muted"
                   >
-                    <PhoneCall className="h-4 w-4 text-primary" />
-                    Request a Call
+                    <PhoneCall className="h-4 w-4 text-primary" aria-hidden="true" />
+                    {ui.nav.requestCall}
                   </button>
                 )}
               </div>
@@ -532,7 +538,8 @@ export function IngredientStory({
             >
               <div className="flex items-center justify-between gap-3 border-b border-border/70 pb-3">
                 <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                  Ingredient {selectedIngIdx + 1} of {ingredients.length}
+                  {ui.ingredientStory.ingredientCounterPrefix} {selectedIngIdx + 1}{" "}
+                  {ui.ingredientStory.ingredientCounterOf} {ingredients.length}
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button
@@ -542,7 +549,7 @@ export function IngredientStory({
                         (selectedIngIdx - 1 + ingredients.length) % ingredients.length
                       )
                     }
-                    aria-label="Previous ingredient"
+                    aria-label={ui.ingredientStory.prevIngredient}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors hover:bg-muted"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -552,7 +559,7 @@ export function IngredientStory({
                     onClick={() =>
                       setSelectedIngIdx((selectedIngIdx + 1) % ingredients.length)
                     }
-                    aria-label="Next ingredient"
+                    aria-label={ui.ingredientStory.nextIngredient}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors hover:bg-muted"
                   >
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -573,7 +580,7 @@ export function IngredientStory({
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-serif text-2xl sm:text-3xl font-medium text-foreground">
-                      {activeIngredient.name}
+                      {activeIngredient.dualName ?? activeIngredient.name}
                     </h3>
                     <span className="rounded-full bg-secondary px-3 py-0.5 font-mono text-xs font-semibold text-primary tabular-nums">
                       {activeIngredient.quantity}

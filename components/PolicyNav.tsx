@@ -3,21 +3,25 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "./LanguageProvider";
+import { getUiCopy } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-
-const POLICY_LINKS = [
-  { href: "/policies/shipping", label: "Shipping & COD" },
-  { href: "/policies/refund", label: "Return & Refund" },
-  { href: "/policies/privacy", label: "Privacy Policy" },
-  { href: "/policies/terms", label: "Terms of Service" },
-];
 
 export function PolicyNav() {
   const pathname = usePathname();
+  const { lang } = useLanguage();
+  const ui = getUiCopy(lang);
+
+  const links = [
+    { href: "/policies/shipping", label: ui.policies.shippingNav },
+    { href: "/policies/refund", label: ui.policies.refundNav },
+    { href: "/policies/privacy", label: ui.policies.privacyNav },
+    { href: "/policies/terms", label: ui.policies.termsNav },
+  ];
 
   return (
     <nav aria-label="Policy sections" className="flex flex-wrap gap-2">
-      {POLICY_LINKS.map((item) => {
+      {links.map((item) => {
         const active = pathname === item.href;
         return (
           <Link

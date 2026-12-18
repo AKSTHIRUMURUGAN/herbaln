@@ -1,23 +1,35 @@
+"use client";
+
 import React from "react";
 import { BRAND } from "@/lib/data";
 import { PolicyNav } from "@/components/PolicyNav";
+import { useLanguage } from "@/components/LanguageProvider";
+import { getUiCopy } from "@/lib/i18n";
 
 export default function PrivacyPolicyPage() {
+  const { lang } = useLanguage();
+  const ui = getUiCopy(lang);
+
   return (
     <div className="bg-background py-16 sm:py-24">
       <article className="mx-auto max-w-3xl px-6 lg:px-12 space-y-8">
         <PolicyNav />
         <header className="space-y-2 border-b border-border pb-6">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-            Policy
+            {ui.policies.eyebrow}
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl font-medium text-foreground">
-            Privacy Policy
+            {ui.policies.privacyTitle}
           </h1>
           <p className="text-xs font-mono text-muted-foreground">
             Effective Date: June 19, 2025 · DPDP Act, 2023 Aligned
           </p>
         </header>
+        {lang === "ta" && (
+          <div className="rounded-xl border border-primary/25 bg-secondary/50 p-4 text-sm leading-relaxed text-foreground">
+            உங்கள் பெயர் மற்றும் தொலைபேசி எண் தயாரிப்பு விளக்க அழைப்புக்கும், நீங்கள் உறுதிசெய்யும் COD டெலிவரிக்கும் மட்டுமே பயன்படுத்தப்படும்.
+          </div>
+        )}
 
         <div className="space-y-6 text-sm leading-relaxed text-muted-foreground">
           <section className="space-y-2">

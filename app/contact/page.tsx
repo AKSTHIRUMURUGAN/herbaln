@@ -3,6 +3,8 @@
 import React from "react";
 import { Clock, Mail, MapPin, PhoneCall } from "lucide-react";
 import { BRAND } from "@/lib/data";
+import { getUiCopy } from "@/lib/i18n";
+import { useLanguage } from "@/components/LanguageProvider";
 import { useCallbackModal } from "@/components/SmoothScrollProvider";
 
 const SOCIAL_LINKS = [
@@ -46,32 +48,35 @@ const SOCIAL_LINKS = [
 
 export default function ContactPage() {
   const { openCallback } = useCallbackModal();
+  const { lang } = useLanguage();
+  const ui = getUiCopy(lang);
 
   return (
     <div className="bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-12 space-y-14">
         <header className="max-w-2xl space-y-4">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-            Customer Support
+            {ui.contactPage.eyebrow}
           </p>
           <h1 className="font-serif text-4xl tracking-[-0.02em] text-foreground sm:text-5xl">
-            Speak with Herbal N
+            {ui.contactPage.title}
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            Have a question about ingredients, directions, or Cash on Delivery serviceability?
-            Reach out directly or request a call from our Chennai team.
+            {ui.contactPage.sub}
           </p>
         </header>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6 rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8 space-y-6">
-            <h2 className="font-serif text-2xl font-medium text-foreground">Contact Details</h2>
+            <h2 className="font-serif text-2xl font-medium text-foreground">
+              {ui.contactPage.detailsTitle}
+            </h2>
 
             <div className="space-y-5 text-sm">
               <div className="flex items-start gap-3">
-                <PhoneCall className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <PhoneCall className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 <div>
-                  <p className="font-medium text-foreground">Phone</p>
+                  <p className="font-medium text-foreground">{ui.contactPage.phoneLabel}</p>
                   <a
                     href={`tel:${BRAND.phone.replace(/\s+/g, "")}`}
                     className="text-muted-foreground hover:text-primary"
@@ -82,9 +87,9 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 <div>
-                  <p className="font-medium text-foreground">Email</p>
+                  <p className="font-medium text-foreground">{ui.contactPage.emailLabel}</p>
                   <a
                     href={`mailto:${BRAND.email}`}
                     className="text-muted-foreground hover:text-primary"
@@ -95,18 +100,18 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 <div className="space-y-1">
-                  <p className="font-medium text-foreground">Opening Hours</p>
-                  <p className="text-muted-foreground">Monday - Saturday : 9am - 5pm</p>
-                  <p className="text-muted-foreground">Sunday: Holiday</p>
+                  <p className="font-medium text-foreground">{ui.contactPage.hoursLabel}</p>
+                  <p className="text-muted-foreground">{ui.contactPage.hoursLine1}</p>
+                  <p className="text-muted-foreground">{ui.contactPage.hoursLine2}</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 <div className="space-y-0.5">
-                  <p className="font-medium text-foreground">Address</p>
+                  <p className="font-medium text-foreground">{ui.contactPage.addressLabel}</p>
                   <address className="not-italic text-muted-foreground leading-relaxed">
                     Optimus Leap
                     <br />
@@ -124,7 +129,7 @@ export default function ContactPage() {
 
             <div className="border-t border-border pt-5 space-y-3">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                Follow &amp; Connect
+                {ui.contactPage.followConnect}
               </p>
               <div className="flex flex-wrap gap-3">
                 {SOCIAL_LINKS.map((item) => (
@@ -147,14 +152,13 @@ export default function ContactPage() {
           <div className="lg:col-span-6 rounded-2xl border border-border bg-surface p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div className="space-y-3">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                Pre-Order Guidance
+                {ui.contactPage.guidanceEyebrow}
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl font-medium text-foreground">
-                Request a product explanation call
+                {ui.contactPage.guidanceTitle}
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Prefer that we call you? Submit your name, phone number, and preferred call time.
-                A callback request is an enquiry, not an order.
+                {ui.contactPage.guidanceSub}
               </p>
             </div>
 
@@ -164,8 +168,8 @@ export default function ContactPage() {
                 onClick={() => openCallback()}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
               >
-                <PhoneCall className="h-4 w-4" />
-                Request a Call
+                <PhoneCall className="h-4 w-4" aria-hidden="true" />
+                {ui.nav.requestCall}
               </button>
 
               <a

@@ -8,24 +8,41 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Heart,
   MessageCircle,
+  Minus,
   Package,
   PhoneCall,
   Play,
+  Plus,
   RotateCcw,
+  ShoppingBag,
   Truck,
   XCircle,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import type { ProductSpec } from "@/lib/data";
 import { BRAND } from "@/lib/data";
+import { getLocalizedCatalog } from "@/lib/data.ta";
+import { getUiCopy } from "@/lib/i18n";
+import { useLanguage } from "./LanguageProvider";
 import { useCallbackModal } from "./SmoothScrollProvider";
+import { formatINR, useShop } from "./ShopProvider";
 import { IngredientStory } from "./IngredientStory";
 import { RoutineVideoCard } from "./RoutineVideoCard";
 import { cn } from "@/lib/utils";
 
-export function ProductDetailView({ product }: { product: ProductSpec }) {
+export function ProductDetailView({ product: initialProduct }: { product: ProductSpec }) {
   const { openCallback } = useCallbackModal();
+  const { lang } = useLanguage();
+  const isTa = lang === "ta";
+  const ui = getUiCopy(lang);
+  const catalog = getLocalizedCatalog(lang);
+  const product = catalog.products.find((p) => p.slug === initialProduct.slug) ?? initialProduct;
+  const { addToCart, buyNow, toggleWishlist, isWishlisted } = useShop();
+  const [qty, setQty] = useState(1);
+  const [addedFeedback, setAddedFeedback] = useState(false);
+  const wishlisted = isWishlisted(product.slug);
   const hasHeroVideo = Boolean(product.heroVideoDesktop || product.heroVideoMobile);
   const gallery =
     product.galleryImages && product.galleryImages.length > 0
@@ -84,11 +101,11 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
       >
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-6 py-3 text-xs text-muted-foreground lg:px-12">
           <Link href="/" className="hover:text-foreground">
-            Home
+            {ui.productDetail.home}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           <Link href="/products" className="hover:text-foreground">
-            Products
+            {ui.productDetail.products}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           <span aria-current="page" className="font-medium text-foreground">
@@ -288,7 +305,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                 {product.subtitle}
               </span>
               <span className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-muted-foreground tabular-nums">
-                {product.netQuantity} · Pack of 1
+                {product.netQuantity} · {ui.productsPage.packOf1}
               </span>
             </div>
 
@@ -296,36 +313,132 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
               {product.name}
             </h1>
 
+            {/* Kapiva-style Price + Offer + Wishlist */}
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/80 bg-surface-elevated p-4">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-baseline gap-3">
+                  <span className="font-serif text-3xl font-semibold text-foreground tabular-nums">
+                    {formatINR(product.price)}
+                  </span>
+                  {product.mrp > product.price && (
+                    <span className="text-base text-muted-foreground line-through tabular-nums">
+                      {formatINR(product.mrp)}
+                    </span>
+                  )}
+                  {product.offerBadge && (
+                    <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
+                      {product.offerBadge}
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-emerald-700 font-medium">
+                  {isTa
+                    ? "இலவச டெலிவரி · Cash on Delivery (COD) வசதி உள்ளது"
+                    : "Inclusive of all taxes · Free Delivery · Cash on Delivery (COD)"}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => toggleWishlist(product.slug)}
+                aria-label={wishlisted ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+                aria-pressed={wishlisted}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors",
+                  wishlisted
+                    ? "border-rose-300 bg-rose-50 text-rose-600"
+                    : "border-border bg-surface text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <Heart className={cn("h-4 w-4", wishlisted && "fill-current")} />
+                <span>{wishlisted ? (isTa ? "சேமிக்கப்பட்டது" : "Saved") : (isTa ? "சேமி" : "Wishlist")}</span>
+              </button>
+            </div>
+
             <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
               {product.shortDescription}
             </p>
 
+            {/* Quantity + Add to Cart + Buy Now */}
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="inline-flex h-12 items-center justify-between rounded-full border border-border bg-surface px-2 sm:w-32">
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => Math.max(1, q - 1))}
+                  aria-label={isTa ? "அளவைக் குறை" : "Decrease quantity"}
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+                >
+                  <Minus className="h-4 w-4" />
+                </button>
+                <span className="text-sm font-bold tabular-nums">{qty}</span>
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => q + 1)}
+                  aria-label={isTa ? "அளவைக் கூட்டு" : "Increase quantity"}
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+                >
+                  <Plus className="h-4 w-4" />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  addToCart(product.slug, qty);
+                  setAddedFeedback(true);
+                  setTimeout(() => setAddedFeedback(false), 1600);
+                }}
+                className={cn(
+                  "inline-flex flex-1 items-center justify-center gap-2 rounded-full border px-6 py-3.5 text-sm font-semibold transition-colors",
+                  addedFeedback
+                    ? "border-emerald-600 bg-emerald-50 text-emerald-700"
+                    : "border-primary bg-surface text-primary hover:bg-primary/5"
+                )}
+              >
+                <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+                {addedFeedback
+                  ? isTa
+                    ? "கூடையில் சேர்க்கப்பட்டது ✓"
+                    : "Added to Bag ✓"
+                  : isTa
+                  ? "கூடையில் சேர்"
+                  : "Add to Cart"}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => buyNow(product.slug, qty)}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition-transform hover:-translate-y-0.5"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                {isTa ? "WhatsApp-இல் வாங்கு" : "Buy Now"}
+              </button>
+            </div>
+
             <div className="rounded-xl border border-border bg-surface p-4 text-sm text-muted-foreground">
-              <strong className="font-semibold text-foreground">Call-first COD process:</strong>{" "}
-              Our team will explain the product, ingredients, and pricing over a call before your
-              order is confirmed. There is no obligation to purchase after the call.
+              {ui.forms.modalSub}
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={() => openCallback(product.name)}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-border bg-surface-elevated px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-surface"
               >
-                <PhoneCall className="h-4 w-4" />
-                Request a Call Before Ordering
+                <PhoneCall className="h-4 w-4 text-primary" aria-hidden="true" />
+                {ui.nav.requestCall}
               </button>
 
               <a
                 href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
-                  `Hello Herbal N, I have a question about ${product.name} (${product.netQuantity}).`
+                  ui.whatsapp.prefill
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface-elevated px-6 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface-elevated px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-surface"
               >
-                <MessageCircle className="h-4 w-4 text-primary" />
-                Ask Us on WhatsApp
+                <MessageCircle className="h-4 w-4 text-primary" aria-hidden="true" />
+                {ui.productDetail.askWhatsapp}
               </a>
             </div>
           </div>
@@ -336,11 +449,13 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
       <section className="border-b border-border bg-surface py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 md:grid-cols-2 lg:px-12">
           <div className="rounded-2xl border border-border bg-background p-6 sm:p-8 space-y-4">
-            <h2 className="font-serif text-2xl font-medium text-foreground">What this product is</h2>
+            <h2 className="font-serif text-2xl font-medium text-foreground">
+              {ui.productDetail.whatItIsTitle}
+            </h2>
             <ul className="space-y-3 text-sm leading-relaxed text-muted-foreground">
               {product.whatItIs.map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -349,12 +464,12 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
 
           <div className="rounded-2xl border border-border bg-background p-6 sm:p-8 space-y-4">
             <h2 className="font-serif text-2xl font-medium text-foreground">
-              What this product is not
+              {ui.productDetail.whatItIsNotTitle}
             </h2>
             <ul className="space-y-3 text-sm leading-relaxed text-muted-foreground">
               {product.whatItIsNot.map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />
+                  <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -368,11 +483,12 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-8">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              Declared Ingredients
+              {ui.productDetail.ingredientsEyebrow}
             </p>
             <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-              Every ingredient deserves to be understood.
+              {ui.productDetail.ingredientsTitle}
             </h2>
+            <p className="text-sm text-muted-foreground">{ui.productDetail.ingredientsSub}</p>
           </div>
 
           <IngredientStory
@@ -392,7 +508,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
           <div className="space-y-6">
             <div className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                Directions
+                {ui.productDetail.directionsEyebrow}
               </p>
               <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground">
                 {product.directionsTitle}
@@ -417,7 +533,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                     className="rounded-xl border border-border bg-background p-6 space-y-2"
                   >
                     <span className="font-mono text-xs font-medium text-accent-text">
-                      STEP {dir.step}
+                      {ui.home.stepLabel} {dir.step}
                     </span>
                     <h3 className="font-serif text-xl font-medium text-foreground">{dir.title}</h3>
                     <p className="text-sm leading-relaxed text-muted-foreground">{dir.detail}</p>
@@ -445,7 +561,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                   Formulation Highlights
                 </p>
                 <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground">
-                  Why Choose {product.name}?
+                  {ui.productDetail.whyChooseTitle} {product.name}
                 </h2>
               </div>
 
@@ -478,7 +594,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                   <div className="flex items-center gap-2.5 text-primary">
                     <Package className="h-5 w-5 shrink-0" />
                     <h3 className="font-serif text-xl font-medium text-foreground">
-                      Product Information
+                      {ui.productDetail.productInfoTitle}
                     </h3>
                   </div>
                   <dl className="divide-y divide-border text-sm">
@@ -500,7 +616,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                     Everyday Wellness
                   </p>
                   <h3 className="font-serif text-2xl font-medium text-foreground">
-                    A Simple Addition to Your Daily Routine
+                    {ui.productDetail.dailyRoutineTitle}
                   </h3>
                   <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
                     {product.dailyRoutineNote.map((para) => (
@@ -520,7 +636,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                   <div className="flex items-center gap-2.5 text-primary">
                     <Truck className="h-5 w-5 shrink-0" />
                     <h3 className="font-serif text-xl font-medium text-foreground">
-                      Shipping &amp; Delivery
+                      {ui.productDetail.shippingTitle}
                     </h3>
                   </div>
                   <ul className="space-y-2.5 text-sm text-muted-foreground">
@@ -540,7 +656,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                     <div className="flex items-center gap-2.5 text-primary">
                       <RotateCcw className="h-5 w-5 shrink-0" />
                       <h3 className="font-serif text-xl font-medium text-foreground">
-                        Returns &amp; Refund Policy
+                        {ui.productDetail.returnsTitle}
                       </h3>
                     </div>
                     <p className="text-sm leading-relaxed text-muted-foreground">
@@ -552,8 +668,8 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
                       href="/policies/refund"
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
                     >
-                      Read Refund &amp; Return Policy
-                      <ChevronRight className="h-4 w-4" />
+                      {ui.productDetail.reviewRefundLink}
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
@@ -565,7 +681,7 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
             <div className="flex items-center gap-2.5 text-warning">
               <AlertTriangle className="h-5 w-5 shrink-0" />
               <h3 className="font-serif text-xl font-medium text-foreground">
-                Storage, Precautions &amp; Honest Expectations
+                {ui.productDetail.precautionsTitle}
               </h3>
             </div>
             <ul className="space-y-2.5 text-sm leading-relaxed text-muted-foreground">
@@ -585,11 +701,10 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 px-6 text-center sm:flex-row sm:text-left lg:px-12">
           <div className="space-y-2">
             <h2 className="font-serif text-2xl sm:text-3xl font-medium">
-              Have a question about {product.name}?
+              {ui.productDetail.askQuestionTitle}
             </h2>
             <p className="text-sm text-primary-foreground/80">
-              Speak with our team before deciding. Cash on Delivery orders are confirmed only after
-              your call.
+              {ui.productDetail.askQuestionSub}
             </p>
           </div>
           <button
@@ -597,8 +712,8 @@ export function ProductDetailView({ product }: { product: ProductSpec }) {
             onClick={() => openCallback(product.name)}
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-background px-7 py-3.5 text-sm font-semibold text-foreground transition-transform hover:-translate-y-0.5"
           >
-            <PhoneCall className="h-4 w-4 text-primary" />
-            Request a Call
+            <PhoneCall className="h-4 w-4 text-primary" aria-hidden="true" />
+            {ui.nav.requestCall}
           </button>
         </div>
       </section>

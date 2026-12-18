@@ -6,7 +6,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "motion/react";
 import { Sparkles } from "lucide-react";
-import { SLIM_CARE_BODY_BENEFITS, SLIM_CARE_RESULT_PILLARS } from "@/lib/data";
+import { getLocalizedCatalog } from "@/lib/data.ta";
+import { getUiCopy } from "@/lib/i18n";
+import { useLanguage } from "@/components/LanguageProvider";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -17,20 +19,6 @@ interface StoryBeat {
   description: string;
   isResult?: boolean;
 }
-
-const STORY_BEATS: StoryBeat[] = [
-  ...SLIM_CARE_BODY_BENEFITS.map((b) => ({
-    number: b.number,
-    title: b.title,
-    description: b.description,
-  })),
-  {
-    number: "07",
-    title: "The Result — A Lighter, Healthier You!",
-    description: SLIM_CARE_RESULT_PILLARS.join(" · "),
-    isResult: true,
-  },
-];
 
 function progressToBeatIndex(p: number): number {
   if (p < 0.14) return 0;
@@ -53,6 +41,23 @@ export function BenefitsScrollVideo({
   firstFrameSrc?: string;
   lastFrameSrc?: string;
 }) {
+  const { lang } = useLanguage();
+  const ui = getUiCopy(lang);
+  const catalog = getLocalizedCatalog(lang);
+  const storyBeats: StoryBeat[] = [
+    ...catalog.slimCareBodyBenefits.map((b) => ({
+      number: b.number,
+      title: b.title,
+      description: b.description,
+    })),
+    {
+      number: "07",
+      title: ui.benefitsVideo.resultTitle,
+      description: catalog.slimCareResultPillars.join(" · "),
+      isResult: true,
+    },
+  ];
+
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -201,7 +206,7 @@ export function BenefitsScrollVideo({
           />
         </div>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SLIM_CARE_BODY_BENEFITS.map((benefit) => (
+          {catalog.slimCareBodyBenefits.map((benefit) => (
             <div
               key={benefit.number}
               className="rounded-xl border border-border bg-surface-elevated p-6 space-y-2.5"
@@ -218,7 +223,7 @@ export function BenefitsScrollVideo({
     );
   }
 
-  const activeBeat = STORY_BEATS[activeBeatIdx] ?? STORY_BEATS[0];
+  const activeBeat = storyBeats[activeBeatIdx] ?? storyBeats[0];
 
   return (
     <div ref={stageRef} id="how-it-works-stage">
@@ -254,7 +259,7 @@ export function BenefitsScrollVideo({
           {/* Top-right compact counter & live scrub bar */}
           <div className="absolute right-4 top-4 z-10 flex items-center gap-2.5 rounded-full bg-[#111A14]/60 px-3 py-1.5 backdrop-blur-xs sm:right-6 sm:top-6">
             <span className="font-mono text-[11px] font-semibold text-white tabular-nums">
-              {activeBeat.isResult ? "Result" : `${activeBeat.number} / 06`}
+              {activeBeat.isResult ? ui.benefitsVideo.theResult : `${activeBeat.number} / 06`}
             </span>
             <div className="h-1 w-16 sm:w-24 overflow-hidden rounded-full bg-white/25">
               <div
@@ -289,10 +294,10 @@ export function BenefitsScrollVideo({
                   {activeBeat.isResult ? (
                     <>
                       <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                      The Result
+                      {ui.benefitsVideo.theResult}
                     </>
                   ) : (
-                    `Benefit ${activeBeat.number} of 06`
+                    `${ui.benefitsVideo.benefitOf} ${activeBeat.number} ${ui.benefitsVideo.ofTotal}`
                   )}
                 </p>
                 <h3 className="font-serif text-3xl lg:text-[2.75rem] leading-[1.08] tracking-[-0.02em] text-white">
@@ -324,10 +329,10 @@ export function BenefitsScrollVideo({
                 {activeBeat.isResult ? (
                   <>
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
-                    The Result
+                    {ui.benefitsVideo.theResult}
                   </>
                 ) : (
-                  `Benefit ${activeBeat.number} of 06`
+                  `${ui.benefitsVideo.benefitOf} ${activeBeat.number} ${ui.benefitsVideo.ofTotal}`
                 )}
               </p>
               <h3 className="font-serif text-2xl leading-[1.12] text-white">
@@ -342,7 +347,7 @@ export function BenefitsScrollVideo({
 
         {/* Bottom 7-Segment Chapter Hairline */}
         <div className="shrink-0 grid grid-cols-7 gap-px bg-white/10">
-          {STORY_BEATS.map((beat, idx) => {
+          {storyBeats.map((beat, idx) => {
             const passed = idx <= activeBeatIdx;
             const current = idx === activeBeatIdx;
             return (

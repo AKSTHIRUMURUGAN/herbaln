@@ -63,9 +63,9 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 
-  --font-serif: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-serif: var(--font-fraunces), var(--font-noto-tamil), Georgia, serif;
+  --font-sans: var(--font-jakarta), var(--font-noto-tamil), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), var(--font-noto-tamil), ui-monospace, monospace;
 }
 
 @layer base {

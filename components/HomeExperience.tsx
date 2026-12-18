@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -13,6 +13,8 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Compass,
+  Expand,
+  Heart,
   HeartHandshake,
   Leaf,
   MessageCircle,
@@ -21,6 +23,7 @@ import {
   Scale,
   Search,
   ShieldCheck,
+  ShoppingBag,
   Sprout,
   Sun,
   Users,
@@ -28,17 +31,14 @@ import {
 import {
   BRAND,
   CUSTOMER_STORIES,
-  HOMEPAGE_FAQS,
-  ORDERING_JOURNEY,
-  PRE_ORDER_CALL_STEPS,
-  PRODUCTS,
-  SLIM_CARE_RESULT_PILLARS,
-  TRUST_BADGES,
-  WHY_CHOOSE_SLIM_CARE,
-  WHY_HERBALN,
 } from "@/lib/data";
+import { getLocalizedCatalog } from "@/lib/data.ta";
+import { getUiCopy } from "@/lib/i18n";
+import { useLanguage } from "./LanguageProvider";
 import { useCallbackModal } from "./SmoothScrollProvider";
+import { formatINR, useShop } from "./ShopProvider";
 import { IngredientStory } from "./IngredientStory";
+import { TestimonialLightboxModal } from "./TestimonialLightboxModal";
 import { FaqAccordion } from "./FaqAccordion";
 import { ScrollVideoExperience } from "./experience/ScrollVideoExperience";
 import { BenefitsScrollVideo } from "./experience/BenefitsScrollVideo";
@@ -55,7 +55,43 @@ const ORDERING_STEP_ICONS = [Search, PhoneCall, HeartHandshake, CheckCircle2, Pa
 
 export function HomeExperience() {
   const { openCallback } = useCallbackModal();
+  const { lang } = useLanguage();
+  const isTa = lang === "ta";
+  const ui = getUiCopy(lang);
+  const catalog = getLocalizedCatalog(lang);
+  const { addToCart, buyNow, toggleWishlist, isWishlisted } = useShop();
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [addedSlug, setAddedSlug] = useState<string | null>(null);
+  const [activeStoryIdx, setActiveStoryIdx] = useState<number | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setSelectedCategory("all");
+  }, [lang]);
+
+  const categories = useMemo(
+    () => [
+      { id: "all", label: isTa ? "அனைத்தும்" : "All Formulations" },
+      ...catalog.products.map((p) => ({ id: p.category, label: p.category })),
+    ],
+    [catalog.products, isTa]
+  );
+
+  const filteredProducts = useMemo(
+    () =>
+      selectedCategory === "all"
+        ? catalog.products
+        : catalog.products.filter((p) => p.category === selectedCategory),
+    [catalog.products, selectedCategory]
+  );
+
+  const handleAddToCart = (slug: string) => {
+    addToCart(slug, 1);
+    setAddedSlug(slug);
+    setTimeout(() => {
+      setAddedSlug((curr) => (curr === slug ? null : curr));
+    }, 1500);
+  };
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -392,113 +428,267 @@ export function HomeExperience() {
       {/* SCENE 01 — INITIAL SCROLLABLE VIDEO HERO */}
       <ScrollVideoExperience />
 
-      {/* SCENE 04 — THE PRODUCT REVEAL */}
-      <section id="products-spotlight" className="border-b border-border bg-background py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                Product Reveal
-              </p>
-              <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-                Meet Natural Slim Care &amp; Ortho Pain Relief Oil
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-muted-foreground">
-              Click any product to explore the formulation and directions, or request a call before
-              deciding.
-            </p>
-          </div>
-
-          <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
-            {PRODUCTS.map((product) => (
-              <article
-                key={product.slug}
-                className="product-spotlight-card group flex flex-col justify-between rounded-2xl border border-border bg-surface-elevated p-4 sm:p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-within:ring-2 focus-within:ring-ring"
-              >
-                <div className="space-y-3.5">
-                  {product.posterImage && (
-                    <Link
-                      href={`/products/${product.slug}`}
-                      className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                      aria-label={`Explore ${product.name}`}
-                    >
-                      <ProductHoverImage
-                        primarySrc={product.posterImage}
-                        secondarySrc={product.secondaryImage}
-                        alt={`${product.name} (${product.netQuantity})`}
-                        direction={product.slug === "naturalslimcare" ? "ltr" : "rtl"}
-                        className="aspect-[16/10]"
-                      />
-                    </Link>
-                  )}
-
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-secondary-foreground">
-                      {product.form}
-                    </span>
-                    <span className="font-mono text-xs font-medium text-muted-foreground tabular-nums">
-                      Net Qty: {product.netQuantity}
-                    </span>
-                  </div>
-
-                  <div className="space-y-1">
-                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-foreground">
-                      <Link
-                        href={`/products/${product.slug}`}
-                        className="hover:text-primary focus-visible:underline"
-                      >
-                        {product.name}
-                      </Link>
-                    </h3>
-                    <p className="text-xs font-medium text-accent-text">{product.subtitle}</p>
-                    <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground pt-0.5">
-                      {product.shortDescription}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between gap-3 border-t border-border/70 pt-3.5">
-                  <Link
-                    href={`/products/${product.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
-                  >
-                    Explore Product Details
-                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => openCallback(product.name)}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
-                  >
-                    <PhoneCall className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                    Request a Call
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SCENE 05 — INSIDE THE BLEND */}
+      {/* SCENE 02 — DECLARED INGREDIENTS SHOWCASE (IMMEDIATELY AFTER OPENING VIDEO) */}
       <section id="inside-the-blend" className="border-b border-border bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
           <div className="blend-header max-w-2xl space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              Inside the Blend
+              {ui.home.insideBlendEyebrow}
             </p>
             <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-              Know what&apos;s inside.
+              {ui.home.insideBlendTitle}
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Choose a product below to bring it to the center, then click any surrounding
-              ingredient to rotate it into view and explore its benefits.
+              {ui.home.insideBlendSub}
             </p>
           </div>
 
           <div className="blend-stage">
-            <IngredientStory products={PRODUCTS} onRequestCall={openCallback} />
+            <IngredientStory products={catalog.products} onRequestCall={openCallback} />
+          </div>
+        </div>
+      </section>
+
+      {/* SCENE 03 — CUSTOMER TESTIMONIALS WITH LIGHTBOX POPUP */}
+      <section
+        id="customer-stories"
+        className="border-b border-border bg-surface/60 py-14 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="space-y-2 max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+                {ui.home.storiesEyebrow}
+              </p>
+              <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
+                {ui.home.storiesTitle}
+              </h2>
+            </div>
+            <p className="max-w-md text-xs leading-relaxed text-muted-foreground">
+              {ui.home.storiesNote}
+            </p>
+          </div>
+
+          <div className="stories-track-wrap relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+            <div className="flex w-max gap-5 animate-marquee hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">
+              {[...CUSTOMER_STORIES, ...CUSTOMER_STORIES].map((story, idx) => {
+                const realIdx = idx % CUSTOMER_STORIES.length;
+                return (
+                  <button
+                    key={`${story.src}-${idx}`}
+                    type="button"
+                    onClick={() => setActiveStoryIdx(realIdx)}
+                    aria-hidden={idx >= CUSTOMER_STORIES.length ? true : undefined}
+                    tabIndex={idx >= CUSTOMER_STORIES.length ? -1 : 0}
+                    aria-label={isTa ? `படத்தைப் பெரிதாக்கிப் பார்: ${story.alt}` : `View customer testimonial: ${story.alt}`}
+                    className="group relative w-56 sm:w-64 shrink-0 overflow-hidden rounded-xl border border-border bg-surface-elevated text-left focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    <div className="relative aspect-square w-full overflow-hidden">
+                      <Image
+                        src={story.src}
+                        alt={story.alt}
+                        fill
+                        sizes="256px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute right-2.5 bottom-2.5 flex items-center gap-1 rounded-full bg-foreground/75 px-2.5 py-1 text-[10px] font-semibold text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity backdrop-blur-xs">
+                        <Expand className="h-3 w-3" />
+                        {isTa ? "பார்" : "View"}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SCENE 04 — KAPIVA-STYLE PRODUCT CATEGORIES & SHOPPABLE CARDS */}
+      <section id="products-spotlight" className="border-b border-border bg-background py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="space-y-1.5">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+                {ui.home.productRevealEyebrow}
+              </p>
+              <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
+                {ui.home.productRevealTitle}
+              </h2>
+            </div>
+
+            {/* Category Filter Pills */}
+            <div
+              role="tablist"
+              aria-label={isTa ? "தயாரிப்பு வகைகள்" : "Product categories"}
+              className="flex flex-wrap items-center gap-2"
+            >
+              {categories.map((cat) => {
+                const active = selectedCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedCategory(cat.id)}
+                    className={cn(
+                      "rounded-full px-4 py-1.5 text-xs font-semibold transition-all",
+                      active
+                        ? "bg-primary text-primary-foreground shadow-xs"
+                        : "border border-border bg-surface text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
+            {filteredProducts.map((product) => {
+              const wishlisted = isWishlisted(product.slug);
+              const isAdded = addedSlug === product.slug;
+              return (
+                <article
+                  key={product.slug}
+                  className="product-spotlight-card group flex flex-col justify-between rounded-2xl border border-border bg-surface-elevated p-4 sm:p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-within:ring-2 focus-within:ring-ring"
+                >
+                  <div className="space-y-3.5">
+                    {product.posterImage && (
+                      <div className="relative">
+                        <Link
+                          href={`/products/${product.slug}`}
+                          className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                          aria-label={product.name}
+                        >
+                          <ProductHoverImage
+                            primarySrc={product.posterImage}
+                            secondarySrc={product.secondaryImage}
+                            alt={`${product.name} (${product.netQuantity})`}
+                            direction={product.slug === "naturalslimcare" ? "ltr" : "rtl"}
+                            className="aspect-[16/10]"
+                          />
+                        </Link>
+                        {product.offerBadge && (
+                          <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary-foreground shadow-xs">
+                            {product.offerBadge}
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => toggleWishlist(product.slug)}
+                          aria-label={
+                            wishlisted
+                              ? `Remove ${product.name} from wishlist`
+                              : `Save ${product.name} to wishlist`
+                          }
+                          aria-pressed={wishlisted}
+                          className="absolute right-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 border border-border/70 text-foreground shadow-sm hover:scale-105 transition-transform"
+                        >
+                          <Heart
+                            className={cn(
+                              "h-4 w-4 transition-colors",
+                              wishlisted ? "fill-rose-500 text-rose-500" : "text-muted-foreground"
+                            )}
+                          />
+                        </button>
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-secondary-foreground">
+                        {product.category}
+                      </span>
+                      <span className="font-mono text-xs font-medium text-muted-foreground tabular-nums">
+                        {ui.home.netQty}: {product.netQuantity}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1">
+                      <h3 className="font-serif text-xl sm:text-2xl font-medium text-foreground">
+                        <Link
+                          href={`/products/${product.slug}`}
+                          className="hover:text-primary focus-visible:underline"
+                        >
+                          {product.name}
+                        </Link>
+                      </h3>
+                      <p className="text-xs font-medium text-accent-text">{product.subtitle}</p>
+                      <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground pt-0.5">
+                        {product.shortDescription}
+                      </p>
+                    </div>
+
+                    {/* Kapiva-style Price Display */}
+                    <div className="flex items-baseline gap-2.5 pt-1">
+                      <span className="font-serif text-2xl font-semibold text-foreground tabular-nums">
+                        {formatINR(product.price)}
+                      </span>
+                      {product.mrp > product.price && (
+                        <span className="text-sm text-muted-foreground line-through tabular-nums">
+                          {formatINR(product.mrp)}
+                        </span>
+                      )}
+                      <span className="text-[11px] font-medium text-emerald-700">
+                        {isTa ? "இலவச டெலிவரி" : "Free Shipping"}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 space-y-2.5 border-t border-border/70 pt-3.5">
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => handleAddToCart(product.slug)}
+                        className={cn(
+                          "inline-flex items-center justify-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors",
+                          isAdded
+                            ? "border-emerald-600 bg-emerald-50 text-emerald-700"
+                            : "border-primary bg-surface text-primary hover:bg-primary/5"
+                        )}
+                      >
+                        <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
+                        {isAdded
+                          ? isTa
+                            ? "சேர்க்கப்பட்டது ✓"
+                            : "Added ✓"
+                          : isTa
+                          ? "கூடையில் சேர்"
+                          : "Add to Cart"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => buyNow(product.slug, 1)}
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 transition-colors"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        {isTa ? "இப்போது வாங்கு" : "Buy Now"}
+                      </button>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <Link
+                        href={`/products/${product.slug}`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline underline-offset-4"
+                      >
+                        {ui.home.exploreDetails}
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => openCallback(product.name)}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground"
+                      >
+                        <PhoneCall className="h-3 w-3 text-primary" aria-hidden="true" />
+                        {ui.nav.requestCall}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -511,13 +701,13 @@ export function HomeExperience() {
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-8">
           <div className="mx-auto max-w-3xl space-y-4 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              How Natural Slim Care Works in Your Body
+              {ui.home.howItWorksEyebrow}
             </p>
             <h2 className="font-serif text-3xl leading-[1.12] tracking-[-0.02em] text-foreground sm:text-4xl">
-              A blend of traditional herbs designed to support everyday wellness naturally.
+              {ui.home.howItWorksTitle}
             </h2>
             <div className="flex flex-wrap justify-center gap-2 pt-1">
-              {TRUST_BADGES.map((badge) => (
+              {catalog.trustBadges.map((badge) => (
                 <span
                   key={badge}
                   className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-foreground"
@@ -533,10 +723,10 @@ export function HomeExperience() {
 
           <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 flex flex-col items-center text-center gap-4 lg:flex-row lg:items-center lg:justify-between lg:text-left">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              The Result — A Lighter, Healthier You
+              {ui.home.resultBarTitle}
             </p>
             <div className="flex flex-wrap justify-center gap-2.5 lg:justify-end">
-              {SLIM_CARE_RESULT_PILLARS.map((pillar) => (
+              {catalog.slimCareResultPillars.map((pillar) => (
                 <span
                   key={pillar}
                   className="rounded-full bg-secondary px-4 py-2 text-xs font-semibold text-primary"
@@ -558,14 +748,13 @@ export function HomeExperience() {
             {/* Left Editorial Anchor */}
             <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                Why HerbalN
+                {ui.home.whyHerbalnEyebrow}
               </p>
               <h2 className="font-serif text-3xl leading-[1.1] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[2.75rem]">
-                A conversation before a commitment.
+                {ui.home.whyHerbalnTitle}
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground">
-                Because choosing a wellness product should begin with understanding. We&apos;d rather
-                answer your questions first than ask you to order without clarity.
+                {ui.home.whyHerbalnSub}
               </p>
 
               <div className="pt-2">
@@ -573,7 +762,7 @@ export function HomeExperience() {
                   href="/lab-reports"
                   className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-secondary/60"
                 >
-                  Quality &amp; Lab Reports
+                  {ui.home.qualityReportsBtn}
                   <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                 </Link>
               </div>
@@ -583,13 +772,13 @@ export function HomeExperience() {
             <div className="why-notepad lg:col-span-7 overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-sm">
               <div className="flex items-center justify-between border-b border-border bg-surface/70 px-6 py-3.5">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                  Herbal N · Customer-First Checklist
+                  {ui.home.checklistHeader}
                 </span>
                 <span className="font-mono text-[11px] font-semibold text-primary">01 – 05</span>
               </div>
 
               <div className="divide-y divide-border">
-                {WHY_HERBALN.map((item, idx) => {
+                {catalog.whyHerbaln.map((item, idx) => {
                   const PrincipleIcon = WHY_HERBALN_ICONS[idx % WHY_HERBALN_ICONS.length];
                   return (
                     <div
@@ -629,14 +818,13 @@ export function HomeExperience() {
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
           <div className="hc-left rounded-2xl border border-border bg-surface-elevated p-6 sm:p-8 space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              Questions? Let&apos;s Talk.
+              {ui.home.humanEyebrow}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-foreground max-w-3xl">
-              Placing your order doesn&apos;t qualify your product for automatic delivery.
+              {ui.home.humanTitle}
             </h2>
             <p className="text-base leading-relaxed text-muted-foreground max-w-3xl">
-              Our team is here to help explain the product and answer your questions before you
-              decide. Every enquiry is personally connected with our product expert.
+              {ui.home.humanSub}
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
@@ -645,11 +833,9 @@ export function HomeExperience() {
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
               >
                 <PhoneCall className="h-4 w-4" aria-hidden="true" />
-                Request a Call
+                {ui.nav.requestCall}
               </button>
-              <span className="text-xs text-muted-foreground">
-                Your request is an enquiry, not an order. No obligation to purchase.
-              </span>
+              <span className="text-xs text-muted-foreground">{ui.home.humanMicro}</span>
             </div>
           </div>
 
@@ -660,7 +846,7 @@ export function HomeExperience() {
               className="pointer-events-none hidden lg:block absolute left-10 right-10 top-11 h-px border-t border-dashed border-primary/30"
             />
             <div className="call-steps-grid relative z-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {PRE_ORDER_CALL_STEPS.map((item, idx) => {
+              {catalog.preOrderCallSteps.map((item, idx) => {
                 const StepIcon = CALL_STEP_ICONS[idx % CALL_STEP_ICONS.length];
                 return (
                   <div
@@ -672,7 +858,7 @@ export function HomeExperience() {
                         <StepIcon className="h-4.5 w-4.5" aria-hidden="true" />
                       </span>
                       <span className="font-mono text-xs font-semibold tracking-wider text-accent-text">
-                        STEP {item.step}
+                        {ui.home.stepLabel} {item.step}
                       </span>
                     </div>
                     <h3 className="font-serif text-lg font-medium text-foreground">{item.title}</h3>
@@ -687,7 +873,7 @@ export function HomeExperience() {
 
           {/* 4 Editorial Wellness Pillars */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {WHY_CHOOSE_SLIM_CARE.map((item, idx) => {
+            {catalog.whyChooseSlimCare.map((item, idx) => {
               const PillarIcon = WHY_SLIM_CARE_ICONS[idx % WHY_SLIM_CARE_ICONS.length];
               return (
                 <div
@@ -716,17 +902,17 @@ export function HomeExperience() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-2.5 max-w-xl">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                How Ordering Works
+                {ui.home.orderingEyebrow}
               </p>
               <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[2.75rem] leading-[1.1]">
-                Understand first. Decide with confidence.
+                {ui.home.orderingTitle}
               </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground">
                 <ShieldCheck className="h-3.5 w-3.5 text-leaf" aria-hidden="true" />
-                Enquiry ≠ Order · COD After Confirmation
+                {ui.home.orderingBadge}
               </span>
               <button
                 type="button"
@@ -734,7 +920,7 @@ export function HomeExperience() {
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
               >
                 <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
-                Start with a Call
+                {ui.home.startWithCall}
               </button>
             </div>
           </div>
@@ -755,9 +941,9 @@ export function HomeExperience() {
                 <div className="journey-mobile-line h-full w-full origin-top bg-gradient-to-b from-leaf via-primary to-accent" />
               </div>
 
-              {ORDERING_JOURNEY.map((step, idx) => {
+              {catalog.orderingJourney.map((step, idx) => {
                 const StepIcon = ORDERING_STEP_ICONS[idx % ORDERING_STEP_ICONS.length];
-                const isFinalCod = idx === ORDERING_JOURNEY.length - 1;
+                const isFinalCod = idx === catalog.orderingJourney.length - 1;
                 return (
                   <div
                     key={step.step}
@@ -789,7 +975,7 @@ export function HomeExperience() {
                           <StepIcon className="h-4.5 w-4.5" aria-hidden="true" />
                         </span>
                         <span className="font-mono text-[11px] font-semibold tracking-wider text-accent-text tabular-nums">
-                          STEP {step.step}
+                          {ui.home.stepLabel} {step.step}
                         </span>
                       </div>
 
@@ -802,7 +988,11 @@ export function HomeExperience() {
                     </div>
 
                     <div className="border-t border-border/60 pt-3 text-[11px] font-mono font-medium text-muted-foreground">
-                      {idx < 2 ? "Enquiry Stage" : idx < 4 ? "Your Choice" : "Confirmed COD"}
+                      {idx < 2
+                        ? ui.home.stageEnquiry
+                        : idx < 4
+                          ? ui.home.stageChoice
+                          : ui.home.stageConfirmed}
                     </div>
                   </div>
                 );
@@ -812,64 +1002,26 @@ export function HomeExperience() {
         </div>
       </section>
 
-      {/* CUSTOMER-SHARED PHOTOS */}
-      <section
-        id="customer-stories"
-        className="border-b border-border bg-surface/60 py-16 sm:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-10">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-2 max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                Customer-Shared Photos
-              </p>
-              <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-                Real routines shared by our community
-              </h2>
-            </div>
-            <p className="max-w-md text-xs leading-relaxed text-muted-foreground">
-              Individual experiences vary. Natural Slim Care is not an instant fix and is intended
-              to complement a balanced diet and active routine.
-            </p>
-          </div>
-
-          <div className="stories-track-wrap relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-            <div className="flex w-max gap-5 animate-marquee hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">
-              {[...CUSTOMER_STORIES, ...CUSTOMER_STORIES].map((story, idx) => (
-                <figure
-                  key={`${story.src}-${idx}`}
-                  aria-hidden={idx >= CUSTOMER_STORIES.length ? true : undefined}
-                  className="group w-56 sm:w-64 shrink-0 overflow-hidden rounded-xl border border-border bg-surface-elevated"
-                >
-                  <div className="relative aspect-square w-full overflow-hidden">
-                    <Image
-                      src={story.src}
-                      alt={story.alt}
-                      fill
-                      sizes="256px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <TestimonialLightboxModal
+        stories={CUSTOMER_STORIES}
+        activeIndex={activeStoryIdx}
+        onClose={() => setActiveStoryIdx(null)}
+        onSelectIndex={(idx) => setActiveStoryIdx(idx)}
+      />
 
       {/* FAQS */}
       <section id="faq-section" className="border-b border-border bg-surface py-16 sm:py-24">
         <div className="faq-inner mx-auto max-w-4xl px-6 lg:px-12 space-y-10">
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-              Questions Welcome
+              {ui.home.faqEyebrow}
             </p>
             <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
-              Frequently asked questions
+              {ui.home.faqTitle}
             </h2>
           </div>
 
-          <FaqAccordion items={HOMEPAGE_FAQS} />
+          <FaqAccordion items={catalog.homepageFaqs} />
         </div>
       </section>
 
@@ -878,13 +1030,13 @@ export function HomeExperience() {
         <div className="final-cta-inner mx-auto max-w-4xl px-6 text-center space-y-8 lg:px-12">
           <div className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-foreground/75">
-              Final Step · Talk to Our Team
+              {ui.home.finalEyebrow}
             </p>
             <h2 className="font-serif text-3xl leading-[1.12] tracking-[-0.02em] sm:text-5xl">
-              Your questions deserve a conversation.
+              {ui.home.finalTitle}
             </h2>
             <p className="mx-auto max-w-xl text-base leading-relaxed text-primary-foreground/85">
-              Explore Natural Slim Care, speak with our team, and decide when you&apos;re ready.
+              {ui.home.finalSub}
             </p>
           </div>
 
@@ -895,18 +1047,18 @@ export function HomeExperience() {
               href="#inside-the-blend"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/30 px-7 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
             >
-              Explore the Ingredients
+              {ui.home.exploreIngredientsBtn}
             </Link>
             <a
               href={`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
-                "Hello Herbal N, I would like to learn more about your products."
+                ui.whatsapp.prefill
               )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/30 px-7 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
             >
-              <MessageCircle className="h-4 w-4" />
-              Ask Us on WhatsApp
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              {ui.home.askWhatsappBtn}
             </a>
           </div>
         </div>

@@ -3,8 +3,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
-import { ArrowDown, ArrowRight, ShieldCheck } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowDown, ArrowRight, Languages, ShieldCheck } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
+import { getUiCopy } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 // Tracks within the SPA session so the opening video plays on initial site open,
@@ -26,8 +28,12 @@ export function ScrollVideoExperience({
   mobileFirstFrame?: string;
   mobileLastFrame?: string;
 }) {
+  const { lang, hasChosenLanguage, chooseLanguage, hydrated } = useLanguage();
+  const ui = getUiCopy(lang);
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const [docked, setDocked] = useState(() => hasShownOpeningVideo);
+  const showLanguagePrompt = docked && hydrated && !hasChosenLanguage;
   const [isMobile, setIsMobile] = useState(false);
   const [activeWebmSrc, setActiveWebmSrc] = useState<string | null>(null);
   const [videoPlaying, setVideoPlaying] = useState(false);
@@ -182,7 +188,7 @@ export function ScrollVideoExperience({
             onClick={lockLastFrameAndDock}
             className="absolute bottom-6 right-6 z-10 rounded-full border border-white/25 bg-[#111A14]/65 backdrop-blur-md px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#111A14]/90"
           >
-            Skip to Hero →
+            {ui.hero.skipToHero}
           </button>
         )}
       </motion.div>
@@ -203,6 +209,54 @@ export function ScrollVideoExperience({
         className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#111A14]/65 via-transparent to-transparent"
       />
 
+      {/* Post-Video Language Selector (appears once right after video docks if not yet chosen) */}
+      <AnimatePresence>
+        {showLanguagePrompt && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 z-30 flex items-center justify-center bg-[#111A14]/55 px-6 backdrop-blur-xs"
+            role="region"
+            aria-label="Language selection"
+          >
+            <div className="w-full max-w-md rounded-3xl border border-white/20 bg-[#111A14]/90 p-6 sm:p-8 text-center text-white shadow-2xl backdrop-blur-md space-y-6">
+              <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-accent">
+                <Languages className="h-5 w-5" aria-hidden="true" />
+              </div>
+
+              <div className="space-y-1.5">
+                <h2 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-white">
+                  Choose your language
+                </h2>
+                <p className="text-sm text-white/80">உங்கள் விருப்ப மொழியைத் தேர்ந்தெடுக்கவும்</p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => chooseLanguage("en")}
+                  className="inline-flex flex-col items-center justify-center rounded-2xl border border-white/25 bg-white px-4 py-4 text-primary shadow-sm transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span className="text-base font-bold">English</span>
+                  <span className="text-[11px] text-muted-foreground">Continue in English</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => chooseLanguage("ta")}
+                  className="inline-flex flex-col items-center justify-center rounded-2xl border border-white/25 bg-primary px-4 py-4 text-white shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span className="text-base font-bold">தமிழ்</span>
+                  <span className="text-[11px] text-white/80">தமிழில் தொடரவும்</span>
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Foreground Hero copy layered over the full-bleed final frame */}
       <motion.div
         initial={false}
@@ -213,17 +267,16 @@ export function ScrollVideoExperience({
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-5">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-xs px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white">
-              <ShieldCheck className="h-3.5 w-3.5 text-accent" />
-              Trust-First Herbal Wellness · COD Only
+              <ShieldCheck className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              {ui.hero.badge}
             </p>
 
-            <h1 className="font-serif text-[2.4rem] leading-[1.06] tracking-[-0.025em] text-white sm:text-5xl lg:text-[4.25rem]">
-              Wellness begins with understanding.
+            <h1 className="font-serif text-[2.2rem] leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl lg:text-[4rem]">
+              {ui.hero.headline}
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-              Discover the ingredients, explore the product and make your choice with clarity. A
-              conversation is an enquiry, not an order.
+              {ui.hero.subtitle}
             </p>
 
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
@@ -231,26 +284,26 @@ export function ScrollVideoExperience({
                 href="/products/naturalslimcare"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primary transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Explore Natural Slim Care
-                <ArrowRight className="h-4 w-4" />
+                {ui.hero.primaryCta}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
               <Link
                 href="#why-herbaln"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-xs px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Why HerbalN
+                {ui.hero.secondaryCta}
               </Link>
             </div>
           </div>
 
           <div className="flex items-center justify-between gap-4 text-xs text-white/80 lg:flex-col lg:items-end">
-            <span>Coonoor, Tamil Nadu · COD Confirmed</span>
+            <span>{ui.hero.locationBadge}</span>
             <Link
               href="#products-spotlight"
               className="inline-flex items-center gap-1.5 font-mono hover:text-white transition-colors"
             >
-              Scroll to explore
+              {ui.hero.scrollToExplore}
               <ArrowDown className="h-3.5 w-3.5 animate-bounce motion-reduce:animate-none" aria-hidden="true" />
             </Link>
           </div>
