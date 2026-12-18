@@ -73,16 +73,17 @@ export function CartDrawer() {
 
   useEffect(() => {
     if (!cartOpen) return;
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
-    const t = setTimeout(() => closeBtnRef.current?.focus(), 60);
+    document.documentElement.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setCartOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      clearTimeout(t);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [cartOpen, setCartOpen]);
@@ -96,7 +97,7 @@ export function CartDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex justify-end bg-foreground/45 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex justify-end overflow-hidden overscroll-contain bg-foreground/50"
             onClick={(e) => {
               if (e.target === e.currentTarget) setCartOpen(false);
             }}
@@ -105,12 +106,15 @@ export function CartDrawer() {
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              onAnimationComplete={() => {
+                if (cartOpen) closeBtnRef.current?.focus({ preventScroll: true });
+              }}
               role="dialog"
               aria-modal="true"
               aria-label={isTa ? "உங்கள் ஆர்டர் கூடை" : "Your Order Bag"}
               data-lenis-prevent
-              className="relative flex h-full w-full max-w-md flex-col bg-surface-elevated shadow-2xl border-l border-border/70"
+              className="relative flex h-dvh w-full max-w-md flex-col bg-surface-elevated shadow-2xl border-l border-border/70 transform-gpu"
             >
               {/* Header */}
               <div className="flex items-center justify-between border-b border-border/60 px-6 py-4">
@@ -151,7 +155,7 @@ export function CartDrawer() {
               </div>
 
               {/* Body */}
-              <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+              <div className="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-6 py-5 space-y-5">
                 {items.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-14 text-center">
                     <span className="flex h-16 w-16 items-center justify-center rounded-full bg-muted text-muted-foreground mb-4">
@@ -269,7 +273,7 @@ export function CartDrawer() {
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder={isTa ? "உங்கள் பெயர்" : "Your Name"}
-                        className="w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                        className="w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
                       />
                       <div className="grid grid-cols-2 gap-2.5">
                         <input
@@ -278,7 +282,7 @@ export function CartDrawer() {
                           value={customerPhone}
                           onChange={(e) => setCustomerPhone(e.target.value)}
                           placeholder={isTa ? "தொலைபேசி எண்" : "Phone Number"}
-                          className="w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                          className="w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
                         />
                         <input
                           type="text"
@@ -286,7 +290,7 @@ export function CartDrawer() {
                           value={customerCity}
                           onChange={(e) => setCustomerCity(e.target.value)}
                           placeholder={isTa ? "ஊர் / PIN கோட்" : "City / PIN Code"}
-                          className="w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                          className="w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
                         />
                       </div>
                     </div>

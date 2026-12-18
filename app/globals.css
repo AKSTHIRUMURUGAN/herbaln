@@ -71,6 +71,8 @@
 @layer base {
   html {
     touch-action: manipulation;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
   [id] {
     scroll-margin-top: 5.5rem;
@@ -87,6 +89,7 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   text-rendering: optimizeLegibility;

@@ -96,7 +96,7 @@ export function InlineCallbackForm() {
             aria-describedby={errors.name ? "inline-name-error" : undefined}
             {...register("name")}
             className={cn(
-              "w-full rounded-lg border bg-surface-elevated px-3.5 py-2.5 text-sm focus:outline-2 focus:outline-ring",
+              "w-full rounded-lg border bg-surface-elevated px-3.5 py-2.5 text-base sm:text-sm focus:outline-2 focus:outline-ring",
               errors.name ? "border-destructive" : "border-input"
             )}
           />
@@ -120,7 +120,7 @@ export function InlineCallbackForm() {
             aria-describedby={errors.phone ? "inline-phone-error" : undefined}
             {...register("phone")}
             className={cn(
-              "w-full rounded-lg border bg-surface-elevated px-3.5 py-2.5 text-sm focus:outline-2 focus:outline-ring",
+              "w-full rounded-lg border bg-surface-elevated px-3.5 py-2.5 text-base sm:text-sm focus:outline-2 focus:outline-ring",
               errors.phone ? "border-destructive" : "border-input"
             )}
           />
@@ -138,7 +138,7 @@ export function InlineCallbackForm() {
           <select
             id="inline-product"
             {...register("product")}
-            className="w-full rounded-lg border border-input bg-surface-elevated px-3.5 py-2.5 text-sm focus:outline-2 focus:outline-ring"
+            className="w-full rounded-lg border border-input bg-surface-elevated px-3.5 py-2.5 text-base sm:text-sm focus:outline-2 focus:outline-ring"
           >
             {catalog.products.map((p) => (
               <option key={p.slug} value={p.name}>
@@ -155,7 +155,7 @@ export function InlineCallbackForm() {
           <select
             id="inline-time"
             {...register("preferredTime")}
-            className="w-full rounded-lg border border-input bg-surface-elevated px-3.5 py-2.5 text-sm focus:outline-2 focus:outline-ring"
+            className="w-full rounded-lg border border-input bg-surface-elevated px-3.5 py-2.5 text-base sm:text-sm focus:outline-2 focus:outline-ring"
           >
             <option value="Morning (9 AM – 12 PM)">{ui.forms.timeMorning}</option>
             <option value="Afternoon (12 PM – 3 PM)">{ui.forms.timeAfternoon}</option>

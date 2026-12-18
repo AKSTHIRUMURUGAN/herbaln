@@ -220,7 +220,7 @@ export function CallbackModal({
                       aria-describedby={errors.name ? "cb-name-error" : undefined}
                       {...register("name")}
                       className={cn(
-                        "w-full rounded-lg border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-2 focus:outline-ring",
+                        "w-full rounded-lg border bg-background px-3.5 py-2.5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-2 focus:outline-ring",
                         errors.name ? "border-destructive" : "border-input"
                       )}
                     />
@@ -247,7 +247,7 @@ export function CallbackModal({
                       aria-describedby={errors.phone ? "cb-phone-error" : undefined}
                       {...register("phone")}
                       className={cn(
-                        "w-full rounded-lg border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-2 focus:outline-ring",
+                        "w-full rounded-lg border bg-background px-3.5 py-2.5 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-2 focus:outline-ring",
                         errors.phone ? "border-destructive" : "border-input"
                       )}
                     />
@@ -269,7 +269,7 @@ export function CallbackModal({
                       <select
                         id="cb-product"
                         {...register("product")}
-                        className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-2 focus:outline-ring"
+                        className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-base sm:text-sm text-foreground focus:outline-2 focus:outline-ring"
                       >
                         {catalog.products.map((p) => (
                           <option key={p.slug} value={p.name}>
@@ -292,7 +292,7 @@ export function CallbackModal({
                       <select
                         id="cb-time"
                         {...register("preferredTime")}
-                        className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-2 focus-visible:outline-ring"
+                        className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-base sm:text-sm text-foreground focus:outline-2 focus-visible:outline-ring"
                       >
                         <option value="Morning (9 AM – 12 PM)">{ui.forms.timeMorning}</option>
                         <option value="Afternoon (12 PM – 3 PM)">{ui.forms.timeAfternoon}</option>
@@ -313,7 +313,7 @@ export function CallbackModal({
                       rows={2}
                       placeholder={ui.forms.notePlaceholder}
                       {...register("message")}
-                      className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-2 focus:outline-ring"
+                      className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-2 focus:outline-ring"
                     />
                   </div>
 

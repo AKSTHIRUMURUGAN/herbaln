@@ -39,6 +39,8 @@ const notoSansTamil = Noto_Sans_Tamil({
 });
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: "#F6F7F2",
 };
 
