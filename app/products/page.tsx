@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, Heart, MessageCircle, PhoneCall, ShoppingBag } from "lucide-react";
+import { ArrowRight, Heart, MessageCircle, PhoneCall, ShoppingBag, Volume2, VolumeX } from "lucide-react";
 import { getLocalizedCatalog } from "@/lib/data.ta";
 import { getUiCopy } from "@/lib/i18n";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -11,19 +11,6 @@ import { useCallbackModal } from "@/components/SmoothScrollProvider";
 import { formatINR, useShop } from "@/components/ShopProvider";
 import { ProductHoverImage } from "@/components/ProductHoverImage";
 import { cn } from "@/lib/utils";
-
-const HERO_BANNERS = [
-  {
-    desktop: "/assets/MAIN_BANNER_1.png",
-    mobile: "/assets/MOBILE_BANNER_1.png",
-    alt: "Natural Slim Care For You — Talk to your product expert now, Free Delivery",
-  },
-  {
-    desktop: "/assets/MAIN_BANNER_2.png",
-    mobile: "/assets/MOBILE_BANNER_2.png",
-    alt: "Thoughtfully formulated with carefully selected natural ingredients — Talk to your product expert now",
-  },
-];
 
 export default function ProductsPage() {
   const { openCallback } = useCallbackModal();
@@ -35,8 +22,10 @@ export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [addedSlug, setAddedSlug] = useState<string | null>(null);
   const [bannerIdx, setBannerIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [bannerMuted, setBannerMuted] = useState(true);
+  const bannerVideoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     setSelectedCategory("all");
@@ -68,98 +57,145 @@ export default function ProductsPage() {
 
   useEffect(() => {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setIsMobile(window.matchMedia("(max-width: 767px)").matches);
   }, []);
 
-  useEffect(() => {
-    if (paused || reducedMotion) return;
-    const timer = window.setInterval(() => {
-      setBannerIdx((prev) => (prev + 1) % HERO_BANNERS.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [paused, reducedMotion]);
+  const videoBanners = useMemo(
+    () =>
+      catalog.products.map((p) => ({
+        slug: p.slug,
+        name: p.name,
+        subtitle: p.subtitle,
+        offerBadge: p.offerBadge,
+        videoSrc: isMobile
+          ? p.heroVideoMobile ?? p.heroVideoDesktop ?? "/video_open.webm"
+          : p.heroVideoDesktop ?? p.heroVideoMobile ?? "/video_open.webm",
+        posterSrc: isMobile
+          ? p.heroVideoFirstFrameMobile ?? p.heroVideoFirstFrameDesktop ?? p.posterImage ?? "/assets/opening-first-frame.jpg"
+          : p.heroVideoFirstFrameDesktop ?? p.posterImage ?? "/assets/opening-first-frame.jpg",
+      })),
+    [catalog.products, isMobile]
+  );
 
-  const activeBanner = HERO_BANNERS[bannerIdx];
+  const activeVideoBanner = videoBanners[bannerIdx] ?? videoBanners[0];
+
+  const toggleBannerAudio = () => {
+    const nextMuted = !bannerMuted;
+    setBannerMuted(nextMuted);
+    if (bannerVideoRef.current) {
+      bannerVideoRef.current.muted = nextMuted;
+      if (!nextMuted) {
+        bannerVideoRef.current.volume = 1;
+        bannerVideoRef.current.play().catch(() => {});
+      }
+    }
+  };
 
   return (
     <div className="bg-background pb-14 sm:pb-20">
-      {/* Products Hero Banner Carousel (Desktop: MAIN_BANNER_1/2, Mobile: MOBILE_BANNER_1/2) */}
+      {/* Dual-Product Launch Video Hero Banner */}
       <section
-        aria-label="Featured Herbal N banners"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        className="relative w-full border-b border-border bg-[#F2E07B]/35"
+        aria-label="Featured Herbal N product videos"
+        className="relative w-full overflow-hidden border-b border-border bg-[#111A14] min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] flex items-end"
       >
-        <div className="relative mx-auto max-w-7xl overflow-hidden">
+        {/* Background Video */}
+        <div className="absolute inset-0 z-0">
+          {reducedMotion ? (
+            <Image
+              src={activeVideoBanner.posterSrc}
+              alt={activeVideoBanner.name}
+              fill
+              sizes="100vw"
+              className="object-cover"
+              priority
+            />
+          ) : (
+            <video
+              key={`${activeVideoBanner.slug}-${activeVideoBanner.videoSrc}`}
+              ref={bannerVideoRef}
+              src={activeVideoBanner.videoSrc}
+              poster={activeVideoBanner.posterSrc}
+              autoPlay
+              muted={bannerMuted}
+              playsInline
+              preload="auto"
+              onEnded={() => setBannerIdx((prev) => (prev + 1) % videoBanners.length)}
+              className="h-full w-full object-cover"
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111A14]/88 via-[#111A14]/45 to-[#111A14]/20" />
+        </div>
+
+        {/* Audio Toggle */}
+        {!reducedMotion && (
           <button
             type="button"
-            onClick={() => openCallback()}
-            aria-label={activeBanner.alt}
-            className="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
+            onClick={toggleBannerAudio}
+            aria-pressed={!bannerMuted}
+            aria-label={bannerMuted ? "Play video audio" : "Mute video audio"}
+            className="absolute right-4 top-4 sm:right-8 sm:top-6 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#111A14]/65 backdrop-blur-md px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#111A14]/90 transition-colors"
           >
-            {/* Desktop Landscape Banner */}
-            <div className="hidden md:block">
-              <Image
-                src={activeBanner.desktop}
-                alt={activeBanner.alt}
-                width={1920}
-                height={600}
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                className="w-full h-auto object-cover"
-                priority
-              />
+            {bannerMuted ? (
+              <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Volume2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            )}
+            <span>
+              {bannerMuted
+                ? isTa
+                  ? "ஒலி இயக்கு"
+                  : "Sound On"
+                : isTa
+                ? "ஒலி நிறுத்து"
+                : "Mute"}
+            </span>
+          </button>
+        )}
+
+        {/* Foreground Banner Copy & 2-Product Switcher */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-8 sm:py-12 lg:px-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-2.5 max-w-xl text-white">
+            {activeVideoBanner.offerBadge && (
+              <span className="inline-flex rounded-full bg-white/15 backdrop-blur-xs border border-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                {activeVideoBanner.offerBadge}
+              </span>
+            )}
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight">
+              {activeVideoBanner.name}
+            </h2>
+            <p className="text-sm sm:text-base text-white/85">{activeVideoBanner.subtitle}</p>
+            <div className="pt-1 flex flex-wrap gap-3">
+              <Link
+                href={`/products/${activeVideoBanner.slug}`}
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-primary shadow-sm hover:bg-white/95 transition-colors"
+              >
+                {ui.productsPage.exploreProduct}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
+          </div>
 
-            {/* Mobile Portrait Banner */}
-            <div className="md:hidden">
-              <Image
-                src={activeBanner.mobile}
-                alt={activeBanner.alt}
-                width={800}
-                height={1000}
-                sizes="100vw"
-                className="w-full h-auto object-cover"
-                priority
-              />
-            </div>
-          </button>
-
-          {/* Previous / Next Controls */}
-          <button
-            type="button"
-            onClick={() =>
-              setBannerIdx((prev) => (prev - 1 + HERO_BANNERS.length) % HERO_BANNERS.length)
-            }
-            aria-label="Previous banner"
-            className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/80 bg-background/85 text-foreground shadow-sm backdrop-blur-xs transition-colors hover:bg-background"
+          <div
+            role="tablist"
+            aria-label={isTa ? "தயாரிப்பு வீடியோ தேர்வு" : "Switch product video"}
+            className="flex flex-wrap gap-2"
           >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setBannerIdx((prev) => (prev + 1) % HERO_BANNERS.length)}
-            aria-label="Next banner"
-            className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/80 bg-background/85 text-foreground shadow-sm backdrop-blur-xs transition-colors hover:bg-background"
-          >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-
-          {/* Slide Dots */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full border border-border/80 bg-background/85 px-3 py-1.5 backdrop-blur-xs">
-            {HERO_BANNERS.map((banner, idx) => (
+            {videoBanners.map((item, idx) => (
               <button
-                key={banner.desktop}
+                key={item.slug}
                 type="button"
+                role="tab"
+                aria-selected={bannerIdx === idx}
                 onClick={() => setBannerIdx(idx)}
-                aria-label={`Show banner ${idx + 1}`}
-                aria-current={bannerIdx === idx ? "true" : undefined}
                 className={cn(
-                  "h-1.5 rounded-full transition-[width,background-color]",
+                  "rounded-full px-4 py-2 text-xs font-semibold transition-all backdrop-blur-xs border",
                   bannerIdx === idx
-                    ? "w-5 bg-primary"
-                    : "w-1.5 bg-muted-foreground/45 hover:bg-muted-foreground"
+                    ? "bg-white text-primary border-white shadow-sm"
+                    : "bg-[#111A14]/55 text-white/85 border-white/25 hover:bg-[#111A14]/80"
                 )}
-              />
+              >
+                {item.name}
+              </button>
             ))}
           </div>
         </div>

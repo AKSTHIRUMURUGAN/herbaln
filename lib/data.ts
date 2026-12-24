@@ -290,6 +290,12 @@ export const PRODUCTS: ProductSpec[] = [
     ],
     transparentImage: "/assets/nsc.png",
     routineVideo: "/wd.webm",
+    heroVideoDesktop: "/video_open.webm",
+    heroVideoMobile: "/video_open.webm",
+    heroVideoFirstFrameDesktop: "/assets/opening-first-frame.jpg",
+    heroVideoLastFrameDesktop: "/assets/opening-last-frame.jpg",
+    heroVideoFirstFrameMobile: "/assets/opening-first-frame.jpg",
+    heroVideoLastFrameMobile: "/assets/opening-last-frame.jpg",
     accentTone: "eucalyptus",
   },
   {

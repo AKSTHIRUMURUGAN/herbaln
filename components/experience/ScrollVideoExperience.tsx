@@ -4,9 +4,10 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowDown, ArrowRight, Languages, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, Languages, ShieldCheck, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { getUiCopy } from "@/lib/i18n";
+import { startVideoWithAutoAudio } from "@/lib/videoAudio";
 import { cn } from "@/lib/utils";
 
 // Tracks within the SPA session so the opening video plays on initial site open,
@@ -15,11 +16,11 @@ let hasShownOpeningVideo = false;
 
 export function ScrollVideoExperience({
   desktopWebmSrc = "/video_open.webm",
-  mobileWebmSrc = "/video_open_phone.webm",
+  mobileWebmSrc = "/video_open.webm",
   desktopFirstFrame = "/assets/opening-first-frame.jpg",
   desktopLastFrame = "/assets/opening-last-frame.jpg",
-  mobileFirstFrame = "/assets/opening-phone-first-frame.jpg",
-  mobileLastFrame = "/assets/opening-phone-last-frame.jpg",
+  mobileFirstFrame = "/assets/opening-first-frame.jpg",
+  mobileLastFrame = "/assets/opening-last-frame.jpg",
 }: {
   desktopWebmSrc?: string;
   mobileWebmSrc?: string;
@@ -32,6 +33,7 @@ export function ScrollVideoExperience({
   const ui = getUiCopy(lang);
 
   const videoRef = useRef<HTMLVideoElement>(null);
+  const cleanupAudioRef = useRef<(() => void) | null>(null);
   const [docked, setDocked] = useState(() => hasShownOpeningVideo);
   const showLanguagePrompt = docked && hydrated && !hasChosenLanguage;
   const [isMobile, setIsMobile] = useState(false);
@@ -39,6 +41,7 @@ export function ScrollVideoExperience({
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -122,6 +125,25 @@ export function ScrollVideoExperience({
     setDocked(true);
   };
 
+  const toggleAudio = () => {
+    cleanupAudioRef.current?.();
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted;
+      if (!nextMuted) {
+        videoRef.current.volume = 1;
+        videoRef.current.play().catch(() => {});
+      }
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      cleanupAudioRef.current?.();
+    };
+  }, []);
+
   const firstFrameSrc = isMobile ? mobileFirstFrame : desktopFirstFrame;
   const lastFrameSrc = isMobile ? mobileLastFrame : desktopLastFrame;
 
@@ -153,8 +175,7 @@ export function ScrollVideoExperience({
           <video
             key={activeWebmSrc}
             ref={videoRef}
-            autoPlay
-            muted
+            muted={isMuted}
             playsInline
             preload="auto"
             poster={firstFrameSrc}
@@ -164,7 +185,8 @@ export function ScrollVideoExperience({
             }}
             onCanPlay={() => {
               if (videoRef.current && videoRef.current.paused && !docked) {
-                videoRef.current.play().catch(() => {});
+                cleanupAudioRef.current?.();
+                cleanupAudioRef.current = startVideoWithAutoAudio(videoRef.current, setIsMuted);
               }
             }}
             onEnded={lockLastFrameAndDock}
@@ -183,13 +205,37 @@ export function ScrollVideoExperience({
         )}
 
         {!docked && (
-          <button
-            type="button"
-            onClick={lockLastFrameAndDock}
-            className="absolute bottom-6 right-6 z-10 rounded-full border border-white/25 bg-[#111A14]/65 backdrop-blur-md px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#111A14]/90"
-          >
-            {ui.hero.skipToHero}
-          </button>
+          <div className="absolute bottom-6 right-6 z-10 flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={toggleAudio}
+              aria-pressed={!isMuted}
+              aria-label={isMuted ? "Play video audio" : "Mute video audio"}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#111A14]/65 backdrop-blur-md px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#111A14]/90"
+            >
+              {isMuted ? (
+                <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Volume2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              )}
+              <span>
+                {isMuted
+                  ? lang === "ta"
+                    ? "ஒலி இயக்கு"
+                    : "Sound On"
+                  : lang === "ta"
+                  ? "ஒலி நிறுத்து"
+                  : "Mute"}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={lockLastFrameAndDock}
+              className="rounded-full border border-white/25 bg-[#111A14]/65 backdrop-blur-md px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#111A14]/90"
+            >
+              {ui.hero.skipToHero}
+            </button>
+          </div>
         )}
       </motion.div>
 
@@ -300,7 +346,7 @@ export function ScrollVideoExperience({
           <div className="flex items-center justify-between gap-4 text-xs text-white/80 lg:flex-col lg:items-end">
             <span>{ui.hero.locationBadge}</span>
             <Link
-              href="#products-spotlight"
+              href="#inside-the-blend"
               className="inline-flex items-center gap-1.5 font-mono hover:text-white transition-colors"
             >
               {ui.hero.scrollToExplore}

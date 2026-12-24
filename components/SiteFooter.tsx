@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { BRAND } from "@/lib/data";
@@ -14,47 +14,9 @@ export function SiteFooter() {
   const { lang } = useLanguage();
   const ui = getUiCopy(lang);
   const catalog = getLocalizedCatalog(lang);
-  const [isMobile, setIsMobile] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    setIsMobile(window.matchMedia("(max-width: 767px)").matches);
-  }, []);
-
-  const videoSrc = isMobile ? "/clean_oil_potrait.webm" : "/clean_oil_landscape.webm";
-  const fallbackImg = isMobile
-    ? "/assets/oil-portrait-last-frame.jpg"
-    : "/assets/oil-landscape-last-frame.jpg";
 
   return (
     <footer className="relative overflow-hidden border-t border-border bg-[#111A14] text-white">
-      {/* Background Oil Video */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        {reducedMotion ? (
-          <Image
-            src={fallbackImg}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        ) : (
-          <video
-            key={videoSrc}
-            src={videoSrc}
-            poster={fallbackImg}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className="h-full w-full object-cover object-center"
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#111A14]/75 via-[#111A14]/82 to-[#111A14]/92" />
-      </div>
-
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-12 lg:px-12 lg:py-20">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5 space-y-4">

@@ -610,11 +610,43 @@ export function IngredientStory({
                   );
                 })}
               </ul>
+
+              {activeProduct && (
+                <div className="pt-2 flex flex-wrap items-center gap-3 border-t border-border/70">
+                  <Link
+                    href={`/products/${activeProduct.slug}`}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+                  >
+                    {ui.ingredientStory.viewFullDetails}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
         </div>
       </div>
+
+      {activeProduct && (
+        <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-elevated p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="space-y-0.5">
+            <p className="font-serif text-lg sm:text-xl font-medium text-foreground">
+              {activeProduct.name}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {activeProduct.subtitle} · {activeProduct.netQuantity} · ₹{activeProduct.price.toLocaleString("en-IN")}
+            </p>
+          </div>
+          <Link
+            href={`/products/${activeProduct.slug}`}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-xs transition-transform hover:-translate-y-0.5"
+          >
+            {ui.ingredientStory.viewFullDetails}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      )}
 
       <p className="text-xs leading-relaxed text-muted-foreground max-w-3xl">{note}</p>
     </div>
