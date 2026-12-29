@@ -4,20 +4,17 @@ const UI_EN = {
   nav: {
     products: "Products",
     about: "Our Story",
-    labReports: "Quality & Reports",
+    labReports: "Certifications and Reports",
     contact: "Contact",
     requestCall: "Request a Call",
     skipToContent: "Skip to main content",
   },
   hero: {
-    headline: "Not a Magic Remedy. A Journey Rooted in Ayurveda.",
+    headline: "Not a Magic Remedy. Rooted in Ayurveda.",
     paragraphs: [
-      "Wellness cannot be achieved overnight, and we believe in being honest about that.",
-      "Natural Slim Care is not a magic solution that promises instant results. It is an Ayurvedic herbal formulation inspired by India's rich heritage of traditional wellness practices, developed with a focus on supporting digestive health, gut wellness and regular bowel movements.",
-      "We believe in the wisdom of traditional herbs, the importance of consistency and the role of a balanced lifestyle in maintaining overall well-being.",
+      "Inspired by ancient Ayurvedic wisdom, Natural Slim Care supports digestive wellness, gut health and bowel regularity.",
     ],
-    closingLine:
-      "No overnight promises. No shortcuts. Just a thoughtful approach to traditional wellness",
+    closingLine: "No overnight promises. Just traditional wellness.",
     scrollToExplore: "Scroll to explore",
     skipToHero: "Skip to Hero →",
     langPromptTitle: "Choose your preferred language",
@@ -45,7 +42,7 @@ const UI_EN = {
     whyHerbalnSub:
       "We believe choosing a wellness product should be an informed decision, never a rushed one. That's why our approach focuses on transparency, personal guidance and honest communication. We want you to understand what you're choosing before making any commitment.",
     whyHerbalnClosing: "Herbal N – Because Your Trust Matters More Than a Transaction.",
-    qualityReportsBtn: "Quality & Lab Reports",
+    qualityReportsBtn: "Certifications and Reports",
     checklistHeader: "Herbal N · Our Customer Commitment",
     humanEyebrow: "Questions? We're Here to Help.",
     humanTitle: "Let's Understand Your Needs Before You Decide.",
@@ -291,12 +288,54 @@ const UI_EN = {
       "We continue to work towards improving our products and services while staying connected to the traditional knowledge that inspires our brand.",
     taglineBox: "Herbal N — Traditional Wisdom. Thoughtful Formulations. Everyday Wellness.",
     exploreProducts: "Explore Products",
-    qualityReports: "Quality & Lab Reports",
+    qualityReports: "Certifications and Reports",
   },
   labReportsPage: {
     eyebrow: "Quality & Transparency",
-    title: "Quality & Lab Reports",
-    sub: "We distinguish clearly between facility standards, declared label ingredients, and batch-level test reports. We never publish placeholder or fabricated certificates.",
+    title: "Certifications and Reports",
+    sub: "We believe customers deserve to know more about the business behind our products, our manufacturing partnerships and the quality standards we follow. We are committed to transparency and responsible business practices.",
+    documentsTitle: "Our Business & Manufacturing Documents",
+    documents: [
+      {
+        title: "01. MSME / Udyam Registration",
+        description:
+          "Proof of business registration under the Ministry of Micro, Small and Medium Enterprises.",
+        meta: ["Registered Entity: Optimus Leap"],
+      },
+      {
+        title: "02. GST Registration Certificate",
+        description:
+          "Business GST registration details establishing the legal tax identity of our business.",
+        meta: ["Registered Entity: Optimus Leap"],
+      },
+      {
+        title: "03. AYUSH Manufacturing Licence",
+        description:
+          "Manufacturing licence issued to our manufacturing partner for the applicable Ayurvedic products.",
+        meta: ["Manufacturing Partner: Shree Herbal – Coonoor, Tamil Nadu"],
+      },
+      {
+        title: "04. GMP Certificate",
+        description:
+          "Good Manufacturing Practices certification relating to the manufacturing facility and applicable manufacturing standards.",
+        meta: ["Manufacturing Partner: Shree Herbal – Coonoor, Tamil Nadu"],
+      },
+      {
+        title: "05. Product Laboratory Reports",
+        description:
+          "Relevant laboratory test reports providing information about the quality and safety parameters evaluated for our products.",
+        meta: ["Category: Product-specific testing and reports"],
+      },
+      {
+        title: "06. Brand & Sales Authorisation Letter",
+        description:
+          "Authorisation documentation establishing the business relationship between Shree Herbal and Optimus Leap, including the permitted rights to market and sell the authorised products under the Herbal N brand.",
+        meta: [
+          "Authorised Business: Optimus Leap",
+          "Manufacturing Partner: Shree Herbal – Coonoor, Tamil Nadu",
+        ],
+      },
+    ],
     statusSectionTitle: "Product Documentation Status",
     statusLabel: "Status:",
     statusValue: "Batch PDF report not yet published online",
@@ -337,20 +376,17 @@ const UI_TA = {
   nav: {
     products: "தயாரிப்புகள்",
     about: "எங்கள் கதை",
-    labReports: "தரம் & அறிக்கைகள்",
+    labReports: "Certifications and Reports",
     contact: "தொடர்பு",
     requestCall: "அழைப்பைக் கோருங்கள்",
     skipToContent: "முதன்மை உள்ளடக்கத்திற்குச் செல்லவும்",
   },
   hero: {
-    headline: "Not a Magic Remedy. A Journey Rooted in Ayurveda.",
+    headline: "Not a Magic Remedy. Rooted in Ayurveda.",
     paragraphs: [
-      "Wellness cannot be achieved overnight, and we believe in being honest about that.",
-      "Natural Slim Care is not a magic solution that promises instant results. It is an Ayurvedic herbal formulation inspired by India's rich heritage of traditional wellness practices, developed with a focus on supporting digestive health, gut wellness and regular bowel movements.",
-      "We believe in the wisdom of traditional herbs, the importance of consistency and the role of a balanced lifestyle in maintaining overall well-being.",
+      "Inspired by ancient Ayurvedic wisdom, Natural Slim Care supports digestive wellness, gut health and bowel regularity.",
     ],
-    closingLine:
-      "No overnight promises. No shortcuts. Just a thoughtful approach to traditional wellness",
+    closingLine: "No overnight promises. Just traditional wellness.",
     scrollToExplore: "மேலும் அறிய ஸ்க்ரோல் செய்யவும்",
     skipToHero: "நேரடியாகச் செல்ல →",
     langPromptTitle: "உங்கள் விருப்ப மொழியைத் தேர்ந்தெடுக்கவும்",
@@ -378,7 +414,7 @@ const UI_TA = {
     whyHerbalnSub:
       "We believe choosing a wellness product should be an informed decision, never a rushed one. That's why our approach focuses on transparency, personal guidance and honest communication. We want you to understand what you're choosing before making any commitment.",
     whyHerbalnClosing: "Herbal N – Because Your Trust Matters More Than a Transaction.",
-    qualityReportsBtn: "தரம் & ஆய்வக அறிக்கைகள்",
+    qualityReportsBtn: "Certifications and Reports",
     checklistHeader: "Herbal N · Our Customer Commitment",
     humanEyebrow: "Questions? We're Here to Help.",
     humanTitle: "Let's Understand Your Needs Before You Decide.",
@@ -624,12 +660,54 @@ const UI_TA = {
       "We continue to work towards improving our products and services while staying connected to the traditional knowledge that inspires our brand.",
     taglineBox: "Herbal N — Traditional Wisdom. Thoughtful Formulations. Everyday Wellness.",
     exploreProducts: "Explore Products",
-    qualityReports: "Quality & Lab Reports",
+    qualityReports: "Certifications and Reports",
   },
   labReportsPage: {
-    eyebrow: "தரம் & வெளிப்படைத்தன்மை",
-    title: "தரம் & ஆய்வக அறிக்கைகள்",
-    sub: "ஆலைத் தரநிலைகள், லேபிள் உட்பொருட்கள் மற்றும் தொகுதி (Batch) சோதனை அறிக்கைகளுக்கு இடையேயான வேறுபாட்டை நாங்கள் தெளிவாகக் காட்டுகிறோம். போலிச் சான்றிதழ்களை ஒருபோதும் வெளியிடுவதில்லை.",
+    eyebrow: "Quality & Transparency",
+    title: "Certifications and Reports",
+    sub: "We believe customers deserve to know more about the business behind our products, our manufacturing partnerships and the quality standards we follow. We are committed to transparency and responsible business practices.",
+    documentsTitle: "Our Business & Manufacturing Documents",
+    documents: [
+      {
+        title: "01. MSME / Udyam Registration",
+        description:
+          "Proof of business registration under the Ministry of Micro, Small and Medium Enterprises.",
+        meta: ["Registered Entity: Optimus Leap"],
+      },
+      {
+        title: "02. GST Registration Certificate",
+        description:
+          "Business GST registration details establishing the legal tax identity of our business.",
+        meta: ["Registered Entity: Optimus Leap"],
+      },
+      {
+        title: "03. AYUSH Manufacturing Licence",
+        description:
+          "Manufacturing licence issued to our manufacturing partner for the applicable Ayurvedic products.",
+        meta: ["Manufacturing Partner: Shree Herbal – Coonoor, Tamil Nadu"],
+      },
+      {
+        title: "04. GMP Certificate",
+        description:
+          "Good Manufacturing Practices certification relating to the manufacturing facility and applicable manufacturing standards.",
+        meta: ["Manufacturing Partner: Shree Herbal – Coonoor, Tamil Nadu"],
+      },
+      {
+        title: "05. Product Laboratory Reports",
+        description:
+          "Relevant laboratory test reports providing information about the quality and safety parameters evaluated for our products.",
+        meta: ["Category: Product-specific testing and reports"],
+      },
+      {
+        title: "06. Brand & Sales Authorisation Letter",
+        description:
+          "Authorisation documentation establishing the business relationship between Shree Herbal and Optimus Leap, including the permitted rights to market and sell the authorised products under the Herbal N brand.",
+        meta: [
+          "Authorised Business: Optimus Leap",
+          "Manufacturing Partner: Shree Herbal – Coonoor, Tamil Nadu",
+        ],
+      },
+    ],
     statusSectionTitle: "தயாரிப்பு ஆவண நிலை",
     statusLabel: "நிலை:",
     statusValue: "தொகுதி PDF அறிக்கை இன்னும் ஆன்லைனில் வெளியிடப்படவில்லை",

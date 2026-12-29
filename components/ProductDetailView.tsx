@@ -5,9 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   AlertTriangle,
+  BookOpen,
   Check,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   Heart,
   MessageCircle,
   Minus,
@@ -511,39 +513,6 @@ export function ProductDetailView({ product: initialProduct }: { product: Produc
             </div>
           </div>
 
-          {/* Why Choose (when provided) */}
-          {product.whyChoose && (
-            <div className="space-y-6">
-              <div className="space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                  Formulation Highlights
-                </p>
-                <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground">
-                  {ui.productDetail.whyChooseTitle} {product.name}
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {product.whyChoose.map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-xl border border-border bg-background p-6 space-y-2"
-                  >
-                    <div className="flex items-center gap-2 text-primary">
-                      <Check className="h-4 w-4 shrink-0 text-leaf" />
-                      <h3 className="font-serif text-lg font-medium text-foreground">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* Product Information & Daily Routine Note */}
           {(product.productInfo || product.dailyRoutineNote) && (
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -651,6 +620,35 @@ export function ProductDetailView({ product: initialProduct }: { product: Produc
               ))}
             </ul>
           </div>
+
+          {product.researchReferences && product.researchReferences.length > 0 && (
+            <div className="rounded-2xl border border-border bg-background p-6 sm:p-8 space-y-4">
+              <div className="flex items-center gap-2.5 text-primary">
+                <BookOpen className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <h3 className="font-serif text-xl font-medium text-foreground">
+                  Scientific Research References
+                </h3>
+              </div>
+              <ul className="space-y-2.5 text-sm">
+                {product.researchReferences.map((url, idx) => (
+                  <li key={url} className="flex items-start gap-2.5">
+                    <span className="mt-0.5 font-mono text-xs font-semibold text-accent-text tabular-nums">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-start gap-1.5 text-primary hover:underline underline-offset-4 break-all"
+                    >
+                      <span>{url}</span>
+                      <ExternalLink className="mt-1 h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 

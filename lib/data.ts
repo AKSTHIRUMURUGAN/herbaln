@@ -52,6 +52,7 @@ export interface ProductSpec {
   dailyRoutineNote?: string[];
   shippingHighlights?: string[];
   returnsNote?: string;
+  researchReferences?: string[];
   accentTone: "eucalyptus" | "ochre";
 }
 
@@ -284,6 +285,14 @@ export const PRODUCTS: ProductSpec[] = [
     ],
     returnsNote:
       "Customers are advised to review our Refund and Return Policy before placing an order to understand eligibility, timelines, and conditions.",
+    researchReferences: [
+      "https://www.oajr.org/journals/phcogres/14/1/5",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527236/",
+      "https://pubmed.ncbi.nlm.nih.gov/38261398/",
+      "https://pubmed.ncbi.nlm.nih.gov/28647509/",
+      "https://pubmed.ncbi.nlm.nih.gov/41317577/",
+      "https://www.mdpi.com/2076-3417/9/20/4270",
+    ],
     storageAndPrecautions: [
       "Store in a cool, dry place away from direct sunlight. Keep the container tightly closed after every use.",
       "Follow only the recommended serving instructions on the product label.",
@@ -613,6 +622,56 @@ export const CUSTOMER_STORIES = [
     src: "/assets/story-5.jpg",
     alt: "Customer before-and-after photo shared on Herbal N social",
     caption: "Customer-shared routine update",
+  },
+  {
+    src: "/assets/testimonial/t1.png",
+    alt: "Customer testimonial shared with Herbal N (1)",
+    caption: "Customer-shared Herbal N testimonial",
+  },
+  {
+    src: "/assets/testimonial/t2.png",
+    alt: "Customer testimonial shared with Herbal N (2)",
+    caption: "Customer-shared Herbal N testimonial",
+  },
+  {
+    src: "/assets/testimonial/t3.png",
+    alt: "Customer testimonial shared with Herbal N (3)",
+    caption: "Customer-shared Herbal N testimonial",
+  },
+  {
+    src: "/assets/testimonial/t4.png",
+    alt: "Customer testimonial shared with Herbal N (4)",
+    caption: "Customer-shared Herbal N testimonial",
+  },
+  {
+    src: "/assets/testimonial/t5.png",
+    alt: "Customer testimonial shared with Herbal N (5)",
+    caption: "Customer-shared Herbal N testimonial",
+  },
+  {
+    src: "/assets/testimonial/t6.png",
+    alt: "Customer testimonial shared with Herbal N (6)",
+    caption: "Customer-shared Herbal N testimonial",
+  },
+  {
+    src: "/assets/testimonial/t7.png",
+    alt: "Customer testimonial shared with Herbal N (7)",
+    caption: "Customer-shared Herbal N testimonial",
+  },
+  {
+    src: "/assets/testimonial/t8.png",
+    alt: "Customer testimonial shared with Herbal N (8)",
+    caption: "Customer-shared Herbal N testimonial",
+  },
+  {
+    src: "/assets/testimonial/t9.png",
+    alt: "Customer testimonial shared with Herbal N (9)",
+    caption: "Customer-shared Herbal N testimonial",
+  },
+  {
+    src: "/assets/testimonial/t10.png",
+    alt: "Customer testimonial shared with Herbal N (10)",
+    caption: "Customer-shared Herbal N testimonial",
   },
 ] as const;
 

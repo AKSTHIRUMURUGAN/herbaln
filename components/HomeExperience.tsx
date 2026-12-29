@@ -466,8 +466,8 @@ export function HomeExperience() {
         className="border-b border-border bg-surface/60 py-14 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-2 max-w-2xl">
+          <div className="w-full space-y-3">
+            <div className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
                 {ui.home.storiesEyebrow}
               </p>
@@ -475,7 +475,7 @@ export function HomeExperience() {
                 {ui.home.storiesTitle}
               </h2>
             </div>
-            <div className="max-w-md space-y-2 text-xs leading-relaxed text-muted-foreground">
+            <div className="space-y-1.5 text-sm leading-relaxed text-muted-foreground">
               <p>{ui.home.storiesNote}</p>
               <p>{ui.home.storiesNote2}</p>
             </div>
@@ -501,6 +501,7 @@ export function HomeExperience() {
                         alt={story.alt}
                         fill
                         sizes="256px"
+                        loading={idx < CUSTOMER_STORIES.length ? "eager" : "lazy"}
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <span className="absolute right-2.5 bottom-2.5 flex items-center gap-1 rounded-full bg-foreground/75 px-2.5 py-1 text-[10px] font-semibold text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity backdrop-blur-xs">

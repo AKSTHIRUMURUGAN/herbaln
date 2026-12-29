@@ -245,14 +245,14 @@ export function ScrollVideoExperience({
         initial={false}
         animate={{ opacity: docked ? 1 : 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#111A14]/88 via-[#111A14]/60 to-[#111A14]/15"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#111A14]/85 via-[#111A14]/50 to-[#111A14]/10"
       />
       <motion.div
         aria-hidden="true"
         initial={false}
         animate={{ opacity: docked ? 1 : 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#111A14]/65 via-transparent to-transparent"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#111A14]/72 via-transparent to-transparent"
       />
 
       {/* Post-Video Language Selector (appears once right after video docks if not yet chosen) */}
@@ -308,11 +308,11 @@ export function ScrollVideoExperience({
         initial={false}
         animate={docked ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 0.75, delay: docked ? 0.15 : 0, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 mx-auto flex h-full max-w-7xl flex-col justify-center lg:justify-end px-6 py-8 sm:py-10 lg:px-12 lg:py-12"
+        className="relative z-20 flex h-full w-full flex-col justify-end px-6 py-8 sm:px-10 sm:py-12 lg:px-16 lg:py-14"
       >
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-xl space-y-3.5">
-            <h1 className="font-serif text-2xl leading-[1.15] tracking-[-0.02em] text-white sm:text-3xl lg:text-[2.35rem]">
+        <div className="w-full space-y-6">
+          <div className="max-w-xl lg:max-w-[50%] space-y-4">
+            <h1 className="font-serif text-3xl leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.5rem] xl:text-[4rem]">
               {ui.hero.headline}
             </h1>
 
@@ -320,22 +320,21 @@ export function ScrollVideoExperience({
               {ui.hero.paragraphs.map((paragraph, idx) => (
                 <p
                   key={idx}
-                  className="text-[13px] leading-relaxed text-white/88 sm:text-sm lg:text-[0.9375rem]"
+                  className="text-sm leading-relaxed text-white/85 sm:text-base"
                 >
                   {paragraph}
                 </p>
               ))}
             </div>
-
-            <p className="border-t border-white/20 pt-2.5 text-xs font-medium text-white sm:text-sm">
-              {ui.hero.closingLine}
-            </p>
           </div>
 
-          <div className="flex items-center justify-end gap-4 text-xs text-white/80 lg:pr-16">
+          <div className="flex w-full flex-col gap-3 border-t border-white/20 pt-3.5 sm:flex-row sm:items-center sm:justify-between lg:pr-16">
+            <p className="text-xs font-medium tracking-[0.01em] text-white/95 sm:text-[13px]">
+              {ui.hero.closingLine}
+            </p>
             <Link
               href="#inside-the-blend"
-              className="inline-flex items-center gap-1.5 font-mono hover:text-white transition-colors"
+              className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-white/80 transition-colors hover:text-white"
             >
               {ui.hero.scrollToExplore}
               <ArrowDown className="h-3.5 w-3.5 animate-bounce motion-reduce:animate-none" aria-hidden="true" />

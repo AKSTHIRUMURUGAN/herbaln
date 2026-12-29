@@ -16,7 +16,7 @@ export default function LabReportsPage() {
   return (
     <div className="bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-12 space-y-12">
-        <header className="space-y-4 max-w-2xl">
+        <header className="space-y-4 w-full">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
             {ui.labReportsPage.eyebrow}
           </p>
@@ -27,6 +27,39 @@ export default function LabReportsPage() {
             {ui.labReportsPage.sub}
           </p>
         </header>
+
+        <section className="space-y-6">
+          <h2 className="font-serif text-2xl font-medium text-foreground">
+            {ui.labReportsPage.documentsTitle}
+          </h2>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {ui.labReportsPage.documents.map((doc) => (
+              <div
+                key={doc.title}
+                className="flex flex-col justify-between rounded-2xl border border-border bg-surface-elevated p-6 space-y-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="font-serif text-lg sm:text-xl font-medium text-foreground">
+                      {doc.title}
+                    </h3>
+                    <FileText className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {doc.description}
+                  </p>
+                </div>
+
+                <div className="space-y-1 border-t border-border pt-3 text-xs font-medium text-foreground/85">
+                  {doc.meta.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <div className="overflow-hidden rounded-2xl border border-border bg-surface-elevated shadow-sm">
           <Image
