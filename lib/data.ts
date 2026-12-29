@@ -11,6 +11,7 @@ export interface IngredientItem {
   botanicalName: string;
   quantity: string;
   role: string;
+  benefitsLabel?: string;
   image: string;
   benefits: IngredientBenefit[];
 }
@@ -27,6 +28,7 @@ export interface ProductSpec {
   netQuantity: string;
   origin: string;
   shortDescription: string;
+  whatItIsTitle?: string;
   whatItIs: string[];
   whatItIsNot: string[];
   ingredients: IngredientItem[];
@@ -67,6 +69,7 @@ export const BRAND = {
   facebookUrl: "https://www.facebook.com/herbalnofficial",
   email: "Herbalnproducts@gmail.com",
   address: "Optimus Leap, 38/47, Perumal Koil Street, Kallikuppam, Ambattur, Chennai – 600063, Tamil Nadu, India",
+  manufacturingPartner: "Shree Herbal, Coonoor, Tamil Nadu, India.",
   manufacturingLocation: "Coonoor, Tamil Nadu, India",
   hours: "Monday - Saturday : 9am - 5pm (Sunday: Holiday)",
   paymentMode: "Cash on Delivery (COD) only — confirmed after pre-order product explanation call.",
@@ -76,7 +79,7 @@ export const PRODUCTS: ProductSpec[] = [
   {
     slug: "naturalslimcare",
     name: "Natural Slim Care",
-    subtitle: "Traditional Herbal Wellness Powder",
+    subtitle: "Traditional Ayurvedic Herbal Formulation",
     category: "Weight & Digestion",
     price: 825,
     mrp: 999,
@@ -85,11 +88,13 @@ export const PRODUCTS: ProductSpec[] = [
     netQuantity: "100 g",
     origin: "Manufactured & packed in Tamil Nadu",
     shortDescription:
-      "Natural Slim Care is a traditionally formulated herbal wellness powder made with a carefully selected blend of herbal ingredients. Created for those who prefer a simple, traditional approach to everyday wellness, it can be conveniently incorporated into your regular wellness routine and balanced lifestyle.",
+      "Rooted in India's rich Ayurvedic heritage, Natural Slim Care is a thoughtfully formulated herbal powder featuring eight traditionally valued ingredients. Inspired by traditional approaches to digestive wellness, the formulation is designed to support healthy digestion, gut wellness and regular bowel movements as part of a balanced lifestyle.",
+    whatItIsTitle: "What makes it distinctive",
     whatItIs: [
-      "A traditional 100 g herbal wellness powder with eight declared ingredients.",
-      "Intended for adults who prefer a traditional herbal routine alongside a balanced diet and active lifestyle.",
-      "Prepared by mixing 2 level teaspoons in lukewarm water.",
+      "Eight Traditional Ingredients: A carefully selected blend inspired by traditional Ayurvedic knowledge.",
+      "Digestive Wellness: Formulated with a focus on supporting healthy digestion and gut wellness.",
+      "Everyday Herbal Routine: Designed to complement a balanced diet and healthy lifestyle.",
+      "Simple Preparation: Conveniently prepared by mixing the recommended serving with lukewarm water.",
     ],
     whatItIsNot: [
       "Not an instant or overnight weight-loss solution or magic cure.",
@@ -102,12 +107,13 @@ export const PRODUCTS: ProductSpec[] = [
         dualName: "கடுக்காய் · Kadukkai",
         botanicalName: "Terminalia chebula",
         quantity: "25 g",
-        role: "Traditional botanical fruit widely referenced in classical South Indian wellness formulations.",
+        role: "The Timeless Ayurvedic Herb for Digestive Wellness",
+        benefitsLabel: "Traditional Herbal Benefits",
         image: "/assets/ingredients/kadukkai.jpg",
         benefits: [
-          { label: "Supports natural digestion and gut regularity", icon: "leaf" },
-          { label: "Traditionally used for gentle internal cleansing", icon: "sprout" },
-          { label: "Helps maintain everyday digestive balance", icon: "shield" },
+          { label: "Traditionally valued for supporting healthy digestion.", icon: "leaf" },
+          { label: "Known in Ayurveda for supporting regular bowel movements.", icon: "sprout" },
+          { label: "Traditionally used to support gut health and digestive balance", icon: "shield" },
         ],
       },
       {
@@ -115,12 +121,13 @@ export const PRODUCTS: ProductSpec[] = [
         dualName: "முடக்கத்தான் · Mudakathan",
         botanicalName: "Cardiospermum halicacabum",
         quantity: "15 g",
-        role: "Climbing herbal leaf traditionally included in everyday South Indian preparations.",
+        role: "Nature's Traditional Herb for Joint & Mobility Wellness",
+        benefitsLabel: "Traditional Herbal Benefits",
         image: "/assets/ingredients/mudakathan.jpg",
         benefits: [
-          { label: "Supports joint comfort and everyday mobility", icon: "activity" },
-          { label: "Traditionally valued for soothing stiffness", icon: "leaf" },
-          { label: "Complements an active daily routine", icon: "sprout" },
+          { label: "Traditionally valued for supporting joint and mobility wellness.", icon: "activity" },
+          { label: "Recognised in traditional herbal practices for its anti-inflammatory properties.", icon: "leaf" },
+          { label: "Traditionally used to promote joint comfort and physical well-being.", icon: "sprout" },
         ],
       },
       {
@@ -128,12 +135,13 @@ export const PRODUCTS: ProductSpec[] = [
         dualName: "குப்பைமேனி · Kuppaimeni",
         botanicalName: "Acalypha indica",
         quantity: "10 g",
-        role: "Traditional herbaceous plant used in regional herbal blends.",
+        role: "A Timeless Herb for Natural Cleansing",
+        benefitsLabel: "Traditional Herbal Benefits",
         image: "/assets/ingredients/kuppaimeni.jpg",
         benefits: [
-          { label: "Supports natural cleansing traditions", icon: "sprout" },
-          { label: "Helps maintain balanced gut function", icon: "leaf" },
-          { label: "Part of traditional South Indian herbal care", icon: "shield" },
+          { label: "Traditionally valued for supporting skin health.", icon: "sprout" },
+          { label: "Known in Indian herbal practices for its cleansing properties.", icon: "leaf" },
+          { label: "Traditionally used in herbal preparations for maintaining skin wellness.", icon: "shield" },
         ],
       },
       {
@@ -141,12 +149,13 @@ export const PRODUCTS: ProductSpec[] = [
         dualName: "அதிமதுரம் · Athimadhuram",
         botanicalName: "Glycyrrhiza glabra",
         quantity: "10 g",
-        role: "Licorice root traditionally used to balance herbal blends with natural smoothness.",
+        role: "Nature's Soothing Herb for Digestive Wellness",
+        benefitsLabel: "Traditional Herbal Benefits",
         image: "/assets/ingredients/athimadhuram.jpg",
         benefits: [
-          { label: "Helps soothe the digestive tract naturally", icon: "droplets" },
-          { label: "Balances sharper botanicals in the blend", icon: "leaf" },
-          { label: "Supports calm digestive comfort", icon: "shield" },
+          { label: "Traditionally valued for soothing digestive discomfort.", icon: "droplets" },
+          { label: "Used in Ayurveda to support digestive health.", icon: "leaf" },
+          { label: "Traditionally recognised for its soothing and balancing properties.", icon: "shield" },
         ],
       },
       {
@@ -154,12 +163,13 @@ export const PRODUCTS: ProductSpec[] = [
         dualName: "மிளகு · Milagu",
         botanicalName: "Piper nigrum",
         quantity: "10 g",
-        role: "Black peppercorn included as part of the traditional warming spice triad.",
+        role: "Nature's Warming Spice for Digestive Wellness",
+        benefitsLabel: "Traditional Herbal Benefits",
         image: "/assets/ingredients/milagu.jpg",
         benefits: [
-          { label: "Supports digestive enzyme activity", icon: "flame" },
-          { label: "Helps reduce post-meal heaviness", icon: "activity" },
-          { label: "Enhances absorption of botanical blends", icon: "sprout" },
+          { label: "Traditionally valued for supporting healthy digestion.", icon: "flame" },
+          { label: "Known in Ayurveda for stimulating digestive fire (Agni).", icon: "activity" },
+          { label: "Traditionally used to support digestive function and nutrient absorption.", icon: "sprout" },
         ],
       },
       {
@@ -167,12 +177,13 @@ export const PRODUCTS: ProductSpec[] = [
         dualName: "திப்பிலி · Thippili",
         botanicalName: "Piper longum",
         quantity: "10 g",
-        role: "Long pepper fruit traditionally paired with black pepper and dry ginger.",
+        role: "The Ancient Ayurvedic Spice for Digestive Harmony",
+        benefitsLabel: "Traditional Herbal Benefits",
         image: "/assets/ingredients/thippili.jpg",
         benefits: [
-          { label: "Warming spice supporting natural metabolism", icon: "flame" },
-          { label: "Supports comfortable digestion", icon: "leaf" },
-          { label: "Pairs traditionally with Milagu and Inji", icon: "sprout" },
+          { label: "Traditionally valued for maintaining digestive balance.", icon: "flame" },
+          { label: "Known in Ayurveda for supporting healthy digestive function.", icon: "leaf" },
+          { label: "Traditionally used in herbal formulations to support gut wellness.", icon: "sprout" },
         ],
       },
       {
@@ -180,12 +191,13 @@ export const PRODUCTS: ProductSpec[] = [
         dualName: "இஞ்சி · Inji",
         botanicalName: "Zingiber officinale",
         quantity: "10 g",
-        role: "Dried ginger rhizome commonly used in traditional warm-water herbal routines.",
+        role: "Nature's Warming Herb for Digestive Wellness",
+        benefitsLabel: "Traditional Herbal Benefits",
         image: "/assets/ingredients/inji.jpg",
         benefits: [
-          { label: "Helps ease bloating and digestive discomfort", icon: "flame" },
-          { label: "Supports smooth breakdown of food", icon: "activity" },
-          { label: "Ideal for lukewarm morning & night routines", icon: "droplets" },
+          { label: "Traditionally valued for supporting healthy digestion.", icon: "flame" },
+          { label: "Known in Ayurveda for its warming digestive properties.", icon: "activity" },
+          { label: "Traditionally used to help ease occasional bloating and digestive discomfort.", icon: "droplets" },
         ],
       },
       {
@@ -193,17 +205,18 @@ export const PRODUCTS: ProductSpec[] = [
         dualName: "இந்துப்பு · Indhuppu",
         botanicalName: "Rock Salt",
         quantity: "10 g",
-        role: "Natural mineral rock salt measured into the 100 g formulation.",
+        role: "Nature's Mineral Salt for Digestive Balance",
+        benefitsLabel: "Traditional Benefits",
         image: "/assets/ingredients/indhuppu.jpg",
         benefits: [
-          { label: "Provides natural trace minerals in the blend", icon: "shield" },
-          { label: "Supports hydration and digestive readiness", icon: "droplets" },
-          { label: "Traditional seasoning for herbal preparations", icon: "leaf" },
+          { label: "Traditionally used in Ayurveda to support healthy digestion.", icon: "shield" },
+          { label: "Valued for its role in traditional digestive preparations.", icon: "droplets" },
+          { label: "Traditionally used to complement herbal formulations for digestive wellness.", icon: "leaf" },
         ],
       },
     ],
     ingredientsNote:
-      "Total declared formulation: 100 g. Quantities match the reviewed product label. Please confirm any personal sensitivities with our team or a qualified healthcare professional.",
+      "Total formulation: 100 g. Ingredient quantities are presented as declared on the product label.\n\nIf you have known allergies, ingredient sensitivities or specific health concerns, please consult a qualified healthcare professional before use.",
     directionsTitle: "How to prepare",
     directions: [
       {
@@ -517,33 +530,33 @@ export const ORDERING_JOURNEY = [
 export const WHY_HERBALN = [
   {
     number: "01",
-    title: "Understand before deciding",
+    title: "01 – Understand Before You Decide",
     description:
-      "Ingredients, directions, and realistic limitations are visible upfront—never buried behind sales copy.",
+      "We make our product ingredients, formulation details, usage instructions and important information accessible so you know exactly what you are considering.",
   },
   {
     number: "02",
-    title: "A real conversation first",
+    title: "02 – A Conversation That Matters",
     description:
-      "We speak with every customer before approving an order so your questions are answered directly.",
+      "Speak with our product expert before placing an order. Ask questions, understand the formulation and learn about its intended benefits and limitations.",
   },
   {
     number: "03",
-    title: "Clear order confirmation",
+    title: "03 – Confirmation with Clarity",
     description:
-      "Product, quantity, pricing, and delivery address are verbally verified with you before dispatch.",
+      "Before dispatch, we verify your selected product, quantity, price and delivery address to ensure everything is correct. No order moves forward without your confirmation.",
   },
   {
     number: "04",
-    title: "Cash on Delivery only",
+    title: "04 – Understand First. Pay Later.",
     description:
-      "No online payment pressure. You pay on delivery only for orders you explicitly confirmed on our call.",
+      "We don't ask you to make an online payment before you understand the product. First, speak with our product expert and get your questions answered. Once you are comfortable proceeding, you can request an online payment link from our team.\n\nYour understanding comes first. Your payment comes later.",
   },
   {
     number: "05",
-    title: "Honest expectations",
+    title: "05 – Honest Expectations",
     description:
-      "No overnight promises or magic claims. Natural routines take patience and vary from person to person.",
+      "We don't promise overnight transformations or miracle results. Natural Slim Care is an Ayurvedic herbal formulation, not a magic remedy. We believe in traditional wellness, realistic expectations and individual experiences.",
   },
 ] as const;
 
@@ -551,27 +564,27 @@ export const HOMEPAGE_FAQS = [
   {
     question: "Why does Herbal N call before confirming an order?",
     answer:
-      "We believe you should understand what is inside a product, how to use it, and what to realistically expect before committing. Our call is an honest conversation to answer your questions—not a sales script.",
+      "We believe every customer should understand a product before deciding to purchase it. Our product expert calls to explain the ingredients, usage, intended benefits and important considerations, while answering any questions you may have.\n\nThis conversation helps you make an informed decision. We never want you to feel pressured into placing an order.",
   },
   {
     question: "Am I obligated to order after submitting a callback request?",
     answer:
-      "No. A callback request is strictly an enquiry, not an order. After our team explains the product and answers your questions, you are completely free to confirm or decline.",
+      "Not at all. A callback request is simply an enquiry, not an order or purchase commitment. You are free to ask questions, understand the product and take your time before deciding. If you don't wish to proceed, there is absolutely no obligation to purchase.",
   },
   {
     question: "Are results instant or guaranteed?",
     answer:
-      "No. Traditional herbal products are not instant fixes, and every person's body and routine are different. We never promise overnight transformations or guaranteed outcomes.",
+      "No. Natural Slim Care is not a magic remedy, and we do not promise instant or guaranteed results. Many customers have shared positive experiences with the product as part of their wellness routines, particularly regarding digestive wellness. However, individual experiences vary, and results are not guaranteed.\n\nWe encourage a balanced diet, healthy lifestyle and realistic expectations.",
   },
   {
     question: "What payment methods do you accept?",
     answer:
-      "Herbal N currently operates on Cash on Delivery (COD) only, and orders are dispatched only after you explicitly confirm your order during our pre-order call.",
+      "We offer Cash on Delivery (COD) and online payment through a secure payment link shared by our team.\n\nBefore making any payment, you can speak with our product expert, understand the product and get your questions answered. Online payment is requested only when you are comfortable proceeding with your order.",
   },
   {
     question: "What will the Herbal N team explain on the call?",
     answer:
-      "We walk through the declared ingredients, exact preparation or external-use directions, storage and precautions, delivery timelines for your PIN code, and pricing—so there are zero surprises.",
+      "Our product expert will walk you through Natural Slim Care, including its ingredients, traditional Ayurvedic approach, intended benefits, usage instructions and important considerations.\n\nWe'll also answer your questions, understand your wellness goals and explain what you can realistically expect from the product.\n\nOur aim is to help you make an informed decision, not pressure you into an order.",
   },
 ] as const;
 
@@ -613,42 +626,48 @@ export const BRAND_BANNERS = [
 export const PRE_ORDER_CALL_STEPS = [
   {
     step: "01",
-    title: "We Will Call You",
-    description: "Our product expert will call you to understand you better.",
+    title: "We Connect With You",
+    description:
+      "Our product expert will personally call you to introduce Natural Slim Care and understand what you'd like to know.",
   },
   {
     step: "02",
-    title: "We Understand You",
-    description: "We'll understand your concerns, your routine and your wellness goals.",
+    title: "We Understand Your Needs",
+    description:
+      "We'll listen to your digestive concerns, daily routine and wellness goals to better understand your expectations.",
   },
   {
     step: "03",
-    title: "We Guide You",
-    description: "We'll guide you on how to use the product correctly and what to expect.",
+    title: "We Explain & Guide You",
+    description:
+      "We'll walk you through the ingredients, product usage, recommended directions and realistic expectations, giving you the clarity to make an informed decision.",
   },
   {
     step: "04",
-    title: "We Support Your Journey",
-    description: "We'll help you understand how the product fits into your wellness routine.",
+    title: "We Stay Connected",
+    description:
+      "Your wellness journey doesn't end with a purchase. Our team is available to help with product-related questions and guidance as you incorporate it into your routine.",
   },
 ] as const;
 
 export const WHY_CHOOSE_SLIM_CARE = [
   {
-    title: "Natural Ingredients",
-    description: "Made with selected herbal ingredients.",
+    title: "Natural Herbal Ingredients",
+    description: "A carefully selected blend of eight traditional herbal ingredients.",
   },
   {
-    title: "Ayurvedic Approach",
-    description: "An Ayurvedic proprietary preparation.",
+    title: "Rooted in Ayurveda",
+    description: "Inspired by India's rich Ayurvedic heritage and traditional herbal knowledge.",
   },
   {
-    title: "Wellness Focused",
-    description: "Designed to complement a healthy lifestyle.",
+    title: "Digestive Wellness Focus",
+    description:
+      "Formulated with a focus on supporting digestion, gut wellness and regular bowel movements.",
   },
   {
     title: "For Men & Women",
-    description: "Suitable for wellness routines for both men and women.",
+    description:
+      "Designed for adult men and women seeking to include traditional herbal wellness in their everyday routine.",
   },
 ] as const;
 

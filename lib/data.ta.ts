@@ -17,18 +17,20 @@ export const PRODUCTS_TA: ProductSpec[] = [
   {
     ...PRODUCTS[0],
     name: "நேச்சுரல் ஸ்லிம் கேர் (Natural Slim Care)",
-    subtitle: "பாரம்பரிய மூலிகை ஆரோக்கியப் பொடி",
+    subtitle: "Traditional Ayurvedic Herbal Formulation",
     category: "எடை & செரிமான பராமரிப்பு",
     offerBadge: "17.5% தள்ளுபடி · இலவச டெலிவரி",
     form: "மூலிகைப் பொடி",
     netQuantity: "100 கி",
     origin: "தமிழ்நாட்டில் தயாரிக்கப்பட்டு பேக் செய்யப்பட்டது",
     shortDescription:
-      "நேச்சுரல் ஸ்லிம் கேர் என்பது கவனமாகத் தேர்ந்தெடுக்கப்பட்ட மூலிகைப் பொருட்களால் பாரம்பரிய முறையில் உருவாக்கப்பட்ட ஆரோக்கியப் பொடியாகும். அன்றாட ஆரோக்கிய வாழ்வியலில் எளிமையாக இணைத்துக்கொள்ள ஏற்றது.",
+      "Rooted in India's rich Ayurvedic heritage, Natural Slim Care is a thoughtfully formulated herbal powder featuring eight traditionally valued ingredients. Inspired by traditional approaches to digestive wellness, the formulation is designed to support healthy digestion, gut wellness and regular bowel movements as part of a balanced lifestyle.",
+    whatItIsTitle: "What makes it distinctive",
     whatItIs: [
-      "எட்டு தெளிவாக அறிவிக்கப்பட்ட மூலிகைப் பொருட்களைக் கொண்ட 100 கி பாரம்பரிய மூலிகைப் பொடி.",
-      "சமச்சீர் உணவு மற்றும் சுறுசுறுப்பான வாழ்க்கை முறையுடன் பாரம்பரிய மூலிகைப் பழக்கத்தை விரும்பும் பெரியவர்களுக்கானது.",
-      "வெதுவெதுப்பான நீரில் 2 சம தேக்கரண்டி கலந்து அருந்தும் வகையில் தயாரிக்கப்பட்டது.",
+      "Eight Traditional Ingredients: A carefully selected blend inspired by traditional Ayurvedic knowledge.",
+      "Digestive Wellness: Formulated with a focus on supporting healthy digestion and gut wellness.",
+      "Everyday Herbal Routine: Designed to complement a balanced diet and healthy lifestyle.",
+      "Simple Preparation: Conveniently prepared by mixing the recommended serving with lukewarm water.",
     ],
     whatItIsNot: [
       "உடனடி அல்லது ஒரே இரவில் எடை குறைக்கும் மாயத் தீர்வு அல்ல.",
@@ -36,105 +38,17 @@ export const PRODUCTS_TA: ProductSpec[] = [
       "அனுபவமும் பலனும் நபருக்கு நபர் மாறுபடலாம்.",
     ],
     ingredients: [
-      {
-        ...PRODUCTS[0].ingredients[0],
-        name: "கடுக்காய்",
-        botanicalName: "Terminalia chebula",
-        quantity: "25 கி",
-        role: "தென்னிந்திய பாரம்பரிய ஆரோக்கியத் தயாரிப்புகளில் பரவலாகப் பயன்படுத்தப்படும் மூலிகைக் கனி.",
-        benefits: [
-          { label: "இயற்கையான செரிமானம் மற்றும் குடல் இயக்கத்தை ஆதரிக்கிறது", icon: "leaf" },
-          { label: "மென்மையான உட்புற சுத்திகரிப்புக்கு பாரம்பரியமாகப் பயன்படுகிறது", icon: "sprout" },
-          { label: "அன்றாட செரிமான சமநிலையைப் பராமரிக்க உதவுகிறது", icon: "shield" },
-        ],
-      },
-      {
-        ...PRODUCTS[0].ingredients[1],
-        name: "முடக்கத்தான்",
-        botanicalName: "Cardiospermum halicacabum",
-        quantity: "15 கி",
-        role: "அன்றாட தென்னிந்தியத் தயாரிப்புகளில் பாரம்பரியமாகச் சேர்க்கப்படும் மூலிகை இலை.",
-        benefits: [
-          { label: "மூட்டு நலன் மற்றும் அன்றாட இயக்கத்தை ஆதரிக்கிறது", icon: "activity" },
-          { label: "இறுக்கத்தைத் தணிக்க பாரம்பரியமாகப் போற்றப்படுகிறது", icon: "leaf" },
-          { label: "சுறுசுறுப்பான அன்றாட வாழ்க்கை முறைக்குத் துணைபுரிகிறது", icon: "sprout" },
-        ],
-      },
-      {
-        ...PRODUCTS[0].ingredients[2],
-        name: "குப்பைமேனி",
-        botanicalName: "Acalypha indica",
-        quantity: "10 கி",
-        role: "பாரம்பரிய மூலிகைக் கலவைகளில் பயன்படுத்தப்படும் தாவர மூலிகை.",
-        benefits: [
-          { label: "இயற்கை சுத்திகரிப்புப் பாரம்பரியத்தை ஆதரிக்கிறது", icon: "sprout" },
-          { label: "சீரான குடல் செயல்பாட்டைப் பராமரிக்க உதவுகிறது", icon: "leaf" },
-          { label: "தென்னிந்திய பாரம்பரிய மூலிகைப் பராமரிப்பின் பகுதி", icon: "shield" },
-        ],
-      },
-      {
-        ...PRODUCTS[0].ingredients[3],
-        name: "அதிமதுரம்",
-        botanicalName: "Glycyrrhiza glabra",
-        quantity: "10 கி",
-        role: "மூலிகைக் கலவைக்கு இயற்கையான மென்மையும் சமநிலையும் தரும் வேர்.",
-        benefits: [
-          { label: "செரிமானப் பாதையை இயற்கையாகத் தணிக்க உதவுகிறது", icon: "droplets" },
-          { label: "காரமான மூலிகைகளின் தன்மையைச் சமநிலைப்படுத்துகிறது", icon: "leaf" },
-          { label: "அமைதியான செரிமான சுகத்தை ஆதரிக்கிறது", icon: "shield" },
-        ],
-      },
-      {
-        ...PRODUCTS[0].ingredients[4],
-        name: "மிளகு",
-        botanicalName: "Piper nigrum",
-        quantity: "10 கி",
-        role: "பாரம்பரிய திரிகடுக மசாலாத் தொகுப்பின் முக்கிய அங்கமாகச் சேர்க்கப்பட்ட கருமிளகு.",
-        benefits: [
-          { label: "செரிமான நொதி செயல்பாட்டை ஆதரிக்கிறது", icon: "flame" },
-          { label: "உணவுக்குப் பிந்தைய கனமான உணர்வைக் குறைக்க உதவுகிறது", icon: "activity" },
-          { label: "மூலிகைக் கூறுகளின் உறிஞ்சுதலை மேம்படுத்துகிறது", icon: "sprout" },
-        ],
-      },
-      {
-        ...PRODUCTS[0].ingredients[5],
-        name: "திப்பிலி",
-        botanicalName: "Piper longum",
-        quantity: "10 கி",
-        role: "மிளகு மற்றும் சுக்குடன் பாரம்பரியமாக இணைத்துப் பயன்படுத்தப்படும் திப்பிலி.",
-        benefits: [
-          { label: "இயற்கையான வளர்சிதை மாற்றத்தை ஆதரிக்கும் வெப்பமூட்டும் மூலிகை", icon: "flame" },
-          { label: "சுகமான செரிமானத்தை ஆதரிக்கிறது", icon: "leaf" },
-          { label: "மிளகு மற்றும் இஞ்சியுடன் பாரம்பரியமாக இணைகிறது", icon: "sprout" },
-        ],
-      },
-      {
-        ...PRODUCTS[0].ingredients[6],
-        name: "இஞ்சி (சுக்கு)",
-        botanicalName: "Zingiber officinale",
-        quantity: "10 கி",
-        role: "வெதுவெதுப்பான நீர் மூலிகைப் பழக்கத்தில் பொதுவாகப் பயன்படுத்தப்படும் உலர்ந்த இஞ்சி.",
-        benefits: [
-          { label: "வயிறு உப்புசம் மற்றும் செரிமான அசௌகரியத்தைக் குறைக்க உதவுகிறது", icon: "flame" },
-          { label: "உணவு எளிதாகச் செரிக்க உதவுகிறது", icon: "activity" },
-          { label: "காலை & இரவு வெதுவெதுப்பான நீர் பழக்கத்திற்கு ஏற்றது", icon: "droplets" },
-        ],
-      },
-      {
-        ...PRODUCTS[0].ingredients[7],
-        name: "இந்துப்பு",
-        botanicalName: "Rock Salt",
-        quantity: "10 கி",
-        role: "100 கி கலவையில் சரியான அளவில் சேர்க்கப்பட்ட இயற்கை பாறை உப்பு.",
-        benefits: [
-          { label: "கலவையில் இயற்கை நுண் கனிமங்களை வழங்குகிறது", icon: "shield" },
-          { label: "நீர்ச்சத்து மற்றும் செரிமானத் தயார்நிலையை ஆதரிக்கிறது", icon: "droplets" },
-          { label: "மூலிகைத் தயாரிப்புகளுக்கான பாரம்பரியச் சேர்மானம்", icon: "leaf" },
-        ],
-      },
+      { ...PRODUCTS[0].ingredients[0] },
+      { ...PRODUCTS[0].ingredients[1] },
+      { ...PRODUCTS[0].ingredients[2] },
+      { ...PRODUCTS[0].ingredients[3] },
+      { ...PRODUCTS[0].ingredients[4] },
+      { ...PRODUCTS[0].ingredients[5] },
+      { ...PRODUCTS[0].ingredients[6] },
+      { ...PRODUCTS[0].ingredients[7] },
     ],
     ingredientsNote:
-      "மொத்த அறிவிக்கப்பட்ட அளவு: 100 கி. அளவுகள் தயாரிப்பு லேபிளுடன் பொருந்துகின்றன. தனிப்பட்ட ஒவ்வாமை அல்லது உடல்நிலை குறித்து எங்கள் குழுவிடமோ மருத்துவரிடமோ உறுதிசெய்யவும்.",
+      "Total formulation: 100 g. Ingredient quantities are presented as declared on the product label.\n\nIf you have known allergies, ingredient sensitivities or specific health concerns, please consult a qualified healthcare professional before use.",
     directionsTitle: "பயன்படுத்தும் முறை",
     directions: [
       {
@@ -405,108 +319,13 @@ export const ORDERING_JOURNEY_TA = [
   },
 ] as const;
 
-export const WHY_HERBALN_TA = [
-  {
-    number: "01",
-    title: "முடிவெடுக்கும் முன் தெளிவு",
-    description:
-      "உட்பொருட்கள், பயன்பாட்டு வழிமுறைகள் மற்றும் வரம்புகள் அனைத்தும் விற்பனை வார்த்தைகளின்றி வெளிப்படையாகக் காட்டப்படுகின்றன.",
-  },
-  {
-    number: "02",
-    title: "முதலில் ஒரு உண்மையான உரையாடல்",
-    description:
-      "உங்கள் கேள்விகளுக்கு நேரடியாகப் பதிலளிக்க, ஆர்டரை உறுதிசெய்யும் முன் ஒவ்வொரு வாடிக்கையாளரிடமும் பேசுகிறோம்.",
-  },
-  {
-    number: "03",
-    title: "தெளிவான ஆர்டர் உறுதிப்படுத்தல்",
-    description:
-      "தயாரிப்பு, எண்ணிக்கை, விலை மற்றும் டெலிவரி முகவரி ஆகியவை அனுப்பும் முன் அழைப்பில் உறுதிசெய்யப்படும்.",
-  },
-  {
-    number: "04",
-    title: "Cash on Delivery மட்டுமே",
-    description:
-      "ஆன்லைன் கட்டண அழுத்தம் இல்லை. அழைப்பில் நீங்கள் உறுதிசெய்த ஆர்டருக்கு டெலிவரியின்போது மட்டுமே பணம் செலுத்தலாம்.",
-  },
-  {
-    number: "05",
-    title: "நேர்மையான எதிர்பார்ப்புகள்",
-    description:
-      "ஒரே இரவில் மாற்றம் தரும் என்ற மாய வாக்குறுதிகள் இல்லை. இயற்கை முறைகளுக்குப் பொறுமையும் தொடர்ச்சியும் அவசியம்.",
-  },
-] as const;
+export const WHY_HERBALN_TA = WHY_HERBALN;
 
-export const HOMEPAGE_FAQS_TA = [
-  {
-    question: "ஆர்டரை உறுதிசெய்யும் முன் Herbal N ஏன் தொலைபேசியில் அழைக்கிறது?",
-    answer:
-      "ஒரு தயாரிப்பில் என்ன உள்ளது, அதை எப்படிப் பயன்படுத்துவது, என்ன எதிர்பார்க்கலாம் என்பதை நீங்கள் முடிவெடுக்கும் முன்பே முழுமையாகப் புரிந்துகொள்ள வேண்டும் என்று நாங்கள் நம்புகிறோம். எங்கள் அழைப்பு உங்கள் கேள்விகளுக்குப் பதிலளிக்கும் ஒரு நேர்மையான உரையாடல் மட்டுமே.",
-  },
-  {
-    question: "அழைப்புக் கோரிக்கை அனுப்பிய பிறகு நான் கட்டாயம் ஆர்டர் செய்ய வேண்டுமா?",
-    answer:
-      "இல்லை. அழைப்புக் கோரிக்கை என்பது ஒரு விசாரணை மட்டுமே, ஆர்டர் அல்ல. எங்கள் குழு தயாரிப்பை விளக்கி உங்கள் கேள்விகளுக்குப் பதிலளித்த பிறகு, நீங்கள் ஆர்டரை உறுதிசெய்யவோ அல்லது வேண்டாம் எனக் கூறவோ முழு சுதந்திரம் உள்ளது.",
-  },
-  {
-    question: "பலன்கள் உடனடியாகவோ அல்லது உறுதியாகவோ கிடைக்குமா?",
-    answer:
-      "இல்லை. பாரம்பரிய மூலிகைத் தயாரிப்புகள் உடனடித் தீர்வுகள் அல்ல; ஒவ்வொருவரின் உடலமைப்பும் வாழ்க்கை முறையும் வேறுபடும். நாங்கள் ஒருபோதும் உடனடி மாற்றங்களை வாக்குறுதி அளிப்பதில்லை.",
-  },
-  {
-    question: "என்னென்ன கட்டண முறைகள் உள்ளன?",
-    answer:
-      "Herbal N தற்போது Cash on Delivery (COD) முறையில் மட்டுமே செயல்படுகிறது. எங்கள் முன்கூட்டிய அழைப்பில் நீங்கள் தெளிவாக உறுதிசெய்த பிறகே ஆர்டர்கள் அனுப்பப்படும்.",
-  },
-  {
-    question: "அழைப்பில் Herbal N குழு என்னென்ன விவரங்களை விளக்கும்?",
-    answer:
-      "அறிவிக்கப்பட்ட உட்பொருட்கள், சரியான தயாரிப்பு அல்லது வெளிப்புறப் பயன்பாட்டு முறை, பாதுகாப்பு வழிமுறைகள், உங்கள் PIN code டெலிவரி நேரம் மற்றும் விலை ஆகிய அனைத்தையும் தெளிவாக விளக்குவோம்.",
-  },
-] as const;
+export const HOMEPAGE_FAQS_TA = HOMEPAGE_FAQS;
 
-export const PRE_ORDER_CALL_STEPS_TA = [
-  {
-    step: "01",
-    title: "நாங்கள் உங்களை அழைப்போம்",
-    description: "உங்களை நன்கு புரிந்துகொள்ள எங்கள் தயாரிப்பு நிபுணர் உங்களை அழைப்பார்.",
-  },
-  {
-    step: "02",
-    title: "உங்களைப் புரிந்துகொள்வோம்",
-    description: "உங்கள் தேவைகள், அன்றாட வழக்கம் மற்றும் ஆரோக்கிய இலக்குகளைக் கேட்டறிவோம்.",
-  },
-  {
-    step: "03",
-    title: "உங்களுக்கு வழிகாட்டுவோம்",
-    description: "தயாரிப்பைச் சரியாகப் பயன்படுத்தும் விதத்தையும் என்ன எதிர்பார்க்கலாம் என்பதையும் விளக்குவோம்.",
-  },
-  {
-    step: "04",
-    title: "உங்கள் பயணத்தில் துணைநிற்போம்",
-    description: "உங்கள் தினசரி ஆரோக்கிய வழக்கத்தில் தயாரிப்பை எவ்வாறு இணைப்பது என்பதைப் புரியவைப்போம்.",
-  },
-] as const;
+export const PRE_ORDER_CALL_STEPS_TA = PRE_ORDER_CALL_STEPS;
 
-export const WHY_CHOOSE_SLIM_CARE_TA = [
-  {
-    title: "இயற்கை மூலிகைகள்",
-    description: "தேர்ந்தெடுக்கப்பட்ட மூலிகைப் பொருட்களால் தயாரிக்கப்பட்டது.",
-  },
-  {
-    title: "ஆயுர்வேத அணுகுமுறை",
-    description: "பாரம்பரிய ஆயுர்வேத முறையிலான தயாரிப்பு.",
-  },
-  {
-    title: "ஆரோக்கியம் சார்ந்தது",
-    description: "ஆரோக்கியமான வாழ்க்கை முறைக்குத் துணைபுரிய வடிவமைக்கப்பட்டது.",
-  },
-  {
-    title: "ஆண்கள் & பெண்கள் இருவருக்கும்",
-    description: "ஆண்கள் மற்றும் பெண்கள் இருவரின் தினசரி ஆரோக்கிய வழக்கத்திற்கும் ஏற்றது.",
-  },
-] as const;
+export const WHY_CHOOSE_SLIM_CARE_TA = WHY_CHOOSE_SLIM_CARE;
 
 export const SLIM_CARE_BODY_BENEFITS_TA = [
   {

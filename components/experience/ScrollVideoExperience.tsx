@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowDown, ArrowRight, Languages, ShieldCheck, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, Languages, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { getUiCopy } from "@/lib/i18n";
 import { startVideoWithAutoAudio } from "@/lib/videoAudio";
@@ -150,7 +150,7 @@ export function ScrollVideoExperience({
   return (
     <section
       id="hero-section"
-      className="relative w-full overflow-hidden border-b border-border bg-[#111A14] h-[calc(100svh-4.5rem)] min-h-[560px]"
+      className="relative w-full overflow-hidden border-b border-border bg-[#111A14] min-h-[calc(100svh-4.5rem)] lg:h-[calc(100svh-4.5rem)] lg:min-h-[560px]"
     >
       {/* Full-bleed opening video covering the entire Hero section */}
       <motion.div
@@ -245,7 +245,7 @@ export function ScrollVideoExperience({
         initial={false}
         animate={{ opacity: docked ? 1 : 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#111A14]/82 via-[#111A14]/45 to-[#111A14]/10"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#111A14]/88 via-[#111A14]/60 to-[#111A14]/15"
       />
       <motion.div
         aria-hidden="true"
@@ -308,43 +308,31 @@ export function ScrollVideoExperience({
         initial={false}
         animate={docked ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 0.75, delay: docked ? 0.15 : 0, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 mx-auto flex h-full max-w-7xl flex-col justify-end px-6 py-10 sm:py-14 lg:px-12"
+        className="relative z-20 mx-auto flex h-full max-w-7xl flex-col justify-center lg:justify-end px-6 py-8 sm:py-10 lg:px-12 lg:py-12"
       >
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-5">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-xs px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white">
-              <ShieldCheck className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              {ui.hero.badge}
-            </p>
-
-            <h1 className="font-serif text-[2.2rem] leading-[1.08] tracking-[-0.025em] text-white sm:text-5xl lg:text-[4rem]">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl space-y-3.5">
+            <h1 className="font-serif text-2xl leading-[1.15] tracking-[-0.02em] text-white sm:text-3xl lg:text-[2.35rem]">
               {ui.hero.headline}
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-              {ui.hero.subtitle}
-            </p>
-
-            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
-              <Link
-                href="/products/naturalslimcare"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primary transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                {ui.hero.primaryCta}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-
-              <Link
-                href="#why-herbaln"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 backdrop-blur-xs px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                {ui.hero.secondaryCta}
-              </Link>
+            <div className="space-y-2.5">
+              {ui.hero.paragraphs.map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className="text-[13px] leading-relaxed text-white/88 sm:text-sm lg:text-[0.9375rem]"
+                >
+                  {paragraph}
+                </p>
+              ))}
             </div>
+
+            <p className="border-t border-white/20 pt-2.5 text-xs font-medium text-white sm:text-sm">
+              {ui.hero.closingLine}
+            </p>
           </div>
 
-          <div className="flex items-center justify-between gap-4 text-xs text-white/80 lg:flex-col lg:items-end">
-            <span>{ui.hero.locationBadge}</span>
+          <div className="flex items-center justify-end gap-4 text-xs text-white/80 lg:pr-16">
             <Link
               href="#inside-the-blend"
               className="inline-flex items-center gap-1.5 font-mono hover:text-white transition-colors"

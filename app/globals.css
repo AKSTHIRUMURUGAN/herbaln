@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
 :root {
   /* Official Herbal N Logo Palette + Accessible System Neutrals */
   --background: #F6F7F2;

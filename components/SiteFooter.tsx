@@ -135,7 +135,19 @@ export function SiteFooter() {
                 </a>
               </p>
               <p className="text-xs leading-relaxed">{catalog.brandHours}</p>
-              <p className="text-xs leading-relaxed pt-1">{BRAND.address}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-white pt-2">
+                Connect With Us
+              </p>
+              <p className="text-xs leading-relaxed">
+                <span className="font-semibold text-white">HERBAL N</span>
+                <br />A brand of Optimus Leap
+              </p>
+              <p className="text-xs leading-relaxed">{BRAND.address}</p>
+              <p className="text-xs leading-relaxed pt-1">
+                <span className="font-semibold text-white">Our Manufacturing Partner</span>
+                <br />
+                {BRAND.manufacturingPartner}
+              </p>
             </div>
           </div>
         </div>

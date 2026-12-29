@@ -10,13 +10,14 @@ const UI_EN = {
     skipToContent: "Skip to main content",
   },
   hero: {
-    badge: "Trust-First Herbal Wellness · COD Only",
-    headline: "Wellness begins with understanding.",
-    subtitle:
-      "Discover the ingredients, explore the product and make your choice with clarity. A conversation is an enquiry, not an order.",
-    primaryCta: "Explore Natural Slim Care",
-    secondaryCta: "Why HerbalN",
-    locationBadge: "Coonoor, Tamil Nadu · COD Confirmed",
+    headline: "Not a Magic Remedy. A Journey Rooted in Ayurveda.",
+    paragraphs: [
+      "Wellness cannot be achieved overnight, and we believe in being honest about that.",
+      "Natural Slim Care is not a magic solution that promises instant results. It is an Ayurvedic herbal formulation inspired by India's rich heritage of traditional wellness practices, developed with a focus on supporting digestive health, gut wellness and regular bowel movements.",
+      "We believe in the wisdom of traditional herbs, the importance of consistency and the role of a balanced lifestyle in maintaining overall well-being.",
+    ],
+    closingLine:
+      "No overnight promises. No shortcuts. Just a thoughtful approach to traditional wellness",
     scrollToExplore: "Scroll to explore",
     skipToHero: "Skip to Hero →",
     langPromptTitle: "Choose your preferred language",
@@ -30,24 +31,32 @@ const UI_EN = {
     netQty: "Net Qty",
     exploreDetails: "Explore Product Details",
     insideBlendEyebrow: "Inside the Blend",
-    insideBlendTitle: "Know what's inside.",
+    insideBlendTitle: "The Wisdom of Herbs, Thoughtfully Combined.",
     insideBlendSub:
-      "Choose a product below to bring it to the center, then click any surrounding ingredient to rotate it into view and explore its benefits.",
+      "Discover the traditional Ayurvedic herbs that come together in Natural Slim Care. Each ingredient has its own place in India's rich herbal heritage, bringing together a formulation centred on digestive health, gut wellness and regular bowel movements.",
+    insideBlendSub2:
+      "Select an ingredient to explore its traditional uses, properties and role in the blend. Get to know what goes into every spoonful.",
     howItWorksEyebrow: "How Natural Slim Care Works in Your Body",
     howItWorksTitle:
       "A blend of traditional herbs designed to support everyday wellness naturally.",
     resultBarTitle: "The Result — A Lighter, Healthier You",
-    whyHerbalnEyebrow: "Why HerbalN",
-    whyHerbalnTitle: "A conversation before a commitment.",
+    whyHerbalnEyebrow: "Herbal N · Our Customer Commitment",
+    whyHerbalnTitle: "Your Trust Comes Before Every Order.",
     whyHerbalnSub:
-      "Because choosing a wellness product should begin with understanding. We'd rather answer your questions first than ask you to order without clarity.",
+      "We believe choosing a wellness product should be an informed decision, never a rushed one. That's why our approach focuses on transparency, personal guidance and honest communication. We want you to understand what you're choosing before making any commitment.",
+    whyHerbalnClosing: "Herbal N – Because Your Trust Matters More Than a Transaction.",
     qualityReportsBtn: "Quality & Lab Reports",
-    checklistHeader: "Herbal N · Customer-First Checklist",
-    humanEyebrow: "Questions? Let's Talk.",
-    humanTitle: "Placing your order doesn't qualify your product for automatic delivery.",
+    checklistHeader: "Herbal N · Our Customer Commitment",
+    humanEyebrow: "Questions? We're Here to Help.",
+    humanTitle: "Let's Understand Your Needs Before You Decide.",
     humanSub:
-      "Our team is here to help explain the product and answer your questions before you decide. Every enquiry is personally connected with our product expert.",
-    humanMicro: "Your request is an enquiry, not an order. No obligation to purchase.",
+      "Choosing a wellness product deserves time, clarity and the right information. Our product experts are here to explain Natural Slim Care, walk you through its ingredients and usage, and answer your questions before you make a decision.",
+    humanSub2:
+      "Every enquiry is personally attended to by our team. We believe in helping you understand the product rather than rushing you into an order.",
+    humanMicro:
+      "Your request is an enquiry, not an order. No payment or purchase commitment is required. The decision to proceed is entirely yours.",
+    experienceEyebrow: "YOUR HERBAL N EXPERIENCE",
+    experienceTitle: "From Your First Enquiry to an Informed Choice.",
     stepLabel: "STEP",
     orderingEyebrow: "How Ordering Works",
     orderingTitle: "Understand first. Decide with confidence.",
@@ -59,7 +68,9 @@ const UI_EN = {
     storiesEyebrow: "Customer-Shared Photos",
     storiesTitle: "Real routines shared by our community",
     storiesNote:
-      "Individual experiences vary. Natural Slim Care is not an instant fix and is intended to complement a balanced diet and active routine.",
+      "A glimpse into the experiences and everyday wellness journeys shared by our customers. Every individual's experience is different, and results may vary.",
+    storiesNote2:
+      "Natural Slim Care is not a magic remedy or an instant solution. It is an Ayurvedic herbal formulation intended to complement healthy digestion, a balanced diet and an active lifestyle.",
     faqEyebrow: "Questions Welcome",
     faqTitle: "Frequently asked questions",
     finalEyebrow: "Final Step · Talk to Our Team",
@@ -80,7 +91,7 @@ const UI_EN = {
     allProducts: "All Products",
     ingredientsCount: "Ingredients",
     clickToExplore: "Click to explore inside",
-    backdropLeftEyebrow: "01 · Declared Blend",
+    backdropLeftEyebrow: "",
     backdropLeftTitle: "Click any herb to reveal its benefits.",
     backdropLeftSub: "Every ingredient is listed with its botanical name and exact quantity.",
     backdropRightEyebrow: "02 · Full Overview",
@@ -180,67 +191,105 @@ const UI_EN = {
     askWhatsapp: "Ask on WhatsApp",
   },
   aboutPage: {
-    eyebrow: "Our Story",
-    title: "About Herbal N",
-    p1: "Herbal N, a brand of Optimus Leap, is a herbal and wellness brand based in Chennai, Tamil Nadu. We are committed to bringing thoughtfully formulated herbal, personal care and wellness products to customers who value simplicity, quality and traditional ingredients.",
-    p2: "Our approach combines traditional knowledge with modern quality practices, with a focus on creating products that are convenient to incorporate into everyday routines.",
-    p3: "From product selection and formulation to packaging and delivery, we aim to maintain consistency, transparency and customer-focused service at every stage.",
-    missionTitle: "Our Mission",
+    eyebrow: "OUR STORY",
+    title: "Rooted in Tradition. Created for Modern Wellness.",
+    p1: "Herbal N is a herbal wellness and personal care brand from Optimus Leap, based in Chennai, Tamil Nadu, India.",
+    p2: "Inspired by India's rich heritage of traditional herbal knowledge, we believe wellness begins with understanding the ingredients, the formulation and the purpose behind every product.",
+    p3: "Our aim is to bring thoughtfully selected herbal formulations and personal care products into everyday life through a combination of traditional knowledge, responsible product development and modern quality practices.",
+    p4: "We believe in keeping things simple: carefully considered ingredients, transparent product information and a customer-first approach.",
+    p5: "From product selection and formulation to packaging and customer support, we strive to maintain consistency, quality and transparency at every stage.",
+    missionEyebrow: "OUR MISSION",
+    missionTitle: "Making Traditional Wellness Part of Everyday Life.",
     missionBody:
-      "Our mission is to make herbal and wellness products accessible, practical and convenient for everyday use.",
+      "Our mission is to make herbal wellness and personal care products accessible, practical and convenient for modern lifestyles.",
     missionListLabel: "We strive to:",
     missionPoints: [
-      "Develop products using carefully selected ingredients",
-      "Follow appropriate quality and food-safety practices",
-      "Present product information in a clear and transparent manner",
-      "Make traditional herbal formulations more convenient for modern lifestyles",
-      "Build long-term relationships with our customers through reliable products and service",
+      "Bring together carefully selected ingredients and thoughtfully developed formulations.",
+      "Follow appropriate quality standards and responsible manufacturing practices.",
+      "Provide clear, transparent and meaningful product information.",
+      "Make traditional herbal knowledge accessible through convenient everyday products.",
+      "Build lasting customer relationships through honest communication and dependable service.",
     ],
-    visionTitle: "Our Vision",
+    visionEyebrow: "OUR VISION",
+    visionTitle: "Building Trust Through Traditional Wisdom and Modern Practices.",
     visionP1:
-      "Our vision is to build a trusted Indian herbal and wellness brand that combines traditional knowledge with responsible product development and modern customer service.",
+      "Our vision is to establish Herbal N as a trusted Indian herbal wellness and personal care brand.",
     visionP2:
-      "We aim to grow by focusing on quality, transparency, consistency and customer experience, while continuously improving our products and services.",
-    whyChooseEyebrow: "The Herbal N Standard",
+      "We aspire to bring traditional herbal knowledge into modern lifestyles while maintaining a strong focus on product quality, transparency, consistency and customer experience.",
+    visionP3:
+      "As we grow, we remain committed to continuously improving our products, processes and the way we serve our customers.",
+    partnerEyebrow: "OUR MANUFACTURING PARTNER",
+    partnerTitle: "Rooted in Tradition. Manufactured with Care.",
+    partnerP1:
+      "At Herbal N, we believe that a quality product begins with the right manufacturing partnership.",
+    partnerP2:
+      "Our products are sourced from Shree Herbal, Coonoor, Tamil Nadu, an AYUSH-licensed and GMP-certified manufacturing unit.",
+    partnerP3:
+      "Our manufacturing partnership brings together traditional herbal knowledge and established manufacturing practices, with an emphasis on product consistency, quality controls and responsible production.",
+    partnerP4:
+      "We work towards ensuring that our products are developed and manufactured with attention to quality at every stage.",
+    partnerLabel: "Manufacturing Partner: Shree Herbal, Coonoor, Tamil Nadu, India.",
+    standardsTitle: "Our Manufacturing Standards",
+    standards: [
+      {
+        title: "AYUSH Licensed Manufacturing",
+        description:
+          "Manufacturing under the applicable AYUSH licence and regulatory framework.",
+      },
+      {
+        title: "GMP-Certified Facility",
+        description:
+          "Following Good Manufacturing Practices with an emphasis on consistent manufacturing processes and quality controls.",
+      },
+      {
+        title: "Made in Tamil Nadu",
+        description:
+          "Our manufacturing partnership is rooted in Coonoor, in the Nilgiris region of Tamil Nadu.",
+      },
+    ],
+    whyChooseEyebrow: "THE HERBAL N STANDARD",
     whyChooseTitle: "Why Choose Herbal N?",
     whyChooseItems: [
       {
-        title: "Thoughtfully Selected Ingredients",
+        title: "01. Thoughtfully Selected Ingredients",
         description:
-          "We focus on carefully selected herbal and other appropriate ingredients for our product formulations.",
+          "We give importance to ingredient selection and formulation. Every ingredient has a purpose, and we aim to provide clear information about what goes into our products.",
       },
       {
-        title: "Transparency",
+        title: "02. Transparency You Can Trust",
         description:
-          "We believe customers should be able to make informed choices. We aim to provide clear product information, ingredient details and usage instructions.",
+          "We believe customers deserve to know what they are choosing. We strive to provide accessible product information, ingredient details, usage instructions and relevant quality documentation.",
       },
       {
-        title: "Quality-Focused Manufacturing",
+        title: "03. Quality-Focused Manufacturing",
         description:
-          "Our products are manufactured at our facility in Coonoor, Tamil Nadu, with attention to consistent processes and quality controls.",
+          "We work with manufacturing partners who follow applicable manufacturing standards and quality practices, with attention to product consistency and responsible production.",
       },
       {
-        title: "Convenient Delivery",
+        title: "04. Traditional Knowledge, Modern Convenience",
         description:
-          "We provide direct-to-customer delivery across Tamil Nadu, supported by our delivery network, along with shipping options through courier partners where available.",
+          "We draw inspiration from traditional herbal practices while presenting products in convenient formats suited to everyday lifestyles.",
       },
       {
-        title: "Customer Support",
+        title: "05. Customer-First Approach",
         description:
-          "Our customer care team is available to assist customers with product information, orders and general support.",
+          "We encourage customers to understand our products before making a purchase. Our team is available to explain ingredients, usage and product-related information without unnecessary sales pressure.",
       },
       {
-        title: "Customer First",
+        title: "06. Reliable Customer Support",
         description:
-          "We believe our relationship with customers doesn't end after a purchase. We aim to provide a smooth and dependable experience from order to delivery.",
+          "Our relationship with customers does not end after an order. We aim to provide dependable assistance throughout the enquiry, ordering and delivery experience.",
       },
     ],
-    commitmentTitle: "Our Commitment",
+    commitmentEyebrow: "OUR COMMITMENT",
+    commitmentTitle: "More Than Products. A Commitment to Trust.",
     commitmentP1:
-      "At Herbal N, we believe that good wellness products should be simple, transparent and easy to incorporate into everyday life.",
+      "At Herbal N, we believe that choosing a wellness product should begin with understanding.",
     commitmentP2:
-      "We continue to work towards improving our formulations, processes and customer experience while staying connected to the traditional use of herbal ingredients.",
-    taglineBox: "Herbal N — Traditional Ingredients. Thoughtful Formulations. Everyday Wellness.",
+      "We do not believe in unrealistic promises or overnight transformations. Instead, we focus on thoughtful formulations, transparent communication and responsible customer engagement.",
+    commitmentP3:
+      "We continue to work towards improving our products and services while staying connected to the traditional knowledge that inspires our brand.",
+    taglineBox: "Herbal N — Traditional Wisdom. Thoughtful Formulations. Everyday Wellness.",
     exploreProducts: "Explore Products",
     qualityReports: "Quality & Lab Reports",
   },
@@ -294,13 +343,14 @@ const UI_TA = {
     skipToContent: "முதன்மை உள்ளடக்கத்திற்குச் செல்லவும்",
   },
   hero: {
-    badge: "நம்பிக்கை சார்ந்த மூலிகை ஆரோக்கியம் · COD மட்டுமே",
-    headline: "ஆரோக்கியம் புரிதலுடன் தொடங்குகிறது.",
-    subtitle:
-      "உட்பொருட்களைத் தெரிந்துகொள்ளுங்கள், தயாரிப்பை ஆராயுங்கள், தெளிவுடன் முடிவெடுங்கள். அழைப்புக் கோரிக்கை ஒரு விசாரணை மட்டுமே, ஆர்டர் அல்ல.",
-    primaryCta: "நேச்சுரல் ஸ்லிம் கேர் காண்க",
-    secondaryCta: "ஏன் HerbalN",
-    locationBadge: "குன்னூர், தமிழ்நாடு · COD உறுதிப்படுத்தப்பட்டது",
+    headline: "Not a Magic Remedy. A Journey Rooted in Ayurveda.",
+    paragraphs: [
+      "Wellness cannot be achieved overnight, and we believe in being honest about that.",
+      "Natural Slim Care is not a magic solution that promises instant results. It is an Ayurvedic herbal formulation inspired by India's rich heritage of traditional wellness practices, developed with a focus on supporting digestive health, gut wellness and regular bowel movements.",
+      "We believe in the wisdom of traditional herbs, the importance of consistency and the role of a balanced lifestyle in maintaining overall well-being.",
+    ],
+    closingLine:
+      "No overnight promises. No shortcuts. Just a thoughtful approach to traditional wellness",
     scrollToExplore: "மேலும் அறிய ஸ்க்ரோல் செய்யவும்",
     skipToHero: "நேரடியாகச் செல்ல →",
     langPromptTitle: "உங்கள் விருப்ப மொழியைத் தேர்ந்தெடுக்கவும்",
@@ -313,25 +363,33 @@ const UI_TA = {
       "உட்பொருட்கள் மற்றும் பயன்பாட்டு முறைகளை அறிய தயாரிப்பைத் தேர்ந்தெடுக்கவும், அல்லது முடிவெடுக்கும் முன் அழைப்பைக் கோரவும்.",
     netQty: "நிகர அளவு",
     exploreDetails: "முழு விவரங்களைப் பார்க்க",
-    insideBlendEyebrow: "உள்ளே என்ன உள்ளது",
-    insideBlendTitle: "உட்பொருட்களை முழுமையாக அறிந்துகொள்ளுங்கள்.",
+    insideBlendEyebrow: "Inside the Blend",
+    insideBlendTitle: "The Wisdom of Herbs, Thoughtfully Combined.",
     insideBlendSub:
-      "கீழே உள்ள தயாரிப்பைத் தேர்ந்தெடுத்து மையத்திற்குக் கொண்டு வாருங்கள்; பின்னர் சுற்றியுள்ள ஒவ்வொரு மூலிகையையும் கிளிக் செய்து அதன் நன்மைகளைப் பாருங்கள்.",
+      "Discover the traditional Ayurvedic herbs that come together in Natural Slim Care. Each ingredient has its own place in India's rich herbal heritage, bringing together a formulation centred on digestive health, gut wellness and regular bowel movements.",
+    insideBlendSub2:
+      "Select an ingredient to explore its traditional uses, properties and role in the blend. Get to know what goes into every spoonful.",
     howItWorksEyebrow: "நேச்சுரல் ஸ்லிம் கேர் உடலில் எவ்வாறு செயல்படுகிறது",
     howItWorksTitle:
       "உங்கள் அன்றாட ஆரோக்கியப் பயணத்தை இயற்கையாக ஆதரிக்கும் பாரம்பரிய மூலிகைகளின் கூட்டணி.",
     resultBarTitle: "பலன் — இலகுவான, ஆரோக்கியமான நீங்கள்",
-    whyHerbalnEyebrow: "ஏன் HerbalN",
-    whyHerbalnTitle: "உறுதிமொழிக்கு முன் ஒரு உரையாடல்.",
+    whyHerbalnEyebrow: "Herbal N · Our Customer Commitment",
+    whyHerbalnTitle: "Your Trust Comes Before Every Order.",
     whyHerbalnSub:
-      "ஒரு ஆரோக்கியத் தயாரிப்பைத் தேர்ந்தெடுப்பது புரிதலுடன் தொடங்க வேண்டும். தெளிவின்றி ஆர்டர் செய்யச் சொல்வதைவிட உங்கள் கேள்விகளுக்கு முதலில் பதிலளிக்கவே நாங்கள் விரும்புகிறோம்.",
+      "We believe choosing a wellness product should be an informed decision, never a rushed one. That's why our approach focuses on transparency, personal guidance and honest communication. We want you to understand what you're choosing before making any commitment.",
+    whyHerbalnClosing: "Herbal N – Because Your Trust Matters More Than a Transaction.",
     qualityReportsBtn: "தரம் & ஆய்வக அறிக்கைகள்",
-    checklistHeader: "Herbal N · வாடிக்கையாளர் முன்னுரிமைப் பட்டியல்",
-    humanEyebrow: "கேள்விகள் உள்ளதா? பேசலாம்.",
-    humanTitle: "ஆர்டர் பதிவு செய்வது தானாகவே டெலிவரிக்கான தகுதியாகிவிடாது.",
+    checklistHeader: "Herbal N · Our Customer Commitment",
+    humanEyebrow: "Questions? We're Here to Help.",
+    humanTitle: "Let's Understand Your Needs Before You Decide.",
     humanSub:
-      "நீங்கள் முடிவெடுக்கும் முன் தயாரிப்பை விளக்கி உங்கள் கேள்விகளுக்குப் பதிலளிக்க எங்கள் குழு தயாராக உள்ளது. ஒவ்வொரு விசாரணையும் எங்கள் தயாரிப்பு நிபுணருடன் இணைக்கப்படும்.",
-    humanMicro: "உங்கள் கோரிக்கை ஒரு விசாரணை மட்டுமே, ஆர்டர் அல்ல. வாங்க வேண்டிய கட்டாயம் இல்லை.",
+      "Choosing a wellness product deserves time, clarity and the right information. Our product experts are here to explain Natural Slim Care, walk you through its ingredients and usage, and answer your questions before you make a decision.",
+    humanSub2:
+      "Every enquiry is personally attended to by our team. We believe in helping you understand the product rather than rushing you into an order.",
+    humanMicro:
+      "Your request is an enquiry, not an order. No payment or purchase commitment is required. The decision to proceed is entirely yours.",
+    experienceEyebrow: "YOUR HERBAL N EXPERIENCE",
+    experienceTitle: "From Your First Enquiry to an Informed Choice.",
     stepLabel: "படி",
     orderingEyebrow: "ஆர்டர் செய்யும் முறை",
     orderingTitle: "முதலில் புரிந்துகொள்ளுங்கள். நம்பிக்கையுடன் முடிவெடுங்கள்.",
@@ -343,7 +401,9 @@ const UI_TA = {
     storiesEyebrow: "வாடிக்கையாளர் பகிர்வுகள்",
     storiesTitle: "எங்கள் வாடிக்கையாளர்கள் பகிர்ந்த அனுபவங்கள்",
     storiesNote:
-      "தனிப்பட்ட அனுபவங்கள் நபருக்கு நபர் மாறுபடும். நேச்சுரல் ஸ்லிம் கேர் உடனடித் தீர்வு அல்ல; சமச்சீர் உணவு மற்றும் சுறுசுறுப்பான வழக்கத்திற்குத் துணைபுரியும் வகையில் உருவாக்கப்பட்டது.",
+      "A glimpse into the experiences and everyday wellness journeys shared by our customers. Every individual's experience is different, and results may vary.",
+    storiesNote2:
+      "Natural Slim Care is not a magic remedy or an instant solution. It is an Ayurvedic herbal formulation intended to complement healthy digestion, a balanced diet and an active lifestyle.",
     faqEyebrow: "கேள்விகள் வரவேற்கப்படுகின்றன",
     faqTitle: "அடிக்கடி கேட்கப்படும் கேள்விகள்",
     finalEyebrow: "இறுதிப் படி · எங்கள் குழுவுடன் பேசுங்கள்",
@@ -364,7 +424,7 @@ const UI_TA = {
     allProducts: "அனைத்து தயாரிப்புகள்",
     ingredientsCount: "உட்பொருட்கள்",
     clickToExplore: "உள்ளே பார்க்க கிளிக் செய்யவும்",
-    backdropLeftEyebrow: "01 · அறிவிக்கப்பட்ட கலவை",
+    backdropLeftEyebrow: "",
     backdropLeftTitle: "எந்த மூலிகையையும் கிளிக் செய்து நன்மைகளைப் பாருங்கள்.",
     backdropLeftSub: "ஒவ்வொரு உட்பொருளும் அதன் தாவரவியல் பெயர் மற்றும் துல்லிய அளவுடன் உள்ளது.",
     backdropRightEyebrow: "02 · முழு விவரம்",
@@ -464,69 +524,107 @@ const UI_TA = {
     askWhatsapp: "WhatsApp-ல் கேளுங்கள்",
   },
   aboutPage: {
-    eyebrow: "எங்கள் கதை",
-    title: "Herbal N பற்றி",
-    p1: "Optimus Leap-இன் பிராண்டான Herbal N, தமிழ்நாட்டின் சென்னையைத் தலைமையிடமாகக் கொண்ட மூலிகை மற்றும் ஆரோக்கிய பிராண்டாகும். எளிமை, தரம் மற்றும் பாரம்பரிய மூலிகைப் பொருட்களை மதிக்கும் வாடிக்கையாளர்களுக்குச் சிந்தனையுடன் உருவாக்கப்பட்ட தயாரிப்புகளை வழங்குவதில் நாங்கள் உறுதியாக உள்ளோம்.",
-    p2: "எங்கள் அணுகுமுறை பாரம்பரிய அறிவையும் நவீன தர நடைமுறைகளையும் ஒன்றிணைத்து, அன்றாட வாழ்க்கையில் எளிதாகப் பயன்படுத்தக்கூடிய தயாரிப்புகளை உருவாக்குவதில் கவனம் செலுத்துகிறது.",
-    p3: "பொருட்கள் தேர்வு மற்றும் தயாரிப்பு முதல் பேக்கேஜிங் மற்றும் டெலிவரி வரை ஒவ்வொரு கட்டத்திலும் சீரான தரம், வெளிப்படைத்தன்மை மற்றும் வாடிக்கையாளர் சார்ந்த சேவையைப் பேணுகிறோம்.",
-    missionTitle: "எங்கள் நோக்கம்",
+    eyebrow: "OUR STORY",
+    title: "Rooted in Tradition. Created for Modern Wellness.",
+    p1: "Herbal N is a herbal wellness and personal care brand from Optimus Leap, based in Chennai, Tamil Nadu, India.",
+    p2: "Inspired by India's rich heritage of traditional herbal knowledge, we believe wellness begins with understanding the ingredients, the formulation and the purpose behind every product.",
+    p3: "Our aim is to bring thoughtfully selected herbal formulations and personal care products into everyday life through a combination of traditional knowledge, responsible product development and modern quality practices.",
+    p4: "We believe in keeping things simple: carefully considered ingredients, transparent product information and a customer-first approach.",
+    p5: "From product selection and formulation to packaging and customer support, we strive to maintain consistency, quality and transparency at every stage.",
+    missionEyebrow: "OUR MISSION",
+    missionTitle: "Making Traditional Wellness Part of Everyday Life.",
     missionBody:
-      "மூலிகை மற்றும் ஆரோக்கியத் தயாரிப்புகளை அன்றாடப் பயன்பாட்டிற்கு எளிதாகவும், நடைமுறைக்கு ஏற்றதாகவும், வசதியாகவும் மாற்றுவதே எங்கள் நோக்கம்.",
-    missionListLabel: "நாங்கள் முயற்சிப்பது:",
+      "Our mission is to make herbal wellness and personal care products accessible, practical and convenient for modern lifestyles.",
+    missionListLabel: "We strive to:",
     missionPoints: [
-      "கவனமாகத் தேர்ந்தெடுக்கப்பட்ட உட்பொருட்களைக் கொண்டு தயாரிப்புகளை உருவாக்குதல்",
-      "சரியான தரம் மற்றும் உணவுப் பாதுகாப்பு நடைமுறைகளைப் பின்பற்றுதல்",
-      "தயாரிப்புத் தகவல்களைத் தெளிவாகவும் வெளிப்படையாகவும் வழங்குதல்",
-      "பாரம்பரிய மூலிகைத் தயாரிப்புகளை நவீன வாழ்க்கை முறைக்கு எளிதாக்குதல்",
-      "நம்பகமான தயாரிப்புகள் மற்றும் சேவை மூலம் வாடிக்கையாளர்களுடன் நீண்டகால உறவை உருவாக்குதல்",
+      "Bring together carefully selected ingredients and thoughtfully developed formulations.",
+      "Follow appropriate quality standards and responsible manufacturing practices.",
+      "Provide clear, transparent and meaningful product information.",
+      "Make traditional herbal knowledge accessible through convenient everyday products.",
+      "Build lasting customer relationships through honest communication and dependable service.",
     ],
-    visionTitle: "எங்கள் தொலைநோக்கு",
+    visionEyebrow: "OUR VISION",
+    visionTitle: "Building Trust Through Traditional Wisdom and Modern Practices.",
     visionP1:
-      "பாரம்பரிய அறிவையும் பொறுப்பான தயாரிப்பு மேம்பாட்டையும் நவீன வாடிக்கையாளர் சேவையையும் ஒன்றிணைக்கும் நம்பகமான இந்திய மூலிகை மற்றும் ஆரோக்கிய பிராண்டாக வளர்வதே எங்கள் தொலைநோக்கு.",
+      "Our vision is to establish Herbal N as a trusted Indian herbal wellness and personal care brand.",
     visionP2:
-      "தரம், வெளிப்படைத்தன்மை, நிலைத்தன்மை மற்றும் வாடிக்கையாளர் அனுபவத்தில் கவனம் செலுத்தி எங்கள் தயாரிப்புகளையும் சேவைகளையும் தொடர்ந்து மேம்படுத்துகிறோம்.",
-    whyChooseEyebrow: "Herbal N தரம்",
-    whyChooseTitle: "ஏன் Herbal N?",
+      "We aspire to bring traditional herbal knowledge into modern lifestyles while maintaining a strong focus on product quality, transparency, consistency and customer experience.",
+    visionP3:
+      "As we grow, we remain committed to continuously improving our products, processes and the way we serve our customers.",
+    partnerEyebrow: "OUR MANUFACTURING PARTNER",
+    partnerTitle: "Rooted in Tradition. Manufactured with Care.",
+    partnerP1:
+      "At Herbal N, we believe that a quality product begins with the right manufacturing partnership.",
+    partnerP2:
+      "Our products are sourced from Shree Herbal, Coonoor, Tamil Nadu, an AYUSH-licensed and GMP-certified manufacturing unit.",
+    partnerP3:
+      "Our manufacturing partnership brings together traditional herbal knowledge and established manufacturing practices, with an emphasis on product consistency, quality controls and responsible production.",
+    partnerP4:
+      "We work towards ensuring that our products are developed and manufactured with attention to quality at every stage.",
+    partnerLabel: "Manufacturing Partner: Shree Herbal, Coonoor, Tamil Nadu, India.",
+    standardsTitle: "Our Manufacturing Standards",
+    standards: [
+      {
+        title: "AYUSH Licensed Manufacturing",
+        description:
+          "Manufacturing under the applicable AYUSH licence and regulatory framework.",
+      },
+      {
+        title: "GMP-Certified Facility",
+        description:
+          "Following Good Manufacturing Practices with an emphasis on consistent manufacturing processes and quality controls.",
+      },
+      {
+        title: "Made in Tamil Nadu",
+        description:
+          "Our manufacturing partnership is rooted in Coonoor, in the Nilgiris region of Tamil Nadu.",
+      },
+    ],
+    whyChooseEyebrow: "THE HERBAL N STANDARD",
+    whyChooseTitle: "Why Choose Herbal N?",
     whyChooseItems: [
       {
-        title: "கவனமாகத் தேர்ந்தெடுக்கப்பட்ட உட்பொருட்கள்",
+        title: "01. Thoughtfully Selected Ingredients",
         description:
-          "எங்கள் தயாரிப்புகளுக்குத் தேவையான மூலிகை மற்றும் தகுந்த பொருட்களைக் கவனத்துடன் தேர்வு செய்கிறோம்.",
+          "We give importance to ingredient selection and formulation. Every ingredient has a purpose, and we aim to provide clear information about what goes into our products.",
       },
       {
-        title: "வெளிப்படைத்தன்மை",
+        title: "02. Transparency You Can Trust",
         description:
-          "வாடிக்கையாளர்கள் தெளிவான தகவலுடன் முடிவெடுக்க வேண்டும் என நம்புகிறோம். உட்பொருட்கள் மற்றும் பயன்பாட்டு வழிமுறைகளைத் தெளிவாக வழங்குகிறோம்.",
+          "We believe customers deserve to know what they are choosing. We strive to provide accessible product information, ingredient details, usage instructions and relevant quality documentation.",
       },
       {
-        title: "தரம் சார்ந்த தயாரிப்பு",
+        title: "03. Quality-Focused Manufacturing",
         description:
-          "எங்கள் தயாரிப்புகள் தமிழ்நாட்டின் குன்னூரில் உள்ள எங்கள் ஆலையில் சீரான தரக் கட்டுப்பாடுகளுடன் தயாரிக்கப்படுகின்றன.",
+          "We work with manufacturing partners who follow applicable manufacturing standards and quality practices, with attention to product consistency and responsible production.",
       },
       {
-        title: "வசதியான டெலிவரி",
+        title: "04. Traditional Knowledge, Modern Convenience",
         description:
-          "தமிழ்நாடு முழுவதும் நேரடி டெலிவரி வசதியும், பிற பகுதிகளுக்குக் கூரியர் சேவை வழியாகவும் வழங்குகிறோம்.",
+          "We draw inspiration from traditional herbal practices while presenting products in convenient formats suited to everyday lifestyles.",
       },
       {
-        title: "வாடிக்கையாளர் ஆதரவு",
+        title: "05. Customer-First Approach",
         description:
-          "தயாரிப்புத் தகவல், ஆர்டர்கள் மற்றும் பொதுவான உதவிகளுக்கு எங்கள் வாடிக்கையாளர் சேவைக் குழு எப்போதும் துணைநிற்கிறது.",
+          "We encourage customers to understand our products before making a purchase. Our team is available to explain ingredients, usage and product-related information without unnecessary sales pressure.",
       },
       {
-        title: "வாடிக்கையாளரே முதன்மை",
+        title: "06. Reliable Customer Support",
         description:
-          "வாங்கிய பிறகும் வாடிக்கையாளர்களுடனான எங்கள் உறவு தொடர்கிறது. ஆர்டர் முதல் டெலிவரி வரை சீரான அனுபவத்தை வழங்க முயற்சிக்கிறோம்.",
+          "Our relationship with customers does not end after an order. We aim to provide dependable assistance throughout the enquiry, ordering and delivery experience.",
       },
     ],
-    commitmentTitle: "எங்கள் உறுதிமொழி",
+    commitmentEyebrow: "OUR COMMITMENT",
+    commitmentTitle: "More Than Products. A Commitment to Trust.",
     commitmentP1:
-      "சிறந்த ஆரோக்கியத் தயாரிப்புகள் எளிமையாகவும், வெளிப்படையாகவும், அன்றாட வாழ்வில் எளிதில் சேர்க்கக்கூடியதாகவும் இருக்க வேண்டும் என Herbal N நம்புகிறது.",
+      "At Herbal N, we believe that choosing a wellness product should begin with understanding.",
     commitmentP2:
-      "பாரம்பரிய மூலிகைப் பயன்பாட்டுடன் இணைந்திருந்தவாறே, எங்கள் தயாரிப்புகள், செயல்முறைகள் மற்றும் வாடிக்கையாளர் அனுபவத்தைத் தொடர்ந்து மேம்படுத்துகிறோம்.",
-    taglineBox: "Herbal N — பாரம்பரிய உட்பொருட்கள். சிந்திக்கப்பட்ட தயாரிப்புகள். அன்றாட ஆரோக்கியம்.",
-    exploreProducts: "தயாரிப்புகளைப் பார்க்க",
-    qualityReports: "தரம் & ஆய்வக அறிக்கைகள்",
+      "We do not believe in unrealistic promises or overnight transformations. Instead, we focus on thoughtful formulations, transparent communication and responsible customer engagement.",
+    commitmentP3:
+      "We continue to work towards improving our products and services while staying connected to the traditional knowledge that inspires our brand.",
+    taglineBox: "Herbal N — Traditional Wisdom. Thoughtful Formulations. Everyday Wellness.",
+    exploreProducts: "Explore Products",
+    qualityReports: "Quality & Lab Reports",
   },
   labReportsPage: {
     eyebrow: "தரம் & வெளிப்படைத்தன்மை",

@@ -39,12 +39,17 @@ export default function AboutPage() {
             <p>{ui.aboutPage.p1}</p>
             <p>{ui.aboutPage.p2}</p>
             <p>{ui.aboutPage.p3}</p>
+            <p>{ui.aboutPage.p4}</p>
+            <p>{ui.aboutPage.p5}</p>
           </div>
         </header>
 
         {/* Our Mission & Our Vision */}
         <section className="grid grid-cols-1 gap-8 md:grid-cols-2">
           <div className="rounded-2xl border border-border bg-surface p-8 space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+              {ui.aboutPage.missionEyebrow}
+            </p>
             <h2 className="font-serif text-2xl font-medium text-foreground">
               {ui.aboutPage.missionTitle}
             </h2>
@@ -70,12 +75,56 @@ export default function AboutPage() {
           </div>
 
           <div className="rounded-2xl border border-border bg-surface p-8 space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+              {ui.aboutPage.visionEyebrow}
+            </p>
             <h2 className="font-serif text-2xl font-medium text-foreground">
               {ui.aboutPage.visionTitle}
             </h2>
             <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
               <p>{ui.aboutPage.visionP1}</p>
               <p>{ui.aboutPage.visionP2}</p>
+              <p>{ui.aboutPage.visionP3}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Our Manufacturing Partner */}
+        <section className="rounded-2xl border border-border bg-surface p-8 space-y-6">
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+              {ui.aboutPage.partnerEyebrow}
+            </p>
+            <h2 className="font-serif text-3xl font-medium tracking-[-0.02em] text-foreground">
+              {ui.aboutPage.partnerTitle}
+            </h2>
+          </div>
+
+          <div className="space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p>{ui.aboutPage.partnerP1}</p>
+            <p>{ui.aboutPage.partnerP2}</p>
+            <p>{ui.aboutPage.partnerP3}</p>
+            <p>{ui.aboutPage.partnerP4}</p>
+          </div>
+
+          <p className="rounded-xl border border-border bg-surface-elevated px-4 py-3 text-sm font-medium text-foreground">
+            {ui.aboutPage.partnerLabel}
+          </p>
+
+          <div className="space-y-4 pt-2">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/80">
+              {ui.aboutPage.standardsTitle}
+            </h3>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {ui.aboutPage.standards.map((std) => (
+                <div
+                  key={std.title}
+                  className="rounded-xl border border-border bg-surface-elevated p-5 space-y-1.5"
+                >
+                  <p className="font-serif text-base font-medium text-foreground">{std.title}</p>
+                  <p className="text-xs leading-relaxed text-muted-foreground">{std.description}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -114,22 +163,34 @@ export default function AboutPage() {
 
         {/* Our Commitment */}
         <section className="rounded-2xl border border-border bg-surface-elevated p-8 space-y-6">
-          <div className="flex items-center gap-2.5 text-primary">
-            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            <h2 className="font-serif text-2xl font-medium text-foreground">
-              {ui.aboutPage.commitmentTitle}
-            </h2>
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+              {ui.aboutPage.commitmentEyebrow}
+            </p>
+            <div className="flex items-center gap-2.5 text-primary">
+              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+              <h2 className="font-serif text-2xl font-medium text-foreground">
+                {ui.aboutPage.commitmentTitle}
+              </h2>
+            </div>
           </div>
           <div className="space-y-3 text-base leading-relaxed text-muted-foreground">
             <p>{ui.aboutPage.commitmentP1}</p>
             <p>{ui.aboutPage.commitmentP2}</p>
+            <p>{ui.aboutPage.commitmentP3}</p>
           </div>
           <div className="rounded-xl border border-border bg-surface p-4 text-sm font-medium text-foreground">
             {ui.aboutPage.taglineBox}
           </div>
-          <div className="flex items-start gap-2.5 text-sm text-muted-foreground pt-2 border-t border-border">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
-            <span>{BRAND.address}</span>
+          <div className="space-y-2 pt-2 border-t border-border text-sm text-muted-foreground">
+            <div className="flex items-start gap-2.5">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
+              <span>{BRAND.address}</span>
+            </div>
+            <p className="pl-6 text-xs">
+              <span className="font-semibold text-foreground">Our Manufacturing Partner:</span>{" "}
+              {BRAND.manufacturingPartner}
+            </p>
           </div>
         </section>
 

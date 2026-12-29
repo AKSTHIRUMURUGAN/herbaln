@@ -10,17 +10,14 @@ import {
   Banknote,
   BookOpenCheck,
   Check,
-  CheckCircle2,
   ClipboardCheck,
   Compass,
   Expand,
   HeartHandshake,
   Leaf,
   MessageCircle,
-  PackageCheck,
   PhoneCall,
   Scale,
-  Search,
   ShieldCheck,
   Sprout,
   Sun,
@@ -46,7 +43,6 @@ gsap.registerPlugin(ScrollTrigger);
 const CALL_STEP_ICONS = [PhoneCall, HeartHandshake, Compass, ShieldCheck];
 const WHY_SLIM_CARE_ICONS = [Leaf, Sprout, Sun, Users];
 const WHY_HERBALN_ICONS = [BookOpenCheck, PhoneCall, ClipboardCheck, Banknote, Scale];
-const ORDERING_STEP_ICONS = [Search, PhoneCall, HeartHandshake, CheckCircle2, PackageCheck];
 
 export function HomeExperience() {
   const { openCallback } = useCallbackModal();
@@ -373,21 +369,94 @@ export function HomeExperience() {
       {/* SCENE 02 — DECLARED INGREDIENTS SHOWCASE (IMMEDIATELY AFTER OPENING VIDEO) */}
       <section id="inside-the-blend" className="border-b border-border bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
-          <div className="blend-header max-w-2xl space-y-3">
+          <div className="blend-header w-full space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
               {ui.home.insideBlendEyebrow}
             </p>
-            <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl">
+            <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[2.65rem] leading-[1.12]">
               {ui.home.insideBlendTitle}
             </h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
               {ui.home.insideBlendSub}
+            </p>
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              {ui.home.insideBlendSub2}
             </p>
           </div>
 
           <div className="blend-stage">
             <IngredientStory products={catalog.products} onRequestCall={openCallback} />
           </div>
+        </div>
+      </section>
+
+      {/* DIGESTIVE WELLNESS APPROACH — BEFORE COMMUNITY POSTS */}
+      <section
+        id="digestive-wellness"
+        className="border-b border-border bg-background py-16 sm:py-24"
+      >
+        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-10">
+          <div className="w-full space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+              A Thoughtful Approach to Digestive Wellness
+            </p>
+            <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[2.65rem] leading-[1.12]">
+              Small Steps Towards Better Digestive Well-being
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              Natural Slim Care is an Ayurvedic herbal formulation inspired by traditional Indian wellness practices. Its blend of eight ingredients is intended to support various aspects of digestive health and everyday well-being.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/80">
+              Areas of Support
+            </h3>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                {
+                  title: "Digestive Health",
+                  desc: "Supports healthy digestion and digestive function.",
+                },
+                {
+                  title: "Gut Wellness",
+                  desc: "Supports overall digestive tract wellness.",
+                },
+                {
+                  title: "Bloating & Digestive Discomfort",
+                  desc: "Helps support relief from occasional bloating and digestive discomfort.",
+                },
+                {
+                  title: "Bowel Regularity",
+                  desc: "Supports regular bowel movements.",
+                },
+                {
+                  title: "Digestive Balance",
+                  desc: "Supports digestive balance as part of a healthy routine.",
+                },
+                {
+                  title: "Weight Management",
+                  desc: "Complements healthy weight-management efforts alongside a balanced diet and regular physical activity.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-border bg-surface-elevated p-5 space-y-1.5"
+                >
+                  <p className="font-serif text-lg font-medium text-foreground">
+                    {item.title}
+                  </p>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <p className="font-serif text-lg sm:text-xl text-primary border-t border-border pt-6">
+            Traditional Ayurvedic Wisdom. A Thoughtful Approach to Everyday Wellness.
+          </p>
         </div>
       </section>
 
@@ -406,9 +475,10 @@ export function HomeExperience() {
                 {ui.home.storiesTitle}
               </h2>
             </div>
-            <p className="max-w-md text-xs leading-relaxed text-muted-foreground">
-              {ui.home.storiesNote}
-            </p>
+            <div className="max-w-md space-y-2 text-xs leading-relaxed text-muted-foreground">
+              <p>{ui.home.storiesNote}</p>
+              <p>{ui.home.storiesNote2}</p>
+            </div>
           </div>
 
           <div className="stories-track-wrap relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
@@ -507,13 +577,19 @@ export function HomeExperience() {
                         <h3 className="font-serif text-lg sm:text-xl font-medium text-foreground">
                           {item.title}
                         </h3>
-                        <p className="text-sm leading-relaxed text-muted-foreground">
+                        <p className="text-sm leading-relaxed text-muted-foreground whitespace-pre-line">
                           {item.description}
                         </p>
                       </div>
                     </div>
                   );
                 })}
+              </div>
+
+              <div className="border-t border-border bg-surface/60 px-6 py-4 text-center sm:px-7">
+                <p className="font-serif text-sm sm:text-base font-medium text-primary">
+                  {ui.home.whyHerbalnClosing}
+                </p>
               </div>
             </div>
           </div>
@@ -533,6 +609,9 @@ export function HomeExperience() {
             <p className="text-base leading-relaxed text-muted-foreground max-w-3xl">
               {ui.home.humanSub}
             </p>
+            <p className="text-base leading-relaxed text-muted-foreground max-w-3xl">
+              {ui.home.humanSub2}
+            </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 type="button"
@@ -544,6 +623,15 @@ export function HomeExperience() {
               </button>
               <span className="text-xs text-muted-foreground">{ui.home.humanMicro}</span>
             </div>
+          </div>
+
+          <div className="space-y-2 max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
+              {ui.home.experienceEyebrow}
+            </p>
+            <h3 className="font-serif text-2xl sm:text-3xl font-medium text-foreground">
+              {ui.home.experienceTitle}
+            </h3>
           </div>
 
           {/* Connected 4-Step Storyline */}
@@ -599,112 +687,6 @@ export function HomeExperience() {
                 </div>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* SCENE 09 — HOW ORDERING WORKS */}
-      <section id="ordering-journey" className="border-b border-border bg-background py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="space-y-2.5 max-w-xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-text">
-                {ui.home.orderingEyebrow}
-              </p>
-              <h2 className="font-serif text-3xl tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[2.75rem] leading-[1.1]">
-                {ui.home.orderingTitle}
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold text-foreground">
-                <ShieldCheck className="h-3.5 w-3.5 text-leaf" aria-hidden="true" />
-                {ui.home.orderingBadge}
-              </span>
-              <button
-                type="button"
-                onClick={() => openCallback()}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
-              >
-                <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
-                {ui.home.startWithCall}
-              </button>
-            </div>
-          </div>
-
-          <div className="relative space-y-6">
-            {/* Desktop Scrubbed Track Line */}
-            <div className="hidden lg:block relative h-1.5 w-full overflow-hidden rounded-full bg-surface">
-              <div className="journey-progress-bar h-full w-full origin-left bg-gradient-to-r from-leaf via-primary to-accent" />
-            </div>
-
-            {/* 5-Step Connected Milestone Grid (real animated vertical rail on mobile, 5-step row on lg+) */}
-            <div className="journey-timeline relative space-y-5 pl-11 lg:pl-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:space-y-0">
-              {/* Mobile Vertical Rail Track + Real Scrubbed Fill */}
-              <div
-                aria-hidden="true"
-                className="lg:hidden absolute left-3.5 top-5 bottom-5 w-0.5 overflow-hidden rounded-full bg-border"
-              >
-                <div className="journey-mobile-line h-full w-full origin-top bg-gradient-to-b from-leaf via-primary to-accent" />
-              </div>
-
-              {catalog.orderingJourney.map((step, idx) => {
-                const StepIcon = ORDERING_STEP_ICONS[idx % ORDERING_STEP_ICONS.length];
-                const isFinalCod = idx === catalog.orderingJourney.length - 1;
-                return (
-                  <div
-                    key={step.step}
-                    className={cn(
-                      "journey-step relative flex flex-col justify-between rounded-2xl border p-5 sm:p-6 space-y-4 transition-colors",
-                      isFinalCod
-                        ? "border-primary/35 bg-secondary/45"
-                        : "border-border bg-surface-elevated hover:border-primary/35"
-                    )}
-                  >
-                    {/* Mobile Timeline Numbered Node (centered on the vertical rail) */}
-                    <span
-                      aria-hidden="true"
-                      className="journey-mobile-dot lg:hidden absolute -left-[44px] top-5 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-input bg-surface font-mono text-[10px] font-bold text-primary shadow-2xs"
-                    >
-                      {step.step}
-                    </span>
-
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={cn(
-                            "inline-flex h-10 w-10 items-center justify-center rounded-xl",
-                            isFinalCod
-                              ? "bg-primary text-primary-foreground"
-                              : "bg-secondary text-primary"
-                          )}
-                        >
-                          <StepIcon className="h-4.5 w-4.5" aria-hidden="true" />
-                        </span>
-                        <span className="font-mono text-[11px] font-semibold tracking-wider text-accent-text tabular-nums">
-                          {ui.home.stepLabel} {step.step}
-                        </span>
-                      </div>
-
-                      <h3 className="font-serif text-lg font-medium text-foreground">
-                        {step.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-muted-foreground">
-                        {step.description}
-                      </p>
-                    </div>
-
-                    <div className="border-t border-border/60 pt-3 text-[11px] font-mono font-medium text-muted-foreground">
-                      {idx < 2
-                        ? ui.home.stageEnquiry
-                        : idx < 4
-                          ? ui.home.stageChoice
-                          : ui.home.stageConfirmed}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
           </div>
         </div>
       </section>

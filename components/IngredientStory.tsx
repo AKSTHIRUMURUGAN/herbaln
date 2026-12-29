@@ -269,9 +269,11 @@ export function IngredientStory({
 
               {/* Left Layer — Click Ingredient Prompt */}
               <div className="relative z-10 max-w-[240px] space-y-2.5 pr-4">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-text">
-                  {ui.ingredientStory.backdropLeftEyebrow}
-                </p>
+                {ui.ingredientStory.backdropLeftEyebrow && (
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-text">
+                    {ui.ingredientStory.backdropLeftEyebrow}
+                  </p>
+                )}
                 <p className="font-serif text-2xl xl:text-[1.75rem] leading-[1.18] text-foreground/80">
                   {ui.ingredientStory.backdropLeftTitle}
                 </p>
@@ -496,14 +498,21 @@ export function IngredientStory({
                 {activeProduct.shortDescription}
               </p>
 
-              <ul className="space-y-2 border-t border-border pt-4 text-sm text-foreground">
-                {activeProduct.whatItIs.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="space-y-2.5 border-t border-border pt-4">
+                {activeProduct.whatItIsTitle && (
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-accent-text">
+                    {activeProduct.whatItIsTitle}
+                  </p>
+                )}
+                <ul className="space-y-2 text-sm text-foreground">
+                  {activeProduct.whatItIs.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
               <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                 <Link
@@ -596,22 +605,29 @@ export function IngredientStory({
                 {activeIngredient.role}
               </p>
 
-              <ul className="space-y-2.5 border-t border-border pt-4">
-                {activeIngredient.benefits.map((benefit) => {
-                  const Icon = BENEFIT_ICONS[benefit.icon];
-                  return (
-                    <li
-                      key={benefit.label}
-                      className="flex items-start gap-2.5 rounded-xl bg-surface/70 px-3.5 py-2.5 text-sm text-foreground"
-                    >
-                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
-                      <span>{benefit.label}</span>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className="space-y-2.5 border-t border-border pt-4">
+                {activeIngredient.benefitsLabel && (
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-accent-text">
+                    {activeIngredient.benefitsLabel}
+                  </p>
+                )}
+                <ul className="space-y-2.5">
+                  {activeIngredient.benefits.map((benefit) => {
+                    const Icon = BENEFIT_ICONS[benefit.icon];
+                    return (
+                      <li
+                        key={benefit.label}
+                        className="flex items-start gap-2.5 rounded-xl bg-surface/70 px-3.5 py-2.5 text-sm text-foreground"
+                      >
+                        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
+                        <span>{benefit.label}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
 
-              {activeProduct && (
+              {products && activeProduct && (
                 <div className="pt-2 flex flex-wrap items-center gap-3 border-t border-border/70">
                   <Link
                     href={`/products/${activeProduct.slug}`}
@@ -628,7 +644,7 @@ export function IngredientStory({
         </div>
       </div>
 
-      {activeProduct && (
+      {products && activeProduct && (
         <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-elevated p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="space-y-0.5">
             <p className="font-serif text-lg sm:text-xl font-medium text-foreground">
@@ -648,7 +664,14 @@ export function IngredientStory({
         </div>
       )}
 
-      <p className="text-xs leading-relaxed text-muted-foreground max-w-3xl">{note}</p>
+      <div className="max-w-3xl space-y-1.5 text-xs leading-relaxed text-muted-foreground">
+        <p className="font-semibold uppercase tracking-[0.1em] text-foreground/80">
+          Ingredient Transparency
+        </p>
+        {note.split("\n\n").map((line, idx) => (
+          <p key={idx}>{line}</p>
+        ))}
+      </div>
     </div>
   );
 }
