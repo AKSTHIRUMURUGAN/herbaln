@@ -21,7 +21,9 @@ import {
   Droplets,
   Flame,
   Leaf,
+  MousePointerClick,
   PhoneCall,
+  Plus,
   ShieldCheck,
   Sprout,
 } from "lucide-react";
@@ -67,6 +69,8 @@ export function IngredientStory({
   // null = center product overview; number = rotated ingredient index at focal slot
   const [selectedIngIdx, setSelectedIngIdx] = useState<number | null>(null);
   const [showProductPanel, setShowProductPanel] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
+  const [hintIdx, setHintIdx] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const detailPanelRef = useRef<HTMLDivElement>(null);
@@ -99,6 +103,15 @@ export function IngredientStory({
     selectedIngIdx !== null ? ingredients[selectedIngIdx] ?? null : null;
   const isSplit = selectedIngIdx !== null || showProductPanel;
   const isOrbiting = Boolean(centerImage) && selectedIngIdx === null && !showProductPanel && !reducedMotion;
+
+  // Gently cycle a subtle spotlight ring across herbs until the user clicks their first item
+  useEffect(() => {
+    if (hasInteracted || isSplit || reducedMotion || ingredients.length === 0) return;
+    const timer = window.setInterval(() => {
+      setHintIdx((prev) => (prev + 1) % ingredients.length);
+    }, 2400);
+    return () => window.clearInterval(timer);
+  }, [hasInteracted, isSplit, reducedMotion, ingredients.length]);
 
   // Clicking outside the ingredient stage/detail resets back to the normal centered orbiting state
   useEffect(() => {
@@ -310,7 +323,26 @@ export function IngredientStory({
           className={cn("relative z-10", isSplit ? "lg:col-span-6" : "mx-auto w-full max-w-[560px]")}
         >
           {centerImage ? (
-            <div className="px-2 sm:px-0">
+            <div className="px-2 sm:px-0 space-y-3">
+              {/* Auto-dismissing discovery hint pill */}
+              <div className="flex min-h-[28px] justify-center">
+                <AnimatePresence>
+                  {!hasInteracted && !isSplit && (
+                    <motion.p
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-surface-elevated/95 px-3.5 py-1 text-[11px] font-semibold text-primary shadow-xs"
+                    >
+                      <MousePointerClick className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+                      <span className="sm:hidden">Tap any herb or the jar to explore</span>
+                      <span className="hidden sm:inline">Click any herb or the jar to explore benefits</span>
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </div>
+
               <div className="relative mx-auto aspect-square w-full max-w-[332px] sm:max-w-[420px] md:aspect-auto md:h-[520px] md:max-w-[540px]">
                 {/* Orbital guide rings */}
                 <div
@@ -326,16 +358,25 @@ export function IngredientStory({
                 <motion.button
                   type="button"
                   onClick={() => {
+                    setHasInteracted(true);
                     setSelectedIngIdx(null);
                     setShowProductPanel(true);
                     scrollDetailIntoViewOnMobile();
                   }}
                   initial={{ scale: 0.85, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   title={`Click for ${productName} details`}
-                  className="group absolute left-1/2 top-1/2 z-10 h-28 w-28 sm:h-36 sm:w-36 md:h-44 md:w-44 -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline-2 focus-visible:outline-ring"
+                  className="group cursor-pointer absolute left-1/2 top-1/2 z-10 h-28 w-28 sm:h-36 sm:w-36 md:h-44 md:w-44 -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline-2 focus-visible:outline-ring"
                 >
+                  {!hasInteracted && !isSplit && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-2 rounded-full border-2 border-primary/25 animate-pulse motion-reduce:animate-none"
+                    />
+                  )}
                   <Image
                     src={centerImage}
                     alt={productName}
@@ -346,6 +387,19 @@ export function IngredientStory({
                       centerImage.includes("oil") && "scale-125 group-hover:scale-[1.3]"
                     )}
                   />
+                  <AnimatePresence>
+                    {!hasInteracted && !isSplit && (
+                      <motion.span
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 4 }}
+                        transition={{ duration: 0.25 }}
+                        className="pointer-events-none absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-primary/25 bg-surface-elevated/95 px-2.5 py-0.5 text-[9.5px] sm:text-[10px] font-semibold text-primary shadow-sm"
+                      >
+                        Tap jar for details
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
                 </motion.button>
 
                 {/* Rotating Ring of Circular Ingredients (Mobile + Desktop) */}
@@ -355,6 +409,7 @@ export function IngredientStory({
                 >
                   {ingredients.map((item, idx) => {
                     const isSelected = selectedIngIdx === idx;
+                    const isSpotlight = !hasInteracted && !isSplit && !reducedMotion && idx === hintIdx;
                     const angle = (idx / ingredients.length) * 2 * Math.PI - Math.PI / 2;
                     const radius = 36;
                     const leftPct = (50 + radius * Math.cos(angle)).toFixed(2);
@@ -369,6 +424,7 @@ export function IngredientStory({
                         <motion.button
                           type="button"
                           onClick={() => {
+                            setHasInteracted(true);
                             if (isSelected) {
                               setSelectedIngIdx(null);
                               return;
@@ -379,32 +435,54 @@ export function IngredientStory({
                           }}
                           style={{ rotate: counterAngle }}
                           animate={{ scale: isSelected ? 1.18 : 1 }}
-                          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                          whileHover={{ scale: isSelected ? 1.18 : 1.12 }}
+                          whileTap={{ scale: 0.94 }}
+                          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                           aria-pressed={isSelected}
-                          className="group flex flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring rounded-2xl"
+                          className="group cursor-pointer flex flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring rounded-2xl"
                         >
-                          <div
-                            className={cn(
-                              "relative h-12 w-12 sm:h-14 sm:w-14 md:h-18 md:w-18 overflow-hidden rounded-full border-2 bg-surface-elevated transition-shadow duration-300",
-                              isSelected
-                                ? "border-primary ring-4 ring-primary/25 shadow-lg"
-                                : "border-border group-hover:border-primary/50"
+                          <div className="relative">
+                            {isSpotlight && (
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -inset-1 rounded-full border-2 border-accent/70 animate-ping motion-reduce:hidden"
+                              />
                             )}
-                          >
-                            <Image
-                              src={item.image}
-                              alt={`${item.name} (${item.botanicalName})`}
-                              fill
-                              sizes="(max-width: 767px) 48px, 72px"
-                              className="object-cover"
-                            />
+                            <div
+                              className={cn(
+                                "relative h-12 w-12 sm:h-14 sm:w-14 md:h-18 md:w-18 overflow-hidden rounded-full border-2 bg-surface-elevated transition-[border-color,box-shadow] duration-300",
+                                isSelected
+                                  ? "border-primary ring-4 ring-primary/25 shadow-lg"
+                                  : isSpotlight
+                                    ? "border-primary shadow-md"
+                                    : "border-border group-hover:border-primary group-hover:shadow-md"
+                              )}
+                            >
+                              <Image
+                                src={item.image}
+                                alt={`${item.name} (${item.botanicalName})`}
+                                fill
+                                sizes="(max-width: 767px) 48px, 72px"
+                                className="object-cover"
+                              />
+                            </div>
+                            {!isSelected && (
+                              <span
+                                aria-hidden="true"
+                                className="absolute -right-0.5 -top-0.5 inline-flex h-4 w-4 md:h-5 md:w-5 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm ring-2 ring-surface-elevated transition-transform duration-200 group-hover:scale-110"
+                              >
+                                <Plus className="h-2.5 w-2.5 md:h-3 md:w-3 stroke-[3]" />
+                              </span>
+                            )}
                           </div>
                           <span
                             className={cn(
                               "mt-0.5 md:mt-1 max-w-[98px] md:max-w-none text-center leading-tight md:whitespace-nowrap rounded-full px-1.5 md:px-2.5 py-0.5 text-[9.5px] md:text-[11px] font-semibold shadow-2xs transition-colors",
                               isSelected
                                 ? "bg-primary text-primary-foreground"
-                                : "bg-surface-elevated/95 text-foreground border border-border"
+                                : isSpotlight
+                                  ? "bg-surface-elevated text-primary border border-primary/60"
+                                  : "bg-surface-elevated/95 text-foreground border border-border group-hover:border-primary/50"
                             )}
                           >
                             {item.dualName ?? item.name}
