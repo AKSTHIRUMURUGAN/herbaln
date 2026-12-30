@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "herbaln.com",
       },
+      {
+        protocol: "https",
+        hostname: "img.trustoo.io",
+      },
     ],
   },
   async headers() {

@@ -32,6 +32,7 @@ import { formatINR, useShop } from "./ShopProvider";
 import { IngredientStory } from "./IngredientStory";
 import { RoutineVideoCard } from "./RoutineVideoCard";
 import { BenefitsScrollVideo } from "./experience/BenefitsScrollVideo";
+import { ProductReviewsSection } from "./ProductReviewsSection";
 import { cn } from "@/lib/utils";
 
 export function ProductDetailView({ product: initialProduct }: { product: ProductSpec }) {
@@ -513,6 +514,35 @@ export function ProductDetailView({ product: initialProduct }: { product: Produc
             </div>
           </div>
 
+          {product.researchReferences && product.researchReferences.length > 0 && (
+            <div className="rounded-2xl border border-border bg-background p-6 sm:p-8 space-y-4">
+              <div className="flex items-center gap-2.5 text-primary">
+                <BookOpen className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <h3 className="font-serif text-xl font-medium text-foreground">
+                  Scientific Research References
+                </h3>
+              </div>
+              <ul className="space-y-2.5 text-sm">
+                {product.researchReferences.map((url, idx) => (
+                  <li key={url} className="flex items-start gap-2.5">
+                    <span className="mt-0.5 font-mono text-xs font-semibold text-accent-text tabular-nums">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-start gap-1.5 text-primary hover:underline underline-offset-4 break-all"
+                    >
+                      <span>{url}</span>
+                      <ExternalLink className="mt-1 h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Product Information & Daily Routine Note */}
           {(product.productInfo || product.dailyRoutineNote) && (
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -620,37 +650,12 @@ export function ProductDetailView({ product: initialProduct }: { product: Produc
               ))}
             </ul>
           </div>
-
-          {product.researchReferences && product.researchReferences.length > 0 && (
-            <div className="rounded-2xl border border-border bg-background p-6 sm:p-8 space-y-4">
-              <div className="flex items-center gap-2.5 text-primary">
-                <BookOpen className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <h3 className="font-serif text-xl font-medium text-foreground">
-                  Scientific Research References
-                </h3>
-              </div>
-              <ul className="space-y-2.5 text-sm">
-                {product.researchReferences.map((url, idx) => (
-                  <li key={url} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 font-mono text-xs font-semibold text-accent-text tabular-nums">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-start gap-1.5 text-primary hover:underline underline-offset-4 break-all"
-                    >
-                      <span>{url}</span>
-                      <ExternalLink className="mt-1 h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
       </section>
+
+      {product.reviewsSummary && (
+        <ProductReviewsSection reviews={product.reviewsSummary} />
+      )}
 
       {/* 05 — Talk Before You Decide */}
       <section className="bg-primary py-16 text-primary-foreground">
