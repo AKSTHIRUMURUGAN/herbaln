@@ -412,43 +412,69 @@ export function HomeExperience() {
             <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/80">
               Areas of Support
             </h3>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {[
                 {
+                  number: "01",
                   title: "Digestive Health",
                   desc: "Supports healthy digestion and digestive function.",
+                  image: "/assets/benefits/f1.png",
                 },
                 {
+                  number: "02",
                   title: "Gut Wellness",
                   desc: "Supports overall digestive tract wellness.",
+                  image: "/assets/benefits/f2.png",
                 },
                 {
+                  number: "03",
                   title: "Bloating & Digestive Discomfort",
                   desc: "Helps support relief from occasional bloating and digestive discomfort.",
+                  image: "/assets/benefits/f3.png",
                 },
                 {
+                  number: "04",
                   title: "Bowel Regularity",
                   desc: "Supports regular bowel movements.",
+                  image: "/assets/benefits/f4.png",
                 },
                 {
+                  number: "05",
                   title: "Digestive Balance",
                   desc: "Supports digestive balance as part of a healthy routine.",
+                  image: "/assets/benefits/f5.png",
                 },
                 {
+                  number: "06",
                   title: "Weight Management",
                   desc: "Complements healthy weight-management efforts alongside a balanced diet and regular physical activity.",
+                  image: "/assets/benefits/f6.png",
                 },
               ].map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-border bg-surface-elevated p-5 space-y-1.5"
+                  className="group overflow-hidden rounded-2xl border border-border bg-surface-elevated transition-shadow duration-300 hover:shadow-md"
                 >
-                  <p className="font-serif text-lg font-medium text-foreground">
-                    {item.title}
-                  </p>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {item.desc}
-                  </p>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-[#111A14]/75 px-2.5 py-0.5 font-mono text-[10px] font-bold text-white backdrop-blur-xs">
+                      {item.number}
+                    </span>
+                  </div>
+                  <div className="p-5 space-y-1.5">
+                    <p className="font-serif text-lg font-medium text-foreground">
+                      {item.title}
+                    </p>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {item.desc}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
