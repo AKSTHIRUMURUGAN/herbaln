@@ -67,7 +67,6 @@ export function SiteHeader() {
     { href: "/products", label: ui.nav.products },
     { href: "/real-proof", label: ui.nav.realProof },
     { href: "/about", label: ui.nav.about },
-    { href: "/lab-reports", label: ui.nav.labReports },
     { href: "/contact", label: ui.nav.contact },
   ];
 

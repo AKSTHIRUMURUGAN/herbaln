@@ -32,20 +32,24 @@ export function WhatsAppFloat() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 sm:bottom-6 sm:right-6 sm:gap-3">
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5 sm:bottom-6 sm:right-6 sm:flex-row sm:items-center sm:gap-3">
       {activeSlug && (
         <Link
           href={`/real-proof?from=${encodeURIComponent(activeSlug)}`}
           onClick={handleProofClick}
-          className="group relative inline-flex items-center gap-2 rounded-full border border-leaf/60 bg-primary px-4 py-2.5 sm:px-5 sm:py-3 text-xs font-semibold text-primary-foreground shadow-[0_0_24px_rgba(14,159,77,0.5)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(14,159,77,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          aria-label="Proof · Buy with Confidence"
+          className="group relative inline-flex h-13 w-13 flex-col items-center justify-center gap-0.5 rounded-full border border-white/25 bg-primary text-primary-foreground ring-2 ring-primary/25 ring-offset-2 ring-offset-background shadow-[0_10px_24px_-6px_rgba(17,26,20,0.45)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-6px_rgba(17,26,20,0.55)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-auto sm:w-auto sm:flex-row sm:gap-2 sm:px-5 sm:py-3 sm:ring-0 sm:ring-offset-0 sm:border-primary/40"
         >
+          {/* Subtle top-right amber dot indicator */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-0.5 rounded-full border border-leaf/60 animate-pulse motion-reduce:animate-none"
+            className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full bg-accent ring-2 ring-background sm:-right-0.5 sm:-top-0.5"
           />
           <ShieldCheck className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-          <span className="sm:hidden whitespace-nowrap">Real Proof</span>
-          <span className="hidden sm:inline whitespace-nowrap">
+          <span className="text-[8.5px] font-bold uppercase tracking-[0.06em] leading-none sm:hidden">
+            Proof
+          </span>
+          <span className="hidden sm:inline whitespace-nowrap text-xs font-semibold">
             Proof · Buy with Confidence
           </span>
         </Link>
