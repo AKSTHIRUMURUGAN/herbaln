@@ -121,6 +121,23 @@ body {
   animation: marquee 28s linear infinite;
 }
 
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee 70s linear infinite;
+}
+
+.animate-marquee-reverse-slow {
+  animation: marquee-reverse 75s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

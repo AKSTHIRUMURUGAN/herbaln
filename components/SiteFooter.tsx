@@ -75,6 +75,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/real-proof" className="inline-block py-1 hover:text-white transition-colors">
+                    {ui.nav.realProof}
+                  </Link>
+                </li>
+                <li>
                   <Link href="/about" className="inline-block py-1 hover:text-white transition-colors">
                     {ui.nav.about}
                   </Link>

@@ -3,6 +3,7 @@ import type { Language } from "@/components/LanguageProvider";
 const UI_EN = {
   nav: {
     products: "Products",
+    realProof: "Real Proof",
     about: "Our Story",
     labReports: "Certifications and Reports",
     contact: "Contact",
@@ -375,6 +376,7 @@ const UI_EN = {
 const UI_TA = {
   nav: {
     products: "தயாரிப்புகள்",
+    realProof: "Real Proof",
     about: "எங்கள் கதை",
     labReports: "Certifications and Reports",
     contact: "தொடர்பு",
