@@ -17,7 +17,7 @@ export function formatINR(amount: number): string {
 
 export function buildWhatsAppOrderUrl(
   items: { product: ProductSpec; qty: number }[],
-  customer?: { name?: string; phone?: string; city?: string }
+  customer?: { name?: string; phone?: string; email?: string; address?: string; city?: string }
 ): string {
   const lines: string[] = ["Hello Herbal N, I would like to place an order:"];
   let subtotal = 0;
@@ -39,6 +39,12 @@ export function buildWhatsAppOrderUrl(
   }
   if (customer?.phone?.trim()) {
     lines.push(`Phone: ${customer.phone.trim()}`);
+  }
+  if (customer?.email?.trim()) {
+    lines.push(`Email: ${customer.email.trim()}`);
+  }
+  if (customer?.address?.trim()) {
+    lines.push(`Address: ${customer.address.trim()}`);
   }
   if (customer?.city?.trim()) {
     lines.push(`City / PIN: ${customer.city.trim()}`);

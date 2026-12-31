@@ -33,6 +33,8 @@ export function CartDrawer() {
 
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
+  const [customerEmail, setCustomerEmail] = useState("");
+  const [customerAddress, setCustomerAddress] = useState("");
   const [customerCity, setCustomerCity] = useState("");
   const [callbackOpen, setCallbackOpen] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -66,9 +68,11 @@ export function CartDrawer() {
       buildWhatsAppOrderUrl(items, {
         name: customerName,
         phone: customerPhone,
+        email: customerEmail,
+        address: customerAddress,
         city: customerCity,
       }),
-    [items, customerName, customerPhone, customerCity]
+    [items, customerName, customerPhone, customerEmail, customerAddress, customerCity]
   );
 
   useEffect(() => {
@@ -274,6 +278,22 @@ export function CartDrawer() {
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder={isTa ? "உங்கள் பெயர்" : "Your Name"}
                         className="w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                      />
+                      <input
+                        type="email"
+                        autoComplete="email"
+                        value={customerEmail}
+                        onChange={(e) => setCustomerEmail(e.target.value)}
+                        placeholder={isTa ? "மின்னஞ்சல் (Gmail)" : "Email (Gmail)"}
+                        className="w-full rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                      />
+                      <textarea
+                        rows={2}
+                        autoComplete="street-address"
+                        value={customerAddress}
+                        onChange={(e) => setCustomerAddress(e.target.value)}
+                        placeholder={isTa ? "முழு டெலிவரி முகவரி" : "Full Delivery Address"}
+                        className="w-full resize-none rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-base sm:text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
                       />
                       <div className="grid grid-cols-2 gap-2.5">
                         <input
